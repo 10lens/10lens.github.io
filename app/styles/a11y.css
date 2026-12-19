@@ -1,0 +1,86 @@
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .hero-char-in,
+  .hero-en span,
+  .hero-sign-inner,
+  .hero-bottom,
+  .hero-topline,
+  .hero-main-wrap,
+  .hero-small-wrap,
+  .hero-bg-wrap {
+    animation: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal="rise"],
+  .js [data-reveal="mask"] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .hero-bg-layer,
+  .hero-title,
+  .hero-sign,
+  .about-ghost,
+  .frame-inner,
+  .interlude-bg-inner {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .frames {
+    height: auto !important;
+    padding: clamp(56px, 10vw, 100px) 0 48px;
+  }
+
+  .frames-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .frames-top {
+    position: static;
+    padding-bottom: 28px;
+  }
+
+  .frames-track {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 18px;
+    transform: none !important;
+    scroll-snap-type: x mandatory;
+  }
+
+  .frame-card .frame-card-media {
+    transform: none !important;
+  }
+
+  .frames-bottom {
+    display: none;
+  }
+
+  .about-figure {
+    position: static;
+  }
+
+  .scroll-line::after {
+    display: none;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}

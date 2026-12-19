@@ -1,0 +1,112 @@
+@media (max-width: 1023px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-header-mail {
+    display: none;
+  }
+
+  .about-aside {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .about-side-note {
+    margin: 0;
+  }
+
+  .about-side-cn {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.32em;
+  }
+
+  .about-main {
+    grid-column: 1 / -1;
+  }
+
+  .about-copy {
+    grid-column: 1 / span 7;
+  }
+
+  .about-directions {
+    grid-column: 1 / span 7;
+  }
+
+  .about-figure {
+    grid-column: 9 / span 4;
+  }
+
+  .works-title {
+    grid-column: 1 / -1;
+  }
+
+  .works-lead {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+    max-width: 34em;
+  }
+
+  .category {
+    display: block;
+  }
+
+  .cat-head {
+    position: static;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 20px;
+    align-items: baseline;
+    margin-bottom: 36px;
+  }
+
+  .cat-no {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+  }
+
+  .cat-name {
+    margin: 0;
+  }
+
+  .cat-zh {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+
+  .cat-lead {
+    grid-column: 1 / -1;
+    max-width: 34em;
+    margin-top: 12px;
+  }
+
+  .cat-count {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  .notes-title-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .notes-copy {
+    grid-column: 1 / -1;
+    max-width: 36em;
+    margin-top: 32px;
+  }
+
+  .detail-text {
+    grid-column: 1 / span 7;
+  }
+
+  .detail-aside {
+    grid-column: 9 / span 4;
+  }
+}

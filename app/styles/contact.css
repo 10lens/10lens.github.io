@@ -1,0 +1,130 @@
+/* Contact */
+
+.contact {
+  position: relative;
+  background: var(--paper);
+  padding-bottom: 0;
+}
+
+.contact-main {
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
+.contact-title {
+  margin: 0 0 clamp(44px, 7vw, 110px);
+  font-family: var(--serif);
+  font-size: clamp(3rem, 10.5vw, 11rem);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+}
+
+.contact-title-line2 {
+  margin-left: clamp(1.4rem, 10vw, 11rem);
+  font-style: italic;
+}
+
+.contact-mid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: clamp(80px, 12vw, 180px);
+  padding-top: clamp(20px, 2.4vw, 32px);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.contact-zh {
+  margin: 0;
+  max-width: 22em;
+  font-family: var(--serif-cn);
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--sans);
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--ink);
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.contact-email:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.contact-email-arrow {
+  transition: transform 0.5s var(--ease);
+}
+
+.contact-email:hover .contact-email-arrow {
+  transform: translate(4px, -4px);
+}
+
+.contact-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(24px, 3vw, 40px) 0;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-foot-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-name {
+  font-family: var(--serif-cn);
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  line-height: 1;
+  letter-spacing: 0.18em;
+}
+
+.contact-foot-sign {
+  font-family: var(--serif-cn);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.back-top:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.contact-legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0 28px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: none;
+  color: var(--muted);
+}

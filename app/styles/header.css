@@ -1,0 +1,225 @@
+/* Header + mobile menu */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px var(--pad);
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.site-header.is-open {
+  mix-blend-mode: normal;
+  color: var(--cream);
+  z-index: 120;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  flex: none;
+}
+
+.site-brand-zh {
+  font-family: var(--serif-cn);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: inherit;
+}
+
+.site-brand-en {
+  color: inherit;
+  opacity: 0.85;
+  font-size: 9.5px;
+  letter-spacing: 0.26em;
+}
+
+.site-nav {
+  display: flex;
+  gap: clamp(18px, 2.6vw, 44px);
+}
+
+.site-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 4px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: inherit;
+}
+
+.site-nav-no {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.site-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+
+.site-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.site-header-side {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: none;
+}
+
+.site-header-mail {
+  color: inherit;
+  opacity: 0.85;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu-toggle-label {
+  color: inherit;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.menu-toggle-icon {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+}
+
+.menu-toggle-icon span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.45s var(--ease), top 0.45s var(--ease), bottom 0.45s var(--ease);
+}
+
+.menu-toggle-icon span:first-child {
+  top: 0;
+}
+
+.menu-toggle-icon span:last-child {
+  bottom: 0;
+}
+
+.site-header.is-open .menu-toggle-icon span:first-child {
+  top: 4.5px;
+  transform: rotate(45deg);
+}
+
+.site-header.is-open .menu-toggle-icon span:last-child {
+  bottom: 4.5px;
+  transform: rotate(-45deg);
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 108px var(--pad) 36px;
+  background: var(--graphite);
+  color: var(--cream);
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s var(--ease), opacity 0.4s ease, visibility 0s linear 0.8s;
+}
+
+.menu-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0% 0);
+  transition: clip-path 0.8s var(--ease), opacity 0.3s ease, visibility 0s;
+}
+
+.menu-list li {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.menu-link {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 18px 0;
+}
+
+.menu-link-no {
+  width: 28px;
+  flex: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--cream-muted);
+}
+
+.menu-link-zh {
+  font-family: var(--serif-cn);
+  font-size: clamp(2rem, 8.5vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+}
+
+.menu-link-en {
+  margin-left: auto;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 3.4vw, 1.8rem);
+  color: var(--cream-muted);
+}
+
+.menu-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.menu-foot .eyebrow {
+  color: var(--cream-muted);
+}
+
+.menu-foot-mail {
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--rule-light);
+  padding-bottom: 2px;
+}

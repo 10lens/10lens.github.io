@@ -1,0 +1,263 @@
+@import "./styles/header.css";
+@import "./styles/hero.css";
+@import "./styles/about.css";
+@import "./styles/works.css";
+@import "./styles/frames.css";
+@import "./styles/notes.css";
+@import "./styles/contact.css";
+@import "./styles/detail.css";
+@import "./styles/cursor.css";
+@import "./styles/responsive-tablet.css";
+@import "./styles/responsive-mobile.css";
+@import "./styles/responsive-mobile-b.css";
+@import "./styles/a11y.css";
+
+/* 旷淡 · Personal Space — tokens, reset, shared utilities */
+
+:root {
+  --paper: #f2efe8;
+  --paper-soft: #eae6dc;
+  --paper-deep: #e1dcd0;
+  --ink: #12110f;
+  --ink-soft: #1b1a17;
+  --muted: #625e55;
+  --muted-2: #8b867b;
+  --rule: rgba(18, 17, 15, 0.14);
+  --rule-strong: rgba(18, 17, 15, 0.34);
+  --accent: #9d4d2b;
+  --accent-soft: #c07d5b;
+  --graphite: #100f0e;
+  --graphite-soft: #1a1815;
+  --cream: #eee9dd;
+  --cream-muted: #a6a192;
+  --rule-light: rgba(238, 233, 221, 0.16);
+
+  --serif: "Cormorant Garamond Variable", "Noto Serif SC Variable", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --serif-cn: "Noto Serif SC Variable", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --sans: "Inter Variable", "Noto Sans SC Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  --pad: clamp(20px, 4.4vw, 72px);
+  --gap: clamp(16px, 1.6vw, 28px);
+  --container: 1680px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+  overflow-x: clip;
+  scrollbar-color: #b4aea0 var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 500;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.caption {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(84px, 12vw, 180px);
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+.rise {
+  display: inline-block;
+  will-change: transform;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 14px;
+  margin-bottom: clamp(40px, 6vw, 96px);
+}
+
+.section-head-no {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.section-head-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.section-head--light {
+  border-top-color: var(--rule-light);
+}
+
+.section-head--light .section-head-rule {
+  background: var(--rule-light);
+}
+
+.section-head--light .section-head-label {
+  color: var(--cream-muted);
+}
+
+.section-head--light .section-head-no {
+  color: var(--accent-soft);
+}
+
+.js [data-reveal] {
+  opacity: 0;
+}
+
+.js [data-reveal="rise"] {
+  opacity: 0;
+}
+
+.js [data-reveal="mask"] {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.frame-inner {
+  position: absolute;
+  inset: -8% 0;
+  will-change: transform;
+}
+
+.frame img {
+  object-fit: cover;
+  transition: transform 1.3s var(--ease);
+  will-change: transform;
+}

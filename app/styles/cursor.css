@@ -1,0 +1,76 @@
+/* Custom cursor (fine pointers only) */
+
+.cursor-dot,
+.cursor-ring {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cursor-ring {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  transition: width 0.35s var(--ease), height 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease);
+}
+
+.cursor-label {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.has-cursor .cursor-dot,
+.has-cursor .cursor-ring {
+  display: flex;
+}
+
+.has-cursor .cursor-ring.is-active {
+  width: 58px;
+  height: 58px;
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.has-cursor .cursor-ring.is-active[data-kind="view"] {
+  width: 84px;
+  height: 84px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.has-cursor .cursor-ring.is-active[data-kind="view"] .cursor-label {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor,
+  .has-cursor a,
+  .has-cursor button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
