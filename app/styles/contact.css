@@ -1,9 +1,65 @@
-/* Contact */
+/* 07 CONTACT — final dark shot, closing title */
 
 .contact {
   position: relative;
-  background: var(--paper);
+  padding-top: clamp(96px, 12vw, 160px);
   padding-bottom: 0;
+  background: var(--graphite);
+  color: var(--cream);
+  overflow: clip;
+}
+
+.contact-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.contact-bg-inner {
+  position: absolute;
+  inset: -6% 0;
+}
+
+.contact-bg-inner img {
+  object-fit: cover;
+  opacity: 0.5;
+  filter: saturate(0.85) brightness(0.78);
+}
+
+.contact-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 12, 11, 0.92) 0%,
+    rgba(13, 12, 11, 0.5) 34%,
+    rgba(13, 12, 11, 0.76) 68%,
+    rgba(13, 12, 11, 0.97) 100%
+  );
+}
+
+.contact-ghost {
+  position: absolute;
+  right: 0;
+  bottom: 24vh;
+  z-index: 1;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(7rem, 19vw, 19rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 231, 218, 0.13);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 3;
 }
 
 .contact-main {
@@ -17,6 +73,7 @@
   font-weight: 300;
   line-height: 0.88;
   letter-spacing: -0.015em;
+  color: var(--cream-strong);
 }
 
 .contact-title-line2 {
@@ -41,7 +98,7 @@
   font-size: clamp(1.05rem, 1.5vw, 1.4rem);
   line-height: 1.8;
   letter-spacing: 0.06em;
-  color: var(--ink);
+  color: var(--fg);
 }
 
 .contact-email {
@@ -54,13 +111,13 @@
   font-size: clamp(1rem, 1.5vw, 1.4rem);
   letter-spacing: 0.04em;
   white-space: nowrap;
-  color: var(--ink);
+  color: var(--cream-strong);
   transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
 }
 
 .contact-email:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-soft);
+  border-color: var(--accent-soft);
 }
 
 .contact-email-arrow {
@@ -92,13 +149,14 @@
   font-size: clamp(1.6rem, 2.2vw, 2rem);
   line-height: 1;
   letter-spacing: 0.18em;
+  color: var(--cream-strong);
 }
 
 .contact-foot-sign {
   font-family: var(--serif-cn);
   font-size: 13px;
   letter-spacing: 0.2em;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .back-top {
@@ -114,8 +172,8 @@
 }
 
 .back-top:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-soft);
+  border-color: var(--accent-soft);
 }
 
 .contact-legal {
@@ -126,5 +184,5 @@
   font-size: 9.5px;
   letter-spacing: 0.18em;
   text-transform: none;
-  color: var(--muted);
+  color: var(--fg-faint);
 }

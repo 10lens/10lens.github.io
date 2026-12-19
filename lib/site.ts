@@ -53,6 +53,16 @@ export const site = {
     title: "Works",
     lead: "三个方向，六个仍在生长的条目。影像、声音与代码，各自成章，也彼此照应。",
   },
+  music: {
+    kicker: "LISTEN — 声音的方向",
+    line: "钢琴、吉他，和几页还没写完的总谱。",
+  },
+  interlude: {
+    eyebrow: "INTERLUDE — 06 / 07",
+    eyebrowRight: "LIGHT, SLOWLY FADING",
+    lines: ["留白不是空无，", "是让目光有地方停靠。"],
+    footLeft: "留白 — NEGATIVE SPACE",
+  },
   notes: {
     eyebrow: "NOTES — 随笔",
     title: "Notes",

@@ -1,16 +1,27 @@
-/* About */
+/* 02 ABOUT — warm paper, editorial typography, soft parallax */
 
 .about {
   overflow: clip;
 }
 
+.about::before {
+  content: "";
+  position<|place_holder_mm_span_0442|>: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradientassignment(70% 50% at 82% 8%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(50% 40% at 0% 100%, rgba(17, 16, 14, 0.05), rgba(17, 16, 14, 0) 70%);
+}
+
 .about .container {
   position: relative;
+  z-index: 1;
 }
 
 .about-ghost {
   position: absolute;
-  top: -3vw;
+  top: -2vw;
   right: -1vw;
   z-index: 0;
   font-family: var(--serif);
@@ -18,7 +29,7 @@
   font-size: clamp(9rem, 20vw, 20rem);
   line-height: 0.8;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(18, 17, 15, 0.09);
+  -webkit-text-stroke: 1px rgba(17, 16, 14, 0.1);
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
@@ -42,7 +53,7 @@
   font-size: 13px;
   line-height: 2;
   letter-spacing: 0.22em;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .about-side-cn {
@@ -51,7 +62,7 @@
   font-family: var(--serif-cn);
   font-size: 12px;
   letter-spacing: 0.5em;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .about-main {
@@ -60,17 +71,18 @@
 }
 
 .about-statement {
-  margin: 0 0 clamp(40px, 6vw, 96px);
+  margin: 0 0 clamp(44px, 6vw, 100px);
   font-family: var(--serif-cn);
-  font-size: clamp(2.2rem, 4.8vw, 5.2rem);
+  font-size: clamp(2.2rem, 5vw, 5.4rem);
   font-weight: 300;
   line-height: 1.32;
   letter-spacing: 0.03em;
-  color: var(--ink);
+  color: var(--fg);
 }
 
 .about-statement-indent {
   margin-left: clamp(1.4rem, 8.5vw, 8.5rem);
+  font-style: italic;
 }
 
 .about-body {
@@ -91,7 +103,7 @@
   margin: 0 0 1.2em;
   font-size: clamp(14px, 1.05vw, 16px);
   line-height: 2;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .about-copy p:first-child {
@@ -99,7 +111,7 @@
   font-size: clamp(1.15rem, 1.5vw, 1.45rem);
   line-height: 1.9;
   letter-spacing: 0.02em;
-  color: var(--ink);
+  color: var(--fg);
 }
 
 .about-sign {
@@ -107,7 +119,7 @@
   font-family: var(--serif-cn);
   font-size: 13px;
   letter-spacing: 0.3em;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .about-directions {
@@ -151,14 +163,14 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: 1rem;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .dir-desc {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.85;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .about-figure {
@@ -166,11 +178,12 @@
   grid-row: 1 / span 2;
   margin: clamp(8px, 2vw, 36px) 0 0;
   position: sticky;
-  top: 110px;
+  top: 108px;
 }
 
 .about-frame {
   width: 100%;
+  box-shadow: 0 30px 70px -40px rgba(17, 16, 14, 0.45);
 }
 
 .about-figure figcaption {

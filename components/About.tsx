@@ -6,9 +6,9 @@ export default function About() {
   const { about } = site;
 
   return (
-    <section id="about" className="section about" aria-label="关于">
+    <section id="about" className="section about chapter chapter--light" aria-label="关于">
       <div className="container">
-        <SectionHead no="01" label={about.eyebrow} />
+        <SectionHead no="02" label={about.eyebrow} right="02 / 07" />
 
         <div className="about-ghost" data-parallax="18" aria-hidden="true">
           About
@@ -46,7 +46,7 @@ export default function About() {
 
             <div className="about-body">
               <div className="about-copy" data-reveal>
-                {about.paragraphs.map((paragraph, index) => (
+                {about.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
                 <p className="about-sign">— {site.name}</p>

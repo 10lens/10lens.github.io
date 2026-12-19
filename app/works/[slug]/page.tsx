@@ -36,11 +36,11 @@ export default async function WorkPage({ params }: Props) {
   const nextCategory = getCategory(next.category);
 
   return (
-    <main id="main" className="detail">
+    <main id="main" className="detail chapter chapter--dark">
       <article>
         <header className="detail-head container">
           <div className="detail-top">
-            <Link href="/#works" className="detail-back">
+            <Link href="/#visuals" className="detail-back">
               <span aria-hidden="true">←</span> 全部作品
             </Link>
             <span className="eyebrow">

@@ -1,47 +1,126 @@
 @import "./styles/header.css";
 @import "./styles/hero.css";
+@import "./styles/portal.css";
 @import "./styles/about.css";
-@import "./styles/works.css";
-@import "./styles/frames.css";
+@import "./styles/visuals.css";
+@import "./styles/music.css";
+@import "./styles/projects.css";
+@import "./styles/interlude.css";
 @import "./styles/notes.css";
 @import "./styles/contact.css";
 @import "./styles/detail.css";
 @import "./styles/cursor.css";
 @import "./styles/responsive-tablet.css";
 @import "./styles/responsive-mobile.css";
-@import "./styles/responsive-mobile-b.css";
 @import "./styles/a11y.css";
 
-/* 旷淡 · Personal Space — tokens, reset, shared utilities */
+/* =====================================================================
+   KUANGDAN - Personal Space
+   Swiss Minimalism x Dark Cinematic x Editorial Design
+   Tokens, chapter colour system, reset, shared utilities
+   ===================================================================== */
 
 :root {
-  --paper: #f2efe8;
-  --paper-soft: #eae6dc;
-  --paper-deep: #e1dcd0;
-  --ink: #12110f;
-  --ink-soft: #1b1a17;
-  --muted: #625e55;
-  --muted-2: #8b867b;
-  --rule: rgba(18, 17, 15, 0.14);
-  --rule-strong: rgba(18, 17, 15, 0.34);
-  --accent: #9d4d2b;
-  --accent-soft: #c07d5b;
-  --graphite: #100f0e;
-  --graphite-soft: #1a1815;
-  --cream: #eee9dd;
-  --cream-muted: #a6a192;
-  --rule-light: rgba(238, 233, 221, 0.16);
+  /* dark cinematic palette */
+  --graphite-0: #070606;
+  --graphite: #0d0c0b;
+  --graphite-2: #131110;
+  --graphite-3: #1b1816;
+  --umber: #15100c;
+  --umber-2: #1f1712;
+  --cream: #ece7da;
+  --cream-strong: #f7f3e9;
+  --cream-2: #a9a394;
+  --cream-3: #746f63;
 
+  /* light editorial palette (no pure white) */
+  --paper: #ebe6da;
+  --paper-2: #e3ded1;
+  --paper-3: #d7d1c2;
+  --ink: #11100e;
+  --ink-2: #1e1c18;
+  --muted: #5d584e;
+  --muted-2: #8b867b;
+
+  /* accent */
+  --accent: #9c4c29;
+  --accent-soft: #c98362;
+  --ember: #d6945c;
+
+  /* typography */
   --serif: "Cormorant Garamond Variable", "Noto Serif SC Variable", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
   --serif-cn: "Noto Serif SC Variable", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
   --sans: "Inter Variable", "Noto Sans SC Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 
-  --pad: clamp(20px, 4.4vw, 72px);
+  /* layout + motion */
+  --pad: clamp(20px, 4.4vw, 76px);
   --gap: clamp(16px, 1.6vw, 28px);
   --container: 1680px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* semantic defaults (dark). Chapters override these. */
+  --fg: var(--cream);
+  --fg-muted: var(--cream-2);
+  --fg-faint: var(--cream-3);
+  --rule: rgba(236, 231, 218, 0.14);
+  --rule-strong: rgba(236, 231, 218, 0.32);
+  --surface: #191614;
 }
+
+/* ---------- chapter colour contexts ---------- */
+
+.chapter {
+  position: relative;
+  background: var(--ch-bg);
+  color: var(--ch-fg);
+  --fg: var(--ch-fg);
+  --fg-muted: var(--ch-fg-muted);
+  --fg-faint: var(--ch-fg-faint);
+  --rule: var(--ch-rule);
+  --rule-strong: var(--ch-rule-strong);
+  --surface: var(--ch-surface);
+}
+
+.chapter--dark {
+  --ch-bg: var(--graphite);
+  --ch-fg: var(--cream);
+  --ch-fg-muted: var(--cream-2);
+  --ch-fg-faint: var(--cream-3);
+  --ch-rule: rgba(236, 231, 218, 0.13);
+  --ch-rule-strong: rgba(236, 231, 218, 0.3);
+  --ch-surface: #181614;
+  --accent: var(--accent-soft);
+}
+
+.chapter--umber {
+  --ch-bg: var(--umber);
+  --ch-fg: #ede6d8;
+  --ch-fg-muted: #aea08f;
+  --ch-fg-faint: #7a6c5d;
+  --ch-rule: rgba(236, 222, 204, 0.13);
+  --ch-rule-strong: rgba(236, 222, 204, 0.3);
+  --ch-surface: var(--umber-2);
+}
+
+.chapter--light {
+  --ch-bg: var(--paper);
+  --ch-fg: var(--ink);
+  --ch-fg-muted: var(--muted);
+  --ch-fg-faint: var(--muted-2);
+  --ch-rule: rgba(17, 16, 14, 0.14);
+  --ch-rule-strong: rgba(17, 16, 14, 0.34);
+  --ch-surface: var(--paper-3);
+  --accent: #9c4c29;
+}
+
+.chapter--paper2 {
+  --ch-bg: var(--paper-2);
+  --ch-surface: #cdc6b5;
+}
+
+/* ---------- reset ---------- */
 
 *,
 *::before,
@@ -53,13 +132,14 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto;
   overflow-x: clip;
-  scrollbar-color: #b4aea0 var(--paper);
+  scrollbar-color: #49443b var(--graphite);
+  background: var(--graphite);
 }
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--graphite);
+  color: var(--cream);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.7;
@@ -126,12 +206,12 @@ button {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--paper);
+  background: var(--accent-soft);
+  color: var(--graphite);
 }
 
 :focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 1px solid var(--accent-soft);
   outline-offset: 4px;
 }
 
@@ -141,8 +221,8 @@ button {
   left: 16px;
   z-index: 500;
   padding: 10px 16px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--cream);
+  color: var(--graphite);
   font-size: 12px;
   letter-spacing: 0.08em;
 }
@@ -151,6 +231,8 @@ button {
   top: 16px;
 }
 
+/* ---------- shared type ---------- */
+
 .eyebrow {
   font-family: var(--sans);
   font-size: 10.5px;
@@ -158,7 +240,7 @@ button {
   line-height: 1.5;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .caption {
@@ -166,7 +248,7 @@ button {
   font-size: 10.5px;
   line-height: 1.6;
   letter-spacing: 0.14em;
-  color: var(--muted);
+  color: var(--fg-muted);
 }
 
 .container {
@@ -177,7 +259,6 @@ button {
 }
 
 .section {
-  position: relative;
   padding-block: clamp(84px, 12vw, 180px);
 }
 
@@ -209,27 +290,19 @@ button {
   color: var(--accent);
 }
 
+.section-head-label {
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: var(--fg-muted);
+}
+
 .section-head-rule {
   flex: 1;
   height: 1px;
   background: var(--rule);
 }
 
-.section-head--light {
-  border-top-color: var(--rule-light);
-}
-
-.section-head--light .section-head-rule {
-  background: var(--rule-light);
-}
-
-.section-head--light .section-head-label {
-  color: var(--cream-muted);
-}
-
-.section-head--light .section-head-no {
-  color: var(--accent-soft);
-}
+/* ---------- reveal initial states ---------- */
 
 .js [data-reveal] {
   opacity: 0;
@@ -244,10 +317,12 @@ button {
   clip-path: inset(0 0 100% 0);
 }
 
+/* ---------- frames ---------- */
+
 .frame {
   position: relative;
   overflow: hidden;
-  background: var(--paper-deep);
+  background: var(--surface);
 }
 
 .frame-inner {
@@ -260,4 +335,47 @@ button {
   object-fit: cover;
   transition: transform 1.3s var(--ease);
   will-change: transform;
+}
+
+/* ---------- cinematic texture layers ---------- */
+
+.grain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.vignette-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 42%, rgba(7, 6, 6, 0) 42%, rgba(7, 6, 6, 0.58) 100%);
+}
+
+/* mouse depth: driven by JS lerp on :root (see SiteMotion) */
+[data-mouse-depth] {
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--depth, 0) * 1px),
+    calc(var(--my, 0) * var(--depth, 0) * 1px),
+    0
+  );
+  will-change: transform;
+}
+
+/* uniform chapter hinge line used by several sections */
+.chapter-seam {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 0;
+  height: 1px;
+  background: var(--rule);
+  z-index: 4;
+  pointer-events: none;
 }

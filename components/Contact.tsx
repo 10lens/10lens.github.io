@@ -1,13 +1,30 @@
+import Image from "next/image";
+import type { CSSProperties } from "react";
 import { site } from "@/lib/site";
 import SectionHead from "./SectionHead";
+
+const depth = (value: number) =>
+  ({ "--depth": value }) as unknown as CSSProperties;
 
 export default function Contact() {
   const { contact } = site;
 
   return (
-    <section id="contact" className="section contact" aria-label="联系">
-      <div className="container">
-        <SectionHead no="04" label="CONTACT — 联系" />
+    <section id="contact" className="contact chapter chapter--dark" aria-label="联系">
+      <div className="contact-bg" aria-hidden="true">
+        <div className="contact-bg-inner" data-mouse-depth style={depth(-6)}>
+          <Image src="/images/hero-main.jpg" alt="" fill sizes="100vw" quality={78} />
+        </div>
+        <div className="contact-veil" />
+        <div className="grain-layer" />
+      </div>
+
+      <div className="contact-ghost" data-parallax="16" aria-hidden="true">
+        trace.
+      </div>
+
+      <div className="container contact-inner">
+        <SectionHead no="07" label="CONTACT — 联系" right="07 / 07" />
 
         <div className="contact-main">
           <h2 className="contact-title">
@@ -17,11 +34,7 @@ export default function Contact() {
               </span>
             </span>
             <span className="line-mask contact-title-line2">
-              <span
-                className="rise"
-                data-reveal="rise"
-                data-reveal-delay="0.1"
-              >
+              <span className="rise" data-reveal="rise" data-reveal-delay="0.1">
                 {contact.titleLines[1]}
               </span>
             </span>
@@ -47,9 +60,7 @@ export default function Contact() {
           <div className="contact-foot" data-reveal>
             <div className="contact-foot-brand">
               <span className="contact-name">{site.name}</span>
-              <span className="eyebrow">
-                {site.nameEn} — PERSONAL SPACE
-              </span>
+              <span className="eyebrow">{site.nameEn} — PERSONAL SPACE</span>
             </div>
             <p className="contact-foot-sign">{contact.footerNote}</p>
             <a href="#top" className="back-top">

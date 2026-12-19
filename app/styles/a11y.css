@@ -14,7 +14,8 @@
   .hero-topline,
   .hero-main-wrap,
   .hero-small-wrap,
-  .hero-bg-wrap {
+  .hero-orb,
+  .hero-bg {
     animation: none !important;
     opacity: 1 !important;
     clip-path: none !important;
@@ -29,46 +30,71 @@
     clip-path: none !important;
   }
 
+  [data-mouse-depth] {
+    transform: none !important;
+  }
+
   .hero-bg-layer,
   .hero-title,
   .hero-sign,
   .about-ghost,
   .frame-inner,
-  .interlude-bg-inner {
+  .contact-ghost,
+  .portal-media,
+  .portal-media-inner,
+  .portal-copy,
+  .portal-wash,
+  .v-slide-inner,
+  .v-media-inner,
+  .music-back,
+  .music-score,
+  .music-score-inner,
+  .music-copy,
+  .music-line,
+  .music-track-link,
+  .il-layer,
+  .il-layer-inner,
+  .il-line,
+  .il-wash,
+  .visuals-back,
+  .visuals-track {
     transform: none !important;
     opacity: 1 !important;
+    clip-path: none !important;
   }
 
-  .frames {
+  .portal {
     height: auto !important;
-    padding: clamp(56px, 10vw, 100px) 0 48px;
   }
 
-  .frames-sticky {
-    position: static;
-    height: auto;
-    overflow: visible;
+  .portal-sticky {
+    position: relative !important;
+    height: auto !important;
+    min-height: 94svh;
   }
 
-  .frames-top {
-    position: static;
-    padding-bottom: 28px;
-  }
-
-  .frames-track {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 18px;
-    transform: none !important;
-    scroll-snap-type: x mandatory;
-  }
-
-  .frame-card .frame-card-media {
-    transform: none !important;
-  }
-
-  .frames-bottom {
+  .portal-wash,
+  .il-wash {
     display: none;
+  }
+
+  .visuals,
+  .music,
+  .interlude {
+    height: auto !important;
+  }
+
+  .visuals-viewport,
+  .music-viewport {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .il-sticky {
+    position: relative !important;
+    height: auto !important;
+    min-height: 96svh;
   }
 
   .about-figure {

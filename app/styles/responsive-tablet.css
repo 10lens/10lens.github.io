@@ -11,6 +11,19 @@
     display: none;
   }
 
+  .section-head {
+    margin-bottom: clamp(32px, 6vw, 56px);
+  }
+
+  .hero-stage {
+    min-height: 58svh;
+  }
+
+  .hero-orb {
+    right: 8vw;
+    bottom: 10vh;
+  }
+
   .about-aside {
     grid-column: 1 / -1;
     display: flex;
@@ -44,52 +57,22 @@
     grid-column: 9 / span 4;
   }
 
-  .works-title {
+  .projects-title {
     grid-column: 1 / -1;
   }
 
-  .works-lead {
+  .projects-lead {
     grid-column: 1 / -1;
     margin-top: 24px;
     max-width: 34em;
   }
 
-  .category {
-    display: block;
+  .p-card--a {
+    width: 88%;
   }
 
-  .cat-head {
-    position: static;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 20px;
-    align-items: baseline;
-    margin-bottom: 36px;
-  }
-
-  .cat-no {
-    grid-column: 1 / -1;
-    margin-bottom: 6px;
-  }
-
-  .cat-name {
-    margin: 0;
-  }
-
-  .cat-zh {
-    grid-column: 1 / -1;
-    margin-top: 8px;
-  }
-
-  .cat-lead {
-    grid-column: 1 / -1;
-    max-width: 34em;
-    margin-top: 12px;
-  }
-
-  .cat-count {
-    grid-column: 1 / -1;
-    margin-top: 4px;
+  .p-card--b {
+    width: 84%;
   }
 
   .notes-title-wrap {
@@ -108,5 +91,10 @@
 
   .detail-aside {
     grid-column: 9 / span 4;
+  }
+
+  .contact-ghost {
+    bottom: 10vh;
+    font-size: 26vw;
   }
 }

@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 const navItems = [
   { no: "01", label: "关于", en: "About", hash: "#about" },
-  { no: "02", label: "作品", en: "Works", hash: "#works" },
+  { no: "02", label: "作品", en: "Works", hash: "#visuals" },
   { no: "03", label: "随笔", en: "Notes", hash: "#notes" },
   { no: "04", label: "联系", en: "Contact", hash: "#contact" },
 ];

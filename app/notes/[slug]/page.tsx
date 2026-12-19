@@ -27,7 +27,7 @@ export default async function NotePage({ params }: Props) {
   if (!note) notFound();
 
   return (
-    <main id="main" className="detail">
+    <main id="main" className="detail chapter chapter--dark">
       <article className="note-page container">
         <header className="note-head">
           <Link href="/#notes" className="detail-back">
