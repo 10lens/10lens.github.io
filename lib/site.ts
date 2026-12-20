@@ -6,8 +6,15 @@ export const site = {
   title: "旷淡 · 10Lens — A Space to Create, Explore and Remember",
   description:
     "旷淡（KUANGDAN）的个人空间 10Lens：一个对影像、音乐、文字与技术保持兴趣的学生。摄影、声音与代码，以及一些正在变成真实作品的想法。",
-  /* 联系方式目前保持占位。真实邮箱、微信与社交账号待确认后再替换。 */
-  email: "hello@example.com",
+  /* 联系方式：已确认可展示（2026-12-20）。 */
+  email: "nickzou2011@163.com",
+  emails: ["nickzou2011@163.com", "dinosouregg@gmail.com"],
+  wechat: "DinosourEgg",
+  socials: [
+    { label: "GitHub", href: "https://github.com/10lens/" },
+    { label: "Bilibili", href: "https://space.bilibili.com/446634704" },
+    { label: "网易云音乐", href: "https://music.163.com/#/artist?id=95802140" },
+  ],
   year: 2026,
   volume: "VOL. 01 — 10LENS",
   about: {

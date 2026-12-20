@@ -218,10 +218,51 @@
 
 .menu-foot-mail {
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   border-bottom: 1px solid var(--rule-light);
   padding-bottom: 2px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.menu-foot-mail:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+
+.menu-foot-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.menu-foot-wechat {
+  color: var(--cream-muted);
+}
+
+.menu-foot-socials {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.menu-foot-socials a {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--cream-muted);
+  border-bottom: 1px solid var(--rule-light);
+  padding-bottom: 2px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.menu-foot-socials a:hover {
+  color: var(--cream-strong);
+  border-color: rgba(236, 231, 218, 0.6);
 }
 
 

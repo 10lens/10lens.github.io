@@ -99,9 +99,24 @@ export default function Header() {
         <div className="menu-foot">
           <span className="eyebrow">{site.lens}</span>
           <span className="eyebrow">{site.signature}</span>
-          <a className="menu-foot-mail" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
+          <div className="menu-foot-contacts">
+            {site.emails.map((mail) => (
+              <a className="menu-foot-mail" href={`mailto:${mail}`} key={mail}>
+                {mail}
+              </a>
+            ))}
+            <span className="eyebrow menu-foot-wechat">WeChat — {site.wechat}</span>
+          </div>
+          <ul className="menu-foot-socials">
+            {site.socials.map((social) => (
+              <li key={social.href}>
+                <a href={social.href} target="_blank" rel="noreferrer">
+                  {social.label}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </>

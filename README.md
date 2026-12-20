@@ -104,7 +104,7 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 
 ## 八、仍需你补充的个人内容
 
-1. `lib/site.ts`：联系方式目前保留占位（`hello@example.com`）。资料中的真实邮箱、微信与 B 站 / GitHub / 网易云账号尚未默认公开——按资料「联系方式使用可编辑占位符，未经确认不得显示真实邮箱或社交账号」，确认展示哪些后再替换。
+1. `lib/site.ts`：联系方式已按你的确认公开（邮箱 `nickzou2011@163.com`、`dinosouregg@gmail.com`；微信 `DinosourEgg`；GitHub、Bilibili、网易云音乐主页）。如需调整显示项，改 `emails / wechat / socials` 即可，页头、结尾、移动菜单会同步。
 2. `lib/works.ts`（已按资料整合，共 8 条）：music 四条为真实项目（夏间小事、雨未落、慢了七分钟、未完成的回声）并附网易云链接；projects 两条为作文描摹工作台（附 GitHub）与预留空位「留白」；visuals 两条**仍是占位视觉**，图片为自制抽象图，待你提供真实摄影 / 动态影像作品后替换（条目内已注明替换方式）。
 3. `public/audio/echoes-unfinished.mp3`：《未完成的回声》完整版（3:01，60 BPM，程序作曲并逐音符合成；封面 `work-echoes-1/2/3.jpg` 由真实音频波形与频谱生成）。夏间小事 / 雨未落暂无音频文件，详情页只给出网易云链接；慢了七分钟未发布，不放置播放器。
 3b. 器材与方向已写入数据与页面（`site.visuals.gear` 与画廊头部）；视觉作品到位后可替换 `work-mist-* / work-city-*` 占位图。

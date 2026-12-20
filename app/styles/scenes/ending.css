@@ -137,19 +137,95 @@
   color: rgba(236, 231, 218, 0.72);
 }
 
+.ending-contact {
+  margin-top: clamp(20px, 3.4vh, 34px);
+  pointer-events: auto;
+}
+
+.ending-mails {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+
 .ending-mail {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: clamp(20px, 3.4vh, 34px);
   padding-bottom: 6px;
   border-bottom: 1px solid rgba(236, 231, 218, 0.3);
   font-family: var(--sans);
   font-size: clamp(0.82rem, 0.95vw, 0.95rem);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: rgba(247, 243, 233, 0.88);
-  pointer-events: auto;
   transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.ending-channels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin-top: 16px;
+}
+
+.ending-socials {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.ending-social {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(236, 231, 218, 0.22);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(236, 231, 218, 0.68);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.ending-social:hover {
+  color: var(--cream-strong);
+  border-color: rgba(247, 243, 233, 0.7);
+}
+
+.ending-social span {
+  color: var(--accent-soft);
+  font-size: 10px;
+}
+
+.ending-wechat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(236, 231, 218, 0.6);
+}
+
+.ending-wechat .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(236, 231, 218, 0.4);
+}
+
+.ending-wechat-id {
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(236, 231, 218, 0.22);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(247, 243, 233, 0.86);
 }
 
 .ending-mail:hover {
@@ -232,9 +308,27 @@
     letter-spacing: 0.2em;
   }
 
-  .ending-mail {
+  .ending-contact {
     margin-top: 18px;
+  }
+
+  .ending-mails {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ending-mail {
     font-size: 0.8rem;
+  }
+
+  .ending-channels {
+    margin-top: 14px;
+    gap: 10px 18px;
+  }
+
+  .ending-socials {
+    gap: 8px 16px;
   }
 
   .ending-foot {
