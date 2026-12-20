@@ -94,7 +94,7 @@
 ### 新增设计资产
 
 - 原创相机推进序列：`public/images/sequence/intro/000–059.webp`（1280×720，3.36 MB）、`intro-m/000–035.webp`（800×450，0.50 MB）、`intro-poster.webp`。同一连续场景（远山剪影、层间雾、光门、浮尘、末帧纸色），按 `zc^depth` 透视推进。
-- 原创音频：`public/audio/echoes-unfinished.mp3`（完整版 3 分 01 秒，192 kbps，约 4.2 MB；60 BPM，引子—主题—变奏—中段—回归—尾声；作品条目 `works/echoes-unfinished`，封面与画廊图由真实音频波形/频谱生成）。
+- 原创音频：`public/audio/echoes-unfinished.mp3`（在线 320 kbps；母带 `releases/echoes-unfinished-48k-24bit.wav`，48 kHz/24-bit、−14 LUFS、真峰 −1 dBTP；纯钢琴版 `echoes-unfinished-pure-piano-48k-24bit.wav`；3 分 01 秒，60 BPM；钢琴 VSO2 采样 + VSO2 大提琴/小提琴弦乐铺底）。
 
 ### 实现过程中修复的关键问题
 
@@ -133,3 +133,4 @@
 - 联系方式确认（2026-12-20）：数据全部保存在 `lib/site.ts`；展示收敛为——页头 / 结尾只保留主邮箱 `nickzou2011@163.com`，第二邮箱、微信 `DinosourEgg` 与 GitHub / Bilibili / 网易云音乐收进移动端菜单底部。
 - 音乐音色（2026-12-20）：《未完成的回声》由纯加法合成钢琴改为 **VSO2 Piano 真实采样**（Versilian Studios，CC-BY 3.0，via nbrosowsky/tonejs-instruments）离线回放；`gen_music_sampled.py` 实现采样映射、力度→增益 + 低通亮度、制音释放、人性化抖动、卷积混响与轻铺底；响度 I −19.6 LUFS / LRA 7.5 LU / 真峰 −1.3 dBFS；作品封面同步按新音频重新生成。
 - 铺底混音（2026-12-20）：主版本提高合成铺底存在感——带通 75–2100 Hz、新增 4 次泛音与慢速漂移、RMS 提到主钢琴的 34%（约 −9.4 dB）；保留纯钢琴版 `echoes-unfinished-pure.mp3` 并在作品详情页做「版本对照」。
+- 发行级重制（2026-12-20）：钢琴 VSO2 采样；铺底改为 VSO2 大提琴/小提琴真实采样（每音 3 条微失谐声部、慢速起伏、立体声分布，70–4200 Hz 带通，RMS 为主钢琴的 45%）；修正弱奏过暗（低通改为 640 Hz–16.2 kHz 映射）；卷积混响 + 4.8–11.6 kHz 空气提升 + 轻饱和；EBU R128 loudnorm 两遍处理到 −14 LUFS / TP −1.0 dBTP；输出 48 kHz/24-bit WAV 与 320 kbps MP3；纯钢琴版同标准输出。

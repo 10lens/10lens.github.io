@@ -24,7 +24,7 @@ export const musicTracks: MusicTrack[] = [
     titleEn: "Echoes, Unfinished",
     year: "2026",
     src: asset("/audio/echoes-unfinished.mp3"),
-    note: "原创作品 · 3 分 01 秒 · 真实钢琴采样 + 程序编曲 — 详情见 M.04",
+    note: "原创作品 · 3 分 01 秒 · 钢琴 + 弦乐采样 · 发行级母带 — 详情见 M.04",
     isDemo: false,
   },
 ];
