@@ -113,6 +113,10 @@ public/images/          25 张原创程序生成影像（约 8.2 MB）
 
 ## 部署
 
+> 完整的 GitHub Pages / Vercel / 服务器部署步骤、压缩包目录结构与排错见 [DEPLOY.md](./DEPLOY.md)。
+
+**GitHub Pages（已内置支持）**：项目自带 `.github/workflows/deploy.yml` 与 `npm run build:pages`（静态导出到 `out/`）。推送到 GitHub 仓库，在 Settings → Pages → Source 选择 **GitHub Actions** 即可自动构建发布；项目站点子路径与站点地址由工作流自动推导（也可用仓库变量 `NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_BASE_PATH` 覆盖）。
+
 **Vercel（推荐）**：推送到 GitHub 后 Import，框架自动识别 Next.js；设置环境变量 `NEXT_PUBLIC_SITE_URL=https://your-domain.com`。
 
 **Node 服务器 / 容器**：`npm ci && npm run build && NEXT_PUBLIC_SITE_URL=... npm run start`（默认 3000），前置 Nginx / Caddy 终止 HTTPS；`sharp` 由 `npm ci` 一并安装用于图片优化。
@@ -127,6 +131,7 @@ public/images/          25 张原创程序生成影像（约 8.2 MB）
 
 - Git 标签：`v1-light-editorial`（对应提交 `bb699b3`，可用 `git checkout v1-light-editorial` 查看或另建分支恢复）。
 - 打包备份：`backups/kuangdan-v1-light-editorial-20261220.tar.gz`（含源码与 24 张原素材，已加入 `.gitignore` 不会被后续提交影响）。
+- 发布压缩包：`releases/kuangdan-v1-light-editorial.zip`（备份版）、`releases/kuangdan-v2-dark-cinematic.zip`（当前版，含 GitHub Pages 配置）；zip 内带顶级目录，不含 `node_modules` 与 `.next`。
 
 ## 待补充的个人信息与素材
 

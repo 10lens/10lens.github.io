@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { gsap } from "@/lib/gsap";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 
 const depth = (value: number) =>
   ({ "--depth": value }) as unknown as CSSProperties;
@@ -55,7 +56,7 @@ export default function Hero() {
         <div className="hero-bg-layer">
           <div className="hero-bg-inner" data-mouse-depth style={depth(8)}>
             <Image
-              src="/images/contact.jpg"
+              src={asset("/images/contact.jpg")}
               alt=""
               fill
               priority
@@ -106,7 +107,7 @@ export default function Hero() {
           <div className="hero-main-wrap">
             <div className="hero-main" data-mouse-depth style={depth(30)}>
               <Image
-                src="/images/hero-main.jpg"
+                src={asset("/images/hero-main.jpg")}
                 alt="雾中透出的一线暖光，映在深色的水面上"
                 fill
                 priority
@@ -122,7 +123,7 @@ export default function Hero() {
           <div className="hero-small-wrap">
             <div className="hero-small" data-mouse-depth style={depth(-20)}>
               <Image
-                src="/images/hero-small.jpg"
+                src={asset("/images/hero-small.jpg")}
                 alt="浅色墙面上的柔和光影与一道细长的影子"
                 fill
                 sizes="(max-width: 767px) 28vw, 13vw"

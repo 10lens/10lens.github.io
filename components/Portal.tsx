@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { gsap } from "@/lib/gsap";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 
 const depth = (value: number) =>
   ({ "--depth": value }) as unknown as CSSProperties;
@@ -59,7 +60,7 @@ export default function Portal() {
       <div className="portal-sticky">
         <div className="portal-media" data-mouse-depth style={depth(-8)} aria-hidden="true">
           <div className="portal-media-inner">
-            <Image src="/images/portal.jpg" alt="" fill sizes="100vw" quality={86} />
+            <Image src={asset("/images/portal.jpg")} alt="" fill sizes="100vw" quality={86} />
           </div>
           <div className="portal-shade" />
         </div>

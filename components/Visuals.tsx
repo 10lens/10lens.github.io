@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { works } from "@/lib/works";
+import { asset } from "@/lib/asset";
 import type { Work } from "@/lib/works";
 
 type Slide =
@@ -137,7 +138,7 @@ export default function Visuals() {
                         aria-hidden="true"
                       >
                         <Image
-                          src={slide.work.cover}
+                          src={asset(slide.work.cover)}
                           alt={slide.work.coverAlt}
                           fill
                           sizes="(max-width: 1023px) 92vw, 42vw"
@@ -175,7 +176,7 @@ export default function Visuals() {
                         aria-hidden="true"
                       >
                         <Image
-                          src={slide.src}
+                          src={asset(slide.src)}
                           alt={slide.alt}
                           fill
                           sizes="(max-width: 1023px) 80vw, 34vw"

@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { gsap } from "@/lib/gsap";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 import { works } from "@/lib/works";
 
 const depth = (value: number) =>
@@ -99,7 +100,7 @@ export default function Music() {
             <div className="music-score-media">
               <div className="music-score-inner" data-mouse-depth style={depth(-10)}>
                 <Image
-                  src="/images/work-score-1.jpg"
+                  src={asset("/images/work-score-1.jpg")}
                   alt="纸上被拉长的一条暖红色旋律线"
                   fill
                   sizes="(max-width: 1023px) 92vw, 34vw"
@@ -114,7 +115,7 @@ export default function Music() {
             <div className="music-score-media">
               <div className="music-score-inner" data-mouse-depth style={depth(14)}>
                 <Image
-                  src="/images/work-trails-2.jpg"
+                  src={asset("/images/work-trails-2.jpg")}
                   alt=""
                   fill
                   sizes="(max-width: 1023px) 56vw, 15vw"

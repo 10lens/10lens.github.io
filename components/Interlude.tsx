@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 
 const layers = [
   { src: "/images/hero-bg.jpg", alt: "" },
@@ -73,7 +74,7 @@ export default function Interlude() {
           {layers.map((layer, index) => (
             <div className={`il-layer il-layer--${index + 1}`} key={layer.src}>
               <div className="il-layer-inner">
-                <Image src={layer.src} alt={layer.alt} fill sizes="100vw" quality={86} />
+                <Image src={asset(layer.src)} alt={layer.alt} fill sizes="100vw" quality={86} />
               </div>
             </div>
           ))}
