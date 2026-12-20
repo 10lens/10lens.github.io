@@ -4,15 +4,16 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { asset } from "@/lib/asset";
+import { site } from "@/lib/site";
 import { works } from "@/lib/works";
 
 const VISUALS = works.filter((work) => work.category === "visuals");
 
 const PLATES = [
-  { src: "/images/work-mist-2.jpg", alt: "更暗的雾景，山脊连成柔软的波浪", cap: "雾退到山背后 — 02", ratio: "4 / 5" },
-  { src: "/images/work-city-2.jpg", alt: "失焦的城市灯光，横向铺开", cap: "雨把灯拉长 — 04", ratio: "4 / 3" },
-  { src: "/images/work-trails-2.jpg", alt: "暖色长曝光光轨穿过画面", cap: "一段旋律经过房间 — 06", ratio: "1 / 1" },
-  { src: "/images/work-grid-2.jpg", alt: "透视网格线汇向远处的光点", cap: "线条走向消失点 — 08", ratio: "4 / 5" },
+  { src: "/images/work-mist-2.jpg", alt: "层叠的雾中山影（占位视觉）", cap: "PHOTOGRAPHY — 摄影", ratio: "4 / 5" },
+  { src: "/images/work-city-2.jpg", alt: "夜色里的城市灯光（占位视觉）", cap: "MOTION — 动态影像", ratio: "4 / 3" },
+  { src: "/images/work-trails-2.jpg", alt: "流动的光轨（占位视觉）", cap: "AERIAL — 航拍", ratio: "1 / 1" },
+  { src: "/images/work-grid-2.jpg", alt: "透视网格线（占位视觉）", cap: "POST — 后期", ratio: "4 / 5" },
 ];
 
 export default function VisualsScene() {
@@ -166,7 +167,7 @@ export default function VisualsScene() {
 
           <div className="vsl-copy">
             <article className="vsl-feature vsl-feature--a">
-              <p className="eyebrow">01 / 02 — FEATURED FRAME</p>
+              <p className="eyebrow">01 / 02 — VISUAL PLACEHOLDER</p>
               <h2 className="vsl-title">
                 <Link href={`/works/${a.slug}`} data-cursor="view">
                   <span className="vsl-title-zh">{a.title}</span>
@@ -187,7 +188,7 @@ export default function VisualsScene() {
             </article>
 
             <article className="vsl-feature vsl-feature--b">
-              <p className="eyebrow">02 / 02 — FEATURED FRAME</p>
+              <p className="eyebrow">02 / 02 — VISUAL PLACEHOLDER</p>
               <h2 className="vsl-title">
                 <Link href={`/works/${b.slug}`} data-cursor="view">
                   <span className="vsl-title-zh">{b.title}</span>
@@ -209,7 +210,7 @@ export default function VisualsScene() {
           </div>
 
           <div className="vsl-caption">
-            <p className="eyebrow">02 — CITY, BREATHING / {b.year}</p>
+            <p className="eyebrow">PLACEHOLDER STUDY — {b.titleEn} / 待替换为真实作品</p>
           </div>
 
           <div className="vsl-progress" aria-hidden="true">
@@ -227,8 +228,11 @@ export default function VisualsScene() {
       <section className="vsl-gallery-sec" ref={galleryRef} aria-label="影像作品横向序列">
         <div className="vsl-gallery-stage">
           <div className="vsl-gallery-head">
-            <p className="eyebrow">SELECTED FRAMES — 影像序列</p>
-            <p className="eyebrow">纵滚驱动 · 横移浏览</p>
+            <div className="vsl-gallery-head-main">
+              <p className="eyebrow">SELECTED FRAMES — 影像序列 / 占位视觉</p>
+              <p className="eyebrow vsl-gear">{site.visuals.gear}</p>
+            </div>
+            <p className="eyebrow">{site.visuals.strap}</p>
           </div>
           <div className="vsl-track">
             {VISUALS.map((work, index) => (

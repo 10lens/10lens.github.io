@@ -261,6 +261,30 @@
   color: rgba(236, 231, 218, 0.55);
 }
 
+.vsl-gallery-head {
+  align-items: flex-start;
+}
+
+.vsl-gallery-head-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(46rem, 58vw);
+}
+
+.vsl-gallery-head-main .vsl-gear {
+  color: rgba(236, 231, 218, 0.34);
+  line-height: 1.75;
+  letter-spacing: 0.13em;
+}
+
+@media (max-width: 767px) {
+  .vsl-gear {
+    display: none;
+  }
+}
+
 .vsl-track {
   position: absolute;
   left: 0;

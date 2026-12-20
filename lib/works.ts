@@ -16,11 +16,17 @@ export interface WorkImage {
   caption: string;
 }
 
+export interface WorkLink {
+  label: string;
+  href: string;
+}
+
 export interface Work {
   slug: string;
   category: CategoryId;
   title: string;
   titleEn: string;
+  /** 未提供日期时使用 "—" */
   year: string;
   medium: string;
   summary: string;
@@ -33,9 +39,11 @@ export interface Work {
   /** CSS aspect-ratio，例如 "4 / 3" */
   ratio: string;
   images: WorkImage[];
-  /** 详情页 STATUS 一栏。当前条目为可编辑占位内容。 */
+  /** 详情页 STATUS 一栏。 */
   status: string;
-  /** 可选：填入真实音频地址后，详情页会显示试听控件 */
+  /** 可选：外部链接（作品发布页、仓库地址等） */
+  links?: WorkLink[];
+  /** 可选：真实音频地址；没有文件时不放置播放器 */
   audio?: string;
 }
 
@@ -44,28 +52,30 @@ export const categories: WorkCategory[] = [
     id: "visuals",
     no: "01",
     name: "Visuals",
-    zh: "摄影、视频、影像记录",
-    lead: "把看见的留下来。照片、短片，以及一些关于光线的练习。",
+    zh: "摄影 · 动态影像 · 航拍 · 后期",
+    lead: "把看见的留下来。照片、视频、航拍，以及从素材到成片的后期过程。",
   },
   {
     id: "music",
     no: "02",
     name: "Music",
-    zh: "原创音乐、编曲、音乐实验",
-    lead: "把听见的写下来。钢琴、吉他、编曲，和一些还没有结尾的旋律。",
+    zh: "钢琴 · 吉他 · 编曲 · MIDI 制作",
+    lead: "把听见的写下来。夏日片刻、雨前的空气，和一些还在打磨的歌。",
   },
   {
     id: "projects",
     no: "03",
     name: "Projects",
     zh: "个人软件项目、创意工具、技术实践",
-    lead: "把想到的做出来。小工具、界面实验，和认真对待的代码。",
+    lead: "把想到的做出来。从实际使用需求出发的小工具与桌面应用。",
   },
 ];
 
 /**
- * 以下作品条目为可编辑占位内容，标题、描述与图片均可替换。
- * 图片由本项目的程序生成，位于 public/images/。
+ * 作品数据。
+ * - visuals：当前两件为「占位视觉」，图像由程序生成，不代表真实摄影作品；替换真实作品时更新条目与图片即可。
+ * - music：夏间小事、雨未落、慢了七分钟为真实创作项目（以提供的资料为准）；未完成的回声为原创程序作曲作品。
+ * - projects：作文描摹工作台为真实个人项目；留白为预留空位。
  */
 export const works: Work[] = [
   {
@@ -73,148 +83,194 @@ export const works: Work[] = [
     category: "visuals",
     title: "雾中风景",
     titleEn: "Landscape in Mist",
-    year: "2025",
-    medium: "摄影 · 影像",
-    summary: "一组关于清晨、距离和看不清的边的照片。",
-    lead: "雾把远处变得很轻。这组照片拍于几个没有计划的清晨，画面里没有明确的主体，只有一层一层退远的光。",
+    year: "—",
+    medium: "占位视觉 · 待替换为摄影作品",
+    summary: "一处视觉版式占位：等待替换为真实的摄影作品。",
+    lead: "这里的画面是项目自制的抽象占位视觉，用来预留一张（或一组）大幅照片的位置。",
     body: [
-      "我习惯在天亮之前出门，沿着熟悉的河岸走一段。雾最浓的时候，连对岸的树都只剩下一个轮廓，世界像被擦去了一半。",
-      "这组照片想保留的正是那种不确定：看不清边界，也说不清距离。它不记录某一个地点，只记录光在空气里停留的方式。",
+      "这个条目预留给真实的摄影作品。当前的图像由程序生成，不代表任何已经拍摄的作品，也不对应具体的拍摄经历。",
+      "替换方式：把真实照片放入 public/images/，再在 lib/works.ts 中更新标题、类别、日期、说明与图组即可。",
     ],
-    note: "视觉素材为项目内置的占位影像，可替换为真实作品照片。",
-    quote: "看不清的地方，不一定需要被照亮。",
+    note: "占位条目：图片为自制抽象视觉，等待替换为真实作品。",
+    quote: "真实的作品，会从这里开始。",
     cover: "/images/work-mist-1.jpg",
-    coverAlt: "层叠的雾中山影，灰褐色调，远处渐渐变淡",
+    coverAlt: "层叠的雾中山影（原创占位视觉）",
     ratio: "4 / 3",
     images: [
       {
         src: "/images/work-mist-1.jpg",
-        alt: "层叠的雾中山影，灰褐色调",
-        caption: "01 — 雾还没散，山在更远的地方",
+        alt: "层叠的雾中山影，原创占位视觉",
+        caption: "01 — 占位视觉，等待真实摄影作品",
       },
       {
         src: "/images/work-mist-2.jpg",
-        alt: "更暗的雾景，山脊连成柔软的波浪",
-        caption: "02 — 另一侧的坡，光落在背面",
+        alt: "更暗的雾景，原创占位视觉",
+        caption: "02 — 占位视觉",
       },
       {
         src: "/images/work-mist-3.jpg",
-        alt: "竖幅雾景，山影一层压着一层",
-        caption: "03 — 竖幅，雾退到山背后",
+        alt: "竖幅雾中山影，原创占位视觉",
+        caption: "03 — 占位视觉",
       },
     ],
-    status: "占位条目 · 待补充真实信息",
+    status: "占位视觉 · 待替换为真实摄影作品",
   },
   {
     slug: "city-breathing",
     category: "visuals",
     title: "城市的呼吸",
-    titleEn: "City Breathing",
-    year: "2025",
-    medium: "夜景 · 影像实验",
-    summary: "雨后的街灯、失焦的光斑，以及城市在深夜里的呼吸。",
-    lead: "雨停之后，街灯在湿漉漉的路面上被拉长。我把焦点移开，让熟悉的城市变得模糊而柔软。",
+    titleEn: "City, Breathing",
+    year: "—",
+    medium: "占位视觉 · 待替换为动态影像",
+    summary: "一处动态影像版式占位：等待替换为真实的视频或影像记录。",
+    lead: "这里的画面是项目自制的抽象占位视觉，用来预留一段动态影像或夜景作品的位置。",
     body: [
-      "深夜的城市有一种白天没有的耐心。车流慢下来，便利店的灯还亮着，光在积水里被重新排列。",
-      "这组影像全部以失焦的方式拍摄。没有清晰的地标，只有颜色、光斑和雨留下的痕迹。它们像一场关于城市的印象，而不是一份地图。",
+      "这个条目预留给真实的动态影像或夜景摄影。当前的图像由程序生成，不代表任何已经拍摄的作品。",
+      "替换方式：把真实的封面、截图或视频（可增加可选视频字段）放入 public/，再更新本条目的文字信息。",
     ],
-    note: "视觉素材为项目内置的占位影像，可替换为真实作品照片。",
-    quote: "一座城市安静下来的时候，才听得见它的呼吸。",
+    note: "占位条目：图片为自制抽象视觉，等待替换为真实作品。",
+    quote: "城市的灯亮着，像很多没说完的话。",
     cover: "/images/work-city-1.jpg",
-    coverAlt: "深夜城市的失焦灯光，暖色光斑散落在黑色背景上",
+    coverAlt: "夜色中失焦的城市灯光（原创占位视觉）",
     ratio: "4 / 5",
     images: [
       {
         src: "/images/work-city-1.jpg",
-        alt: "失焦的城市街灯，竖幅深色画面",
-        caption: "01 — 雨后的路口，灯被拉成光斑",
+        alt: "夜色中失焦的城市灯光，原创占位视觉",
+        caption: "01 — 占位视觉，等待真实作品",
       },
       {
         src: "/images/work-city-2.jpg",
-        alt: "横幅的城市夜景光斑，右下有湿地的反光",
-        caption: "02 — 积水里的另一座城市",
+        alt: "横向铺开的城市灯光，原创占位视觉",
+        caption: "02 — 占位视觉",
       },
       {
         src: "/images/work-city-3.jpg",
-        alt: "竖幅夜景，光斑更稀疏，整体偏暗",
-        caption: "03 — 凌晨两点，只剩几盏灯还醒着",
+        alt: "竖幅夜景灯光，原创占位视觉",
+        caption: "03 — 占位视觉",
       },
     ],
-    status: "占位条目 · 待补充真实信息",
+    status: "占位视觉 · 待替换为真实作品",
   },
   {
-    slug: "room-before-rain",
+    slug: "little-things-of-summer",
     category: "music",
-    title: "雨前的房间",
-    titleEn: "Room Before Rain",
-    year: "2025",
-    medium: "钢琴 · 氛围",
-    summary: "一段为钢琴、房间噪声和窗外雨声写的短曲。",
-    lead: "旋律写在一个闷热的下午，窗户开着，雨还没有落下来。琴键的声音很轻，房间里的风扇和远处的车声都被留在了录音里。",
+    title: "夏间小事",
+    titleEn: "Little Things of Summer",
+    year: "—",
+    medium: "音乐企划 · 钢琴 · 编曲",
+    summary: "一个围绕日常片刻展开的个人音乐企划：夏日、片刻、日常、克制、细腻。",
+    lead: "《夏间小事》从一个很小的夏天开始。它不急着讲完什么，只把日常里那些容易被忽略的片刻留下来。",
     body: [
-      "这首曲子只有一个动机，反复出现，又慢慢变形。它不急着抵达哪里，像暴雨来临前的十几分钟，空气停在原地。",
-      "写作的时候我尽量少弹一些音。让休止符和房间本身的底噪参与进来，它们和旋律一样重要。",
+      "企划围绕夏日与日常片刻展开，关键词是：夏日、片刻、日常、克制、细腻。",
+      "相关作品包括《夏拍》，以及《夏拍》的纯音乐版本。可以在网易云音乐收听，链接见本页。",
+      "这一条目会随着后续作品继续补充。",
     ],
-    note: "音乐条目为占位内容，音频文件待补充。在 lib/works.ts 中为该条目增加 audio 字段（例如 /audio/room-before-rain.mp3）后，详情页会自动显示试听控件。",
-    quote: "有些音乐不是被弹出来的，是被等待出来的。",
-    cover: "/images/work-trails-1.jpg",
-    coverAlt: "深色背景上的暖色长曝光光轨，像夜里的旋律线",
+    note: "音乐企划条目。相关作品可在网易云音乐收听，链接见本页。",
+    quote: "夏天，是由许多小事组成的。",
+    cover: "/images/work-summer-1.jpg",
+    coverAlt: "暖金色纸面上的浅色日轮与一条细线（原创视觉）",
     ratio: "1 / 1",
     images: [
       {
-        src: "/images/work-trails-1.jpg",
-        alt: "暖色光轨在深色画面中横向流动",
-        caption: "01 — 旋律的形态，像暗室里的一束光",
+        src: "/images/work-summer-1.jpg",
+        alt: "暖金色纸面上的浅色日轮，原创视觉",
+        caption: "01 — 夏间，午后的光",
       },
       {
-        src: "/images/work-trails-2.jpg",
-        alt: "横幅光轨，线条轻微上扬",
-        caption: "02 — 第二段，雨落下来了",
+        src: "/images/work-summer-2.jpg",
+        alt: "横幅的夏日纸面与日轮，原创视觉",
+        caption: "02 — 一些很小的片刻",
       },
       {
-        src: "/images/work-trails-3.jpg",
-        alt: "竖幅光轨，深色背景",
-        caption: "03 — 尾声，光慢慢收回去",
+        src: "/images/work-summer-3.jpg",
+        alt: "竖幅的日轮局部，原创视觉",
+        caption: "03 — 慢下来的一瞬",
       },
     ],
-    status: "占位条目 · 音频待补充",
+    status: "音乐企划 · 网易云音乐可听",
+    links: [
+      { label: "网易云音乐 — 夏间小事", href: "https://163cn.tv/bnF2T6ut" },
+      { label: "《夏拍》", href: "https://163cn.tv/bnF2Kkha" },
+      { label: "《夏拍》纯音乐版本", href: "https://163cn.tv/bnF2W6HU" },
+    ],
   },
   {
-    slug: "april-on-paper",
+    slug: "before-the-rain",
     category: "music",
-    title: "纸上的四月",
-    titleEn: "April on Paper",
-    year: "2026",
-    medium: "编曲 · 器乐写作",
-    summary: "为吉他、钢琴和一页总谱写下的四月练习。",
-    lead: "四月的全部内容是一张写满又划掉的谱纸。留下来的那几行，后来变成了吉他和钢琴的对话。",
+    title: "雨未落",
+    titleEn: "Before the Rain",
+    year: "—",
+    medium: "钢琴 · 木吉他 · 弦乐 · 编曲",
+    summary: "一个偏向柔和氛围的音乐创作项目：钢琴、木吉他、弦乐、低沉男声与柔和编曲。",
+    lead: "雨还没有落下来的时候，空气先安静了。《雨未落》沿着这个方向，用柔和的编曲把那段空气留住。",
     body: [
-      "我想写一首不依赖歌词的歌。吉他在左，钢琴在右，中间留给空气。编曲里没有太多层，每个声部都保留自己的呼吸。",
-      "标题里的“纸上”是字面意思。很多想法只有先落在纸上，才知道它到底是不是一个完整的句子。",
+      "方向：钢琴、木吉他、弦乐、低沉男声、柔和编曲。",
+      "可以在网易云音乐收听这首作品，链接见本页。",
+      "条目信息会继续补充。",
     ],
-    note: "音乐条目为占位内容，音频文件待补充。在 lib/works.ts 中为该条目增加 audio 字段即可开启试听。",
-    quote: "先写下，再决定它值不值得被听见。",
-    cover: "/images/work-score-1.jpg",
-    coverAlt: "暖白色纸面上有淡淡的五线谱和一条红褐色墨线",
+    note: "音乐项目条目。可在网易云音乐收听，链接见本页。",
+    quote: "雨落下来之前，空气先有了回声。",
+    cover: "/images/work-rain-1.jpg",
+    coverAlt: "灰蓝色雾气与细雨线，远处一点暖色微光（原创视觉）",
     ratio: "3 / 2",
     images: [
       {
-        src: "/images/work-score-1.jpg",
-        alt: "浅色纸面上的谱线与红褐色曲线",
-        caption: "01 — 第一页，划掉的比留下的多",
+        src: "/images/work-rain-1.jpg",
+        alt: "灰蓝色的雨前空气与细线，原创视觉",
+        caption: "01 — 雨前，空气变轻",
       },
       {
-        src: "/images/work-score-2.jpg",
-        alt: "横幅的谱纸与曲线",
-        caption: "02 — 间奏，把速度放慢一半",
+        src: "/images/work-rain-2.jpg",
+        alt: "横幅的细雨与远山，原创视觉",
+        caption: "02 — 弦乐像远处的云",
       },
       {
-        src: "/images/work-score-3.jpg",
-        alt: "竖幅的谱纸局部",
-        caption: "03 — 最后一页，只有一个长音",
+        src: "/images/work-rain-3.jpg",
+        alt: "竖幅的雨线细节，原创视觉",
+        caption: "03 — 还没落下的雨",
       },
     ],
-    status: "占位条目 · 音频待补充",
+    status: "音乐项目 · 网易云音乐可听",
+    links: [{ label: "网易云音乐 — 雨未落", href: "https://163cn.tv/bnF2NoUk" }],
+  },
+  {
+    slug: "seven-minutes-late",
+    category: "music",
+    title: "慢了七分钟",
+    titleEn: "Seven Minutes Late",
+    year: "—",
+    medium: "词曲 · 人声 · 编曲 · 制作中",
+    summary: "一个持续打磨中的歌曲制作项目，涉及旋律、歌词、人声和编曲。",
+    lead: "《慢了七分钟》还在制作中。旋律、歌词、人声与编曲都还在调整，没有发布，也还没有试听。",
+    body: [
+      "这个项目围绕一首歌的完整制作展开：旋律、歌词、人声和编曲都还在打磨。",
+      "尚未发布。没有音频文件之前，这里暂不放置播放器。",
+      "完成之后会补上试听与更多说明。",
+    ],
+    note: "制作中，尚未发布，暂无试听。",
+    quote: "慢一点，也许只是刚好。",
+    cover: "/images/work-seven-1.jpg",
+    coverAlt: "深色背景上的同心刻度与指针（原创视觉）",
+    ratio: "4 / 5",
+    images: [
+      {
+        src: "/images/work-seven-1.jpg",
+        alt: "深色背景上的环形刻度，原创视觉",
+        caption: "01 — 七分钟，或者更久",
+      },
+      {
+        src: "/images/work-seven-2.jpg",
+        alt: "横幅的环形刻度与指针，原创视觉",
+        caption: "02 — 还在调整的拍子",
+      },
+      {
+        src: "/images/work-seven-3.jpg",
+        alt: "竖幅的刻度细节，原创视觉",
+        caption: "03 — 等它刚好",
+      },
+    ],
+    status: "制作中 · 尚未发布",
   },
   {
     slug: "echoes-unfinished",
@@ -256,78 +312,85 @@ export const works: Work[] = [
     audio: asset("/audio/echoes-unfinished.mp3"),
   },
   {
-    slug: "negative-space",
+    slug: "essay-tracing-workbench",
     category: "projects",
-    title: "留白",
-    titleEn: "Negative Space",
-    year: "2026",
-    medium: "独立项目 · 写作工具",
-    summary: "一个只留下纸、字和光标的本地写作工具。把界面删到不能再删。",
-    lead: "一个很小的本地写作工具。打开就是一张纸，除了光标，几乎没有别的东西。",
+    title: "作文描摹工作台",
+    titleEn: "Essay Tracing Workbench",
+    year: "—",
+    medium: "个人项目 · 桌面应用 · 中文排版",
+    summary: "一个围绕中文作文练习和答题卡排版设计的个人软件项目。",
+    lead: "从实际使用需求出发：把范文描摹、答题卡网格与点评区域放进同一张版面，最后生成可以打印的 PDF。",
     body: [
-      "做这个工具的起因很简单：我厌倦了在写作时看见侧边栏、字数统计和各式各样的提示。它应该像一张真正的纸，只是不会被风吹走。",
-      "所有数据保存在本地，界面只保留最必要的操作。没有账号，没有同步，没有提醒。你可以关掉它，第二天再打开。",
+      "项目主要围绕中文作文练习与答题卡排版：作文范文描摹、答题卡网格模拟、楷体文字排版、标题与正文布局、点评区域设计，以及 PDF 生成与打印。",
+      "技术上涉及 Python、PyMuPDF、PyInstaller、HTML / CSS / JavaScript、WinUI 3 与 .NET，也在探索更完整的桌面端应用形态。",
+      "这是一个从真实使用需求出发的个人工具项目，仍在持续迭代。更多截图、演示与更新记录会陆续补充到 GitHub 仓库。",
     ],
-    note: "项目条目为占位内容。可替换为真实项目说明，或补充仓库地址与截图。",
-    quote: "好的工具应该在需要的时候出现，其余时间保持安静。",
-    cover: "/images/work-space-1.jpg",
-    coverAlt: "暖白色极简画面，细黑线与一处柔和的光影",
-    ratio: "1 / 1",
+    note: "个人项目，持续迭代中。源代码与更新记录见 GitHub 仓库；产品截图、演示与技术说明待补充。",
+    quote: "工具从一张真正要用到的纸开始。",
+    cover: "/images/work-essay-1.jpg",
+    coverAlt: "暖白纸面上的作文方格与红褐色批注线（原创视觉）",
+    ratio: "4 / 3",
     images: [
       {
-        src: "/images/work-space-1.jpg",
-        alt: "极简的暖白色画面与一条细线",
-        caption: "01 — 打开之后，只有一张纸",
+        src: "/images/work-essay-1.jpg",
+        alt: "暖白纸面上的作文方格与批注，原创视觉",
+        caption: "01 — 稿纸、方格与一行批注",
       },
       {
-        src: "/images/work-space-2.jpg",
-        alt: "横幅的极简光影与线条",
-        caption: "02 — 光标在，其余都退后",
+        src: "/images/work-essay-2.jpg",
+        alt: "横幅的答题卡格线与红笔标记，原创视觉",
+        caption: "02 — 答题卡与版面刻度",
       },
       {
-        src: "/images/work-space-3.jpg",
-        alt: "竖幅的极简留白画面",
-        caption: "03 — 留白也是界面的一部分",
+        src: "/images/work-essay-3.jpg",
+        alt: "竖幅的作文格局部，原创视觉",
+        caption: "03 — 一格一字，排版即秩序",
       },
     ],
-    status: "占位条目 · 待补充真实信息",
+    status: "个人项目 · 持续迭代",
+    links: [
+      {
+        label: "GitHub — 10lens/essay-tracing-workbench",
+        href: "https://github.com/10lens/essay-tracing-workbench",
+      },
+    ],
   },
   {
-    slug: "parallax-study",
+    slug: "open-slot",
     category: "projects",
-    title: "视差研究",
-    titleEn: "Parallax Study",
-    year: "2026",
-    medium: "创意技术 · 浏览器实验",
-    summary: "一个研究滚动速度、图层深度与观看节奏的网页实验。",
-    lead: "一个关于“深度”的小实验。没有图片也要做出空间：只靠线条、速度和一点点透视。",
+    title: "留白",
+    titleEn: "Open Slot",
+    year: "—",
+    medium: "预留位置 · 下一件作品",
+    summary: "留给下一件正在成形的作品。",
+    lead: "这个位置暂时空着。",
     body: [
-      "我想知道，最少需要多少元素，才能让一个平面的网页看起来有前后关系。答案可能只是一组会向消失点汇聚的线，和不同的滚动速度。",
-      "实验里记录了几种参数：滚动系数、缩放曲线和停顿的时机。它们后来也成了这个个人主页里视差系统的一部分。",
+      "这里保留一处空白，等待下一件作品完成后再放进来。",
+      "它可能是一个工具、一段影像，或者另一首歌。不为了填满页面而提前编造。",
     ],
-    note: "项目条目为占位内容。可替换为真实项目说明与在线地址。",
-    quote: "空间感不是堆出来的，是速度差出来的。",
+    note: "预留空位，等待下一件真实作品。",
+    quote: "空着的位置，也是版面的一部分。",
     cover: "/images/work-grid-1.jpg",
-    coverAlt: "深色背景上的透视网格线台，线条汇向远处的暖色光点",
+    coverAlt: "深色背景上的透视网格线，汇向远处的暖色光点（原创视觉）",
     ratio: "4 / 5",
     images: [
       {
         src: "/images/work-grid-1.jpg",
-        alt: "竖幅透视网格，暖色光点在远处",
-        caption: "01 — 所有线条都去往同一个点",
+        alt: "深色背景上的透视网格线，原创视觉",
+        caption: "01 — 留给下一件作品",
       },
       {
         src: "/images/work-grid-2.jpg",
-        alt: "横幅透视网格",
-        caption: "02 — 改变视点，空间就换了一种说法",
+        alt: "横幅的透视网格，原创视觉",
+        caption: "02 — 空位",
       },
       {
         src: "/images/work-grid-3.jpg",
-        alt: "竖幅透视网格的另一角度",
-        caption: "03 — 速度差，是所有深度的来源",
+        alt: "竖幅的透视网格局部，原创视觉",
+        caption: "03 — 待续",
       },
     ],
-    status: "占位条目 · 待补充真实信息",
+    status: "预留空位 · 待下一件作品",
   },
 ];
 

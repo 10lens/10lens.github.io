@@ -8,9 +8,9 @@ import { asset } from "@/lib/asset";
 type SeqSet = { dir: string; total: number; sw: number; sh: number };
 
 const SETS = {
-  desktop: { dir: "intro", total: 60, sw: 1920, sh: 1080 } as SeqSet,
+  desktop: { dir: "intro", total: 60, sw: 2560, sh: 1440 } as SeqSet,
   // portrait frames rendered for < 1024px so the canvas crops less and stays sharp
-  mobile: { dir: "intro-m", total: 36, sw: 720, sh: 1280 } as SeqSet,
+  mobile: { dir: "intro-m", total: 36, sw: 1080, sh: 1920 } as SeqSet,
 };
 
 const depth = (value: number) => ({ "--depth": value }) as unknown as CSSProperties;
@@ -97,7 +97,7 @@ export default function IntroScene() {
       if (!c2d) return;
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, mobileMq.matches ? 1.9 : 1.55);
+      const dpr = Math.min(window.devicePixelRatio || 1, mobileMq.matches ? 2 : 1.8);
       const w = Math.max(2, Math.round(rect.width * dpr));
       const h = Math.max(2, Math.round(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {

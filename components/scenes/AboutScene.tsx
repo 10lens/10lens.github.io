@@ -67,6 +67,7 @@ export default function AboutScene() {
       const full = q(".about-full")[0];
       const fullImg = q(".about-full-img")[0];
       const end = q(".about-end")[0];
+      const lede = q(".about-lede")[0];
 
       const starts = [0, 0.24, 0.44, 0.63];
 
@@ -77,6 +78,9 @@ export default function AboutScene() {
         { yPercent: 0, duration: 0.11, stagger: 0.035, ease: "power3.out" },
         0.015
       );
+      if (lede) {
+        tl.fromTo(lede, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.07, ease: "power2.out" }, 0.06);
+      }
       tl.fromTo(ghost, { yPercent: 14, xPercent: 0 }, { yPercent: -16, xPercent: -4, duration: 1 }, 0);
       tl.fromTo(frame, { scale: 0.95, yPercent: 5 }, { scale: 1, yPercent: 0, duration: 0.09, ease: "power2.out" }, 0);
       tl.to(frame, { scale: 1.035, duration: 0.78 }, 0.09);
@@ -185,6 +189,8 @@ export default function AboutScene() {
                 </span>
               ))}
             </h2>
+
+            <p className="about-lede">{site.about.lede}</p>
 
             <div className="about-dirs">
               {site.about.directions.map((item) => (

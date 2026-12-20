@@ -52,7 +52,7 @@ components/
 lib/
   site.ts works.ts notes.ts music.ts asset.ts gsap.ts
 public/
-  images/                   原创影像与作品图（含 work-echoes-1/2/3）+ sequence/intro（60 帧 1920×1080）+ sequence/intro-m（36 帧 720×1280 竖屏）+ intro-poster.webp
+  images/                   原创影像与作品图（含 work-echoes/summer/rain/seven/essay 系列）+ sequence/intro（60 帧 2560×1440）+ sequence/intro-m（36 帧 1080×1920 竖屏）+ intro-poster.webp
   audio/echoes-unfinished.mp3    原创完整曲目《未完成的回声》（3 分 01 秒，192 kbps，程序作曲与合成）
 scripts/build-pages.mjs     静态导出构建脚本
 docs/cinematic-plan.md      技术方案与实现记录
@@ -61,10 +61,11 @@ docs/cinematic-plan.md      技术方案与实现记录
 ## 四、动画实现要点
 
 - **统一时间轴**：每个场景一个 `gsap.timeline({ scrollTrigger: { scrub: 0.6, pin: true, ... } })`，总长归一化为 1；文字、图层、遮罩、背景 veil、横向位移全部挂在同一进度上，天然支持反向与中途刷新。
-- **序列帧 scrubbing**：`IntroScene` 首帧优先加载，其余以并发 4 预加载并 `decode()`；`tl.eventCallback("onUpdate")` 每帧按 `progress × (total − 1)` 求帧索引，Canvas 以 cover 方式绘制并开启 `imageSmoothingQuality: high`（DPR 上限桌面 1.55 / 移动 1.9）。帧未就绪时回退最近已加载帧；首帧失败显示 poster。桌面 60 帧 1920×1080，≤1023px 时切换为 36 帧 720×1280 竖屏构图（`matchMedia` 切换，跨断点自动换组）。
+- **序列帧 scrubbing**：`IntroScene` 首帧优先加载，其余以并发 4 预加载并 `decode()`；`tl.eventCallback("onUpdate")` 每帧按 `progress × (total − 1)` 求帧索引，Canvas 以 cover 方式绘制并开启 `imageSmoothingQuality: high`（DPR 上限桌面 1.8 / 移动 2）。帧未就绪时回退最近已加载帧；首帧失败显示 poster。桌面 60 帧 2560×1440，≤1023px 时切换为 36 帧 1080×1920 竖屏构图（`matchMedia` 切换，跨断点自动换组）。
 - **镜头运动**：序列帧来自同一连续场景（分层山脊按不同 `zc^depth` 透视推进、雾场平移缩放、光门扩张、迎面浮尘），不是随机图片拼接；DOM 层再以 `scale / yPercent / xPercent` 叠加标题推拉、签名抬起与纸色 veil。
 - **全屏扩展**：About 用 `offsetLeft/offsetTop` 读取图框真实布局矩形（含 1.035 持续推近系数）生成 `clip-path` 起点，保证展开瞬间与静帧重合；Visuals 用 `inset(... round Npx)` 从小画框插值到全屏圆角归零。
 - **多层深度**：画框 / 标题 / 卡片为 Foreground，背景图与幽灵字为 Midground，序列 / 全幅图为 Background，Typography 独立运动；桌面鼠标 `--mx/--my` 写入 `--depth` wrapper（仅辅助，停顿平滑回中）。
+- **背景清晰度与色彩断层**：序列帧 2560×1440（竖屏 1080×1920），渲染后做轻度 unsharp 与亚 LSB 抖动再编码 WebP（q84 / q80）；静态背景同样在保存前做 unsharp、抖动与 JPEG 4:4:4（`subsampling=0`）；全站叠加一层固定胶片颗粒（`.site-grain`，`mix-blend-mode: overlay`，2D 渐变与暗部不再出现色阶断层）。
 - **章节衔接**：Intro 末尾纸色 veil；About 末尾全屏图转入 `#0b0a09`；Visuals 末尾黑 veil → 画廊；MUSIC 末尾深褐 veil；PROJECTS 末尾黑 veil → ENDING。
 - **真实播放器**：`lib/music.ts` 的 `musicTracks[0]` 指向 `public/audio/echoes-unfinished.mp3`（3 分 01 秒完整曲目）；播放时通过 `AudioContext → AnalyserNode` 绘制真实频谱波形，暂停时退化为静态波形；进度条与时间来自 `HTMLAudioElement` 的真实事件，不存在伪造的播放状态。
 
@@ -103,9 +104,10 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 
 ## 八、仍需你补充的个人内容
 
-1. `lib/site.ts`：真实邮箱 `hello@example.com`、`year`、`about.statement` 自述与 `about.paragraphs`（首页当前使用 statement 与四个方向；长段落留给后续扩展）、社交链接（如需）。
-2. `lib/works.ts`：7 个作品中，`echoes-unfinished`（《未完成的回声》，音乐）为已完成条目；其余 6 个作品的标题、年份、媒介、简介、图组仍为占位内容，对应图片为 `public/images/work-*.jpg`（可替换为真实作品）。替换后标题 / 说明 / 详情页自动更新。
-3. `public/audio/echoes-unfinished.mp3`：《未完成的回声》完整版（3:01，60 BPM，程序作曲并逐音符合成；封面 `work-echoes-1/2/3.jpg` 由真实音频波形与频谱生成）。如需替换为真实录音，覆盖同名文件或在 `lib/works.ts` / `lib/music.ts` 改路径即可。
+1. `lib/site.ts`：联系方式目前保留占位（`hello@example.com`）。资料中的真实邮箱、微信与 B 站 / GitHub / 网易云账号尚未默认公开——按资料「联系方式使用可编辑占位符，未经确认不得显示真实邮箱或社交账号」，确认展示哪些后再替换。
+2. `lib/works.ts`（已按资料整合，共 8 条）：music 四条为真实项目（夏间小事、雨未落、慢了七分钟、未完成的回声）并附网易云链接；projects 两条为作文描摹工作台（附 GitHub）与预留空位「留白」；visuals 两条**仍是占位视觉**，图片为自制抽象图，待你提供真实摄影 / 动态影像作品后替换（条目内已注明替换方式）。
+3. `public/audio/echoes-unfinished.mp3`：《未完成的回声》完整版（3:01，60 BPM，程序作曲并逐音符合成；封面 `work-echoes-1/2/3.jpg` 由真实音频波形与频谱生成）。夏间小事 / 雨未落暂无音频文件，详情页只给出网易云链接；慢了七分钟未发布，不放置播放器。
+3b. 器材与方向已写入数据与页面（`site.visuals.gear` 与画廊头部）；视觉作品到位后可替换 `work-mist-* / work-city-*` 占位图。
 4. `lib/notes.ts`：`notes` 为空；追加条目后 `/notes/<slug>` 自动生成。
 5. 序列帧 `public/images/sequence/intro*`：当前为项目原创生成的相机推进画面；若想换成真实拍摄素材，可按同名同尺寸替换（或提供视频由我抽帧）。
 6. 站点已推送到 GitHub Pages：`main` 推送后由 Actions 自动构建发布到 https://10lens.github.io/ 。

@@ -102,6 +102,18 @@ export default async function WorkPage({ params }: Props) {
                   你的浏览器不支持音频播放。
                 </audio>
               ) : null}
+              {work.links?.length ? (
+                <ul className="detail-links">
+                  {work.links.map((link) => (
+                    <li key={link.href}>
+                      <a className="detail-link" href={link.href} target="_blank" rel="noreferrer">
+                        {link.label}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </aside>
           </div>
 

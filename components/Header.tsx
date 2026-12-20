@@ -97,6 +97,7 @@ export default function Header() {
         </nav>
 
         <div className="menu-foot">
+          <span className="eyebrow">{site.lens}</span>
           <span className="eyebrow">{site.signature}</span>
           <a className="menu-foot-mail" href={`mailto:${site.email}`}>
             {site.email}

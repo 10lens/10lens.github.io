@@ -124,8 +124,8 @@ export default function EndingScene() {
         </div>
 
         <div className="ending-foot">
-          <p className="eyebrow">© 2026 旷淡</p>
-          <p className="eyebrow ending-foot-mid">VOL. 01 — PERSONAL SPACE</p>
+          <p className="eyebrow">© 2026 旷淡 · 10Lens</p>
+          <p className="eyebrow ending-foot-mid">10LENS — A SPACE TO CREATE, EXPLORE &amp; REMEMBER</p>
           <a href="#top" className="ending-top eyebrow">
             回到顶部 ↑
           </a>

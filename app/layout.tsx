@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s — " + site.name,
   },
   description: site.description,
-  keywords: ["旷淡", "个人主页", "摄影", "影像", "音乐", "编曲", "创意技术", "作品集"],
+  keywords: ["旷淡", "KUANGDAN", "10Lens", "十号镜头", "个人主页", "摄影", "影像", "音乐", "编曲", "写作", "创意技术", "作文描摹工作台", "作品集"],
   authors: [{ name: site.name }],
   openGraph: {
     title: site.title,
@@ -44,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <a className="skip-link" href="#main">跳到主要内容</a>
         <div id="top" />
+        <div className="site-grain" aria-hidden="true" />
         <Cursor />
         <SiteMotion />
         <Header />

@@ -352,13 +352,13 @@ export default function CraftScene() {
             <p className="eyebrow">LISTEN — 声音的方向</p>
             <h2 className="music-title">
               <span className="line-mask">
-                <span className="music-line">钢琴、吉他，</span>
+                <span className="music-line">夏日的片刻，</span>
               </span>
               <span className="line-mask">
-                <span className="music-line">和几页还没写完的总谱。</span>
+                <span className="music-line">雨落之前的空气。</span>
               </span>
             </h2>
-            <p className="music-sub">旋律与休止符同样重要。录下一些尚未完成的片段。</p>
+            <p className="music-sub">钢琴、木吉他、弦乐与柔和编曲。一些关于夏日、雨前与片刻的歌。</p>
           </div>
 
           <figure className="music-score">
@@ -368,7 +368,7 @@ export default function CraftScene() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption className="eyebrow">SCORE — 未完成的旋律 / 2026</figcaption>
+            <figcaption className="eyebrow">SCORE — 总谱与未写完的旋律 / 2026</figcaption>
           </figure>
 
           <div className="music-deck">
@@ -476,7 +476,7 @@ export default function CraftScene() {
                 </h2>
                 <p className={`proj-desc proj-line proj-line--${index}`}>{work.summary}</p>
                 <p className={`proj-meta eyebrow proj-line proj-line--${index}`}>
-                  {work.year} — {work.medium}
+                  {[work.year, work.medium].filter((v) => v && v !== "—").join(" — ")}
                 </p>
               </div>
             </article>
