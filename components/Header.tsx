@@ -100,11 +100,9 @@ export default function Header() {
           <span className="eyebrow">{site.lens}</span>
           <span className="eyebrow">{site.signature}</span>
           <div className="menu-foot-contacts">
-            {site.emails.map((mail) => (
-              <a className="menu-foot-mail" href={`mailto:${mail}`} key={mail}>
-                {mail}
-              </a>
-            ))}
+            <a className="menu-foot-mail" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
             <span className="eyebrow menu-foot-wechat">WeChat — {site.wechat}</span>
           </div>
           <ul className="menu-foot-socials">

@@ -6,7 +6,8 @@ export const site = {
   title: "旷淡 · 10Lens — A Space to Create, Explore and Remember",
   description:
     "旷淡（KUANGDAN）的个人空间 10Lens：一个对影像、音乐、文字与技术保持兴趣的学生。摄影、声音与代码，以及一些正在变成真实作品的想法。",
-  /* 联系方式：已确认可展示（2026-12-20）。 */
+  /* 联系方式（2026-12-20 已确认可展示）：公开页面只显示主邮箱；
+     完整邮箱与微信、社交链接放在移动菜单里，避免页面变成链接列表。 */
   email: "nickzou2011@163.com",
   emails: ["nickzou2011@163.com", "dinosouregg@gmail.com"],
   wechat: "DinosourEgg",

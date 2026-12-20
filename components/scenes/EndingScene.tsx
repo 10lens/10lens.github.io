@@ -38,7 +38,7 @@ export default function EndingScene() {
       const lines = q(".ending-line");
       const name = q(".ending-name")[0];
       const motto = q(".ending-motto")[0];
-      const contact = q(".ending-contact")[0];
+      const mail = q(".ending-mail")[0];
       const foot = q(".ending-foot")[0];
 
       tl.fromTo(bgImg, { scale: 1.16, opacity: 0.9 }, { scale: 1.03, opacity: 0.5, duration: 1 }, 0);
@@ -60,7 +60,7 @@ export default function EndingScene() {
       );
       tl.fromTo(name, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.5);
       tl.fromTo(motto, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.55);
-      tl.fromTo(contact, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.64);
+      tl.fromTo(mail, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.64);
       tl.fromTo(foot, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.07 }, 0.72);
     };
 
@@ -115,39 +115,12 @@ export default function EndingScene() {
             <p className="ending-motto">旷而不远，淡而有味。</p>
           </div>
 
-          <div className="ending-contact">
-            <div className="ending-mails">
-              {site.emails.map((mail) => (
-                <a className="ending-mail" href={`mailto:${mail}`} key={mail}>
-                  {mail}
-                  <span className="ending-mail-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              ))}
-            </div>
-            <div className="ending-channels">
-              <ul className="ending-socials">
-                {site.socials.map((social) => (
-                  <li key={social.href}>
-                    <a
-                      className="ending-social"
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {social.label}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="ending-wechat">
-                <span className="eyebrow">WeChat</span>
-                <span className="ending-wechat-id">{site.wechat}</span>
-              </p>
-            </div>
-          </div>
+          <a className="ending-mail" href={`mailto:${site.email}`}>
+            {site.email}
+            <span className="ending-mail-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
         </div>
 
         <div className="ending-foot">

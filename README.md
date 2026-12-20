@@ -53,7 +53,7 @@ lib/
   site.ts works.ts notes.ts music.ts asset.ts gsap.ts
 public/
   images/                   原创影像与作品图（含 work-echoes/summer/rain/seven/essay 系列）+ sequence/intro（60 帧 2560×1440）+ sequence/intro-m（36 帧 1080×1920 竖屏）+ intro-poster.webp
-  audio/echoes-unfinished.mp3    原创完整曲目《未完成的回声》（3 分 01 秒，192 kbps，程序作曲与合成）
+  audio/echoes-unfinished.mp3    原创完整曲目《未完成的回声》（3 分 01 秒，192 kbps，程序编曲 + VSO2 真实钢琴采样回放）
 scripts/build-pages.mjs     静态导出构建脚本
 docs/cinematic-plan.md      技术方案与实现记录
 ```
@@ -104,9 +104,9 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 
 ## 八、仍需你补充的个人内容
 
-1. `lib/site.ts`：联系方式已按你的确认公开（邮箱 `nickzou2011@163.com`、`dinosouregg@gmail.com`；微信 `DinosourEgg`；GitHub、Bilibili、网易云音乐主页）。如需调整显示项，改 `emails / wechat / socials` 即可，页头、结尾、移动菜单会同步。
+1. `lib/site.ts`：联系方式已按确认公开，但展示做了克制处理——页头与结尾只显示主邮箱 `nickzou2011@163.com`；第二个邮箱、微信 `DinosourEgg` 与 GitHub / Bilibili / 网易云音乐收藏在移动端菜单底部，不在主页面堆成链接列表。数据仍全部保存在 `emails / wechat / socials`，想调整展示位置改组件即可。
 2. `lib/works.ts`（已按资料整合，共 8 条）：music 四条为真实项目（夏间小事、雨未落、慢了七分钟、未完成的回声）并附网易云链接；projects 两条为作文描摹工作台（附 GitHub）与预留空位「留白」；visuals 两条**仍是占位视觉**，图片为自制抽象图，待你提供真实摄影 / 动态影像作品后替换（条目内已注明替换方式）。
-3. `public/audio/echoes-unfinished.mp3`：《未完成的回声》完整版（3:01，60 BPM，程序作曲并逐音符合成；封面 `work-echoes-1/2/3.jpg` 由真实音频波形与频谱生成）。夏间小事 / 雨未落暂无音频文件，详情页只给出网易云链接；慢了七分钟未发布，不放置播放器。
+3. `public/audio/echoes-unfinished.mp3`：《未完成的回声》完整版（3:01，60 BPM，程序编曲；钢琴为 VSO2 Piano 真实采样（Versilian Studios，CC-BY 3.0，via tonejs-instruments），用自写离线采样器回放：力度控制增益与低通亮度、制音释放、人性化抖动、卷积混响与轻铺底）。封面 `work-echoes-1/2/3.jpg` 由该音频的波形与频谱生成。夏间小事 / 雨未落暂无音频文件，详情页只给出网易云链接；慢了七分钟未发布，不放置播放器。
 3b. 器材与方向已写入数据与页面（`site.visuals.gear` 与画廊头部）；视觉作品到位后可替换 `work-mist-* / work-city-*` 占位图。
 4. `lib/notes.ts`：`notes` 为空；追加条目后 `/notes/<slug>` 自动生成。
 5. 序列帧 `public/images/sequence/intro*`：当前为项目原创生成的相机推进画面；若想换成真实拍摄素材，可按同名同尺寸替换（或提供视频由我抽帧）。

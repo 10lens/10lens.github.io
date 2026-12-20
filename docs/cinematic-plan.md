@@ -130,4 +130,5 @@
 - 背景：序列帧升级 2560×1440 与 1080×1920 竖屏，山脊细节与纹理增强，`finish()` unsharp + 抖动；静态图 `save()` 加入 unsharp、抖动、4:4:4；全局 `.site-grain` 颗粒层消除暗部条带；画布 DPR 上限 1.8 / 2。
 - 隐私：联系方式保持占位，真实邮箱 / 微信 / 社交账号待确认后启用。
 
-- 联系方式确认（2026-12-20）：邮箱、微信与 GitHub / Bilibili / 网易云主页在 `lib/site.ts` 中公开；页头显示主邮箱，结尾与移动菜单展示完整联系与社交链接。
+- 联系方式确认（2026-12-20）：数据全部保存在 `lib/site.ts`；展示收敛为——页头 / 结尾只保留主邮箱 `nickzou2011@163.com`，第二邮箱、微信 `DinosourEgg` 与 GitHub / Bilibili / 网易云音乐收进移动端菜单底部。
+- 音乐音色（2026-12-20）：《未完成的回声》由纯加法合成钢琴改为 **VSO2 Piano 真实采样**（Versilian Studios，CC-BY 3.0，via nbrosowsky/tonejs-instruments）离线回放；`gen_music_sampled.py` 实现采样映射、力度→增益 + 低通亮度、制音释放、人性化抖动、卷积混响与轻铺底；响度 I −19.6 LUFS / LRA 7.5 LU / 真峰 −1.3 dBFS；作品封面同步按新音频重新生成。
