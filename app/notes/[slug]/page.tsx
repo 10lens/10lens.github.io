@@ -6,6 +6,9 @@ import { getNote, notes } from "@/lib/notes";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // `output: "export"` needs at least one param for a dynamic route;
+  // with no notes yet we emit a placeholder that renders the 404 page.
+  if (notes.length === 0) return [{ slug: "_" }];
   return notes.map((note) => ({ slug: note.slug }));
 }
 

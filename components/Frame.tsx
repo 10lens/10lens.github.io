@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 
 type FrameProps = {
   src: string;
@@ -36,7 +37,7 @@ export default function Frame({
         data-parallax={parallax ? String(parallax) : undefined}
       >
         <Image
-          src={src}
+          src={asset(src)}
           alt={alt}
           fill
           sizes={sizes}

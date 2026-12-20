@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notes } from "@/lib/notes";
 import { site } from "@/lib/site";
 import SectionHead from "./SectionHead";
+import { asset } from "@/lib/asset";
 
 const interludeLines = ["留白不是空无，", "是让目光有地方停靠。"];
 
@@ -13,7 +14,7 @@ export default function Notes() {
         <div className="interlude-bg" aria-hidden="true">
           <div className="interlude-bg-inner" data-parallax="10">
             <Image
-              src="/images/contact.jpg"
+              src={asset("/images/contact.jpg")}
               alt=""
               fill
               sizes="100vw"

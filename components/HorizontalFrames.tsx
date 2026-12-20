@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
+import { asset } from "@/lib/asset";
 
 const frames = [
   { src: "/images/work-mist-2.jpg", alt: "雾中的山影，层层退远", caption: "雾退到山背后" },
@@ -60,7 +61,7 @@ export default function HorizontalFrames() {
             <figure className="frame-card" key={frame.src}>
               <div className="frame-card-media">
                 <Image
-                  src={frame.src}
+                  src={asset(frame.src)}
                   alt={frame.alt}
                   fill
                   sizes="(max-width: 899px) 74vw, 44vw"
