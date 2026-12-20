@@ -94,7 +94,7 @@
 ### 新增设计资产
 
 - 原创相机推进序列：`public/images/sequence/intro/000–059.webp`（1280×720，3.36 MB）、`intro-m/000–035.webp`（800×450，0.50 MB）、`intro-poster.webp`。同一连续场景（远山剪影、层间雾、光门、浮尘、末帧纸色），按 `zc^depth` 透视推进。
-- 原创音频：`public/audio/echoes-in-progress.mp3`（28 秒，128 kbps，438 KB，`lib/music.ts` 中 `isDemo: true`）。
+- 原创音频：`public/audio/echoes-unfinished.mp3`（完整版 3 分 01 秒，192 kbps，约 4.2 MB；60 BPM，引子—主题—变奏—中段—回归—尾声；作品条目 `works/echoes-unfinished`，封面与画廊图由真实音频波形/频谱生成）。
 
 ### 实现过程中修复的关键问题
 

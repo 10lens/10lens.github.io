@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export type CategoryId = "visuals" | "music" | "projects";
 
 export interface WorkCategory {
@@ -213,6 +215,45 @@ export const works: Work[] = [
       },
     ],
     status: "占位条目 · 音频待补充",
+  },
+  {
+    slug: "echoes-unfinished",
+    category: "music",
+    title: "未完成的回声",
+    titleEn: "Echoes, Unfinished",
+    year: "2026",
+    medium: "钢琴 · 环境 · 程序作曲",
+    summary: "一首三分钟的钢琴小品。七个和弦缓慢更替，旋律在重复里慢慢长出新的枝节。",
+    lead: "从一段 28 秒的草稿开始，一遍遍往下写，最后长成了三分钟。开头那七个和弦没有被换掉——它们成了回家的路。",
+    body: [
+      "全曲 60 BPM，以一个七小节的和声循环为骨架：Am9、Fmaj7、Cmaj9、G6/9、Am add9、Fmaj7、Cmaj7。引子先让这七个和弦各自呼吸一次；主题进入后，左手换成流动的八分音符分解和弦；第二遍变奏里旋律开始绕路；中段借 Dm9 与 Em7 把光抬高；主题回归时用八度齐奏和十六分音符推到最满；最后尾声把这些音一个一个放下。",
+      "钢琴音色不是采样，而是由程序逐音符合成：每个音有三条微微失谐的弦，泛音按非谐比例排开并各自衰减，力度越轻高次泛音越少，再叠上极短的击弦噪声；所有这些声音通过一层卷积混响和一层很轻的铺底合在一起。",
+      "第一版只有 28 秒。后来把它重新编曲、加长，保留开头与结尾的动机，让中间的部分真正展开。它现在是一首完整的曲子了。",
+    ],
+    note: "本曲为原创作品，由代码逐音符合成：三条微失谐弦列、非谐泛音与击弦噪声、卷积混响和一层很轻的铺底；60 BPM，时长 3 分 01 秒。可在上方播放试听。",
+    quote: "声音停下来之后，还在继续的那一部分，才是回声。",
+    cover: "/images/work-echoes-1.jpg",
+    coverAlt: "暖白纸面上的五线谱与一条红褐色的声波剪影",
+    ratio: "3 / 2",
+    images: [
+      {
+        src: "/images/work-echoes-1.jpg",
+        alt: "暖白纸面上的五线谱与红褐色声波剪影",
+        caption: "01 — 波形，三分钟的呼吸",
+      },
+      {
+        src: "/images/work-echoes-2.jpg",
+        alt: "深色底上铜色的频谱刻画，下方是一条细的声波线",
+        caption: "02 — 频谱，七个和弦的回声",
+      },
+      {
+        src: "/images/work-echoes-3.jpg",
+        alt: "竖幅纸面上放大的红褐色声波细节",
+        caption: "03 — 局部，回声留下的细小褶皱",
+      },
+    ],
+    status: "已完成 · 原创 · 程序作曲 · 3:01",
+    audio: asset("/audio/echoes-unfinished.mp3"),
   },
   {
     slug: "negative-space",

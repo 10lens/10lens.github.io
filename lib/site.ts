@@ -51,7 +51,7 @@ export const site = {
   },
   works: {
     title: "Works",
-    lead: "三个方向，六个仍在生长的条目。影像、声音与代码，各自成章，也彼此照应。",
+    lead: "三个方向，七个仍在生长的条目。影像、声音与代码，各自成章，也彼此照应。",
   },
   music: {
     kicker: "LISTEN — 声音的方向",

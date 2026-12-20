@@ -52,8 +52,8 @@ components/
 lib/
   site.ts works.ts notes.ts music.ts asset.ts gsap.ts
 public/
-  images/                   25 张原创影像 + sequence/intro（60 帧）+ sequence/intro-m（36 帧）+ intro-poster.webp
-  audio/echoes-in-progress.mp3   原创合成试听音频（28 秒，可替换）
+  images/                   原创影像与作品图（含 work-echoes-1/2/3）+ sequence/intro（60 帧 1920×1080）+ sequence/intro-m（36 帧 720×1280 竖屏）+ intro-poster.webp
+  audio/echoes-unfinished.mp3    原创完整曲目《未完成的回声》（3 分 01 秒，192 kbps，程序作曲与合成）
 scripts/build-pages.mjs     静态导出构建脚本
 docs/cinematic-plan.md      技术方案与实现记录
 ```
@@ -61,12 +61,12 @@ docs/cinematic-plan.md      技术方案与实现记录
 ## 四、动画实现要点
 
 - **统一时间轴**：每个场景一个 `gsap.timeline({ scrollTrigger: { scrub: 0.6, pin: true, ... } })`，总长归一化为 1；文字、图层、遮罩、背景 veil、横向位移全部挂在同一进度上，天然支持反向与中途刷新。
-- **序列帧 scrubbing**：`IntroScene` 首帧优先加载，其余以并发 4 预加载并 `decode()`；`tl.eventCallback("onUpdate")` 每帧按 `progress × (total − 1)` 求帧索引，Canvas 以 cover 方式绘制（DPR 上限桌面 1.7 / 移动 1.35）。帧未就绪时回退最近已加载帧；首帧失败显示 poster。桌面 60 帧，移动 36 帧（`matchMedia` 切换，跨断点自动换组）。
+- **序列帧 scrubbing**：`IntroScene` 首帧优先加载，其余以并发 4 预加载并 `decode()`；`tl.eventCallback("onUpdate")` 每帧按 `progress × (total − 1)` 求帧索引，Canvas 以 cover 方式绘制并开启 `imageSmoothingQuality: high`（DPR 上限桌面 1.55 / 移动 1.9）。帧未就绪时回退最近已加载帧；首帧失败显示 poster。桌面 60 帧 1920×1080，≤1023px 时切换为 36 帧 720×1280 竖屏构图（`matchMedia` 切换，跨断点自动换组）。
 - **镜头运动**：序列帧来自同一连续场景（分层山脊按不同 `zc^depth` 透视推进、雾场平移缩放、光门扩张、迎面浮尘），不是随机图片拼接；DOM 层再以 `scale / yPercent / xPercent` 叠加标题推拉、签名抬起与纸色 veil。
 - **全屏扩展**：About 用 `offsetLeft/offsetTop` 读取图框真实布局矩形（含 1.035 持续推近系数）生成 `clip-path` 起点，保证展开瞬间与静帧重合；Visuals 用 `inset(... round Npx)` 从小画框插值到全屏圆角归零。
 - **多层深度**：画框 / 标题 / 卡片为 Foreground，背景图与幽灵字为 Midground，序列 / 全幅图为 Background，Typography 独立运动；桌面鼠标 `--mx/--my` 写入 `--depth` wrapper（仅辅助，停顿平滑回中）。
 - **章节衔接**：Intro 末尾纸色 veil；About 末尾全屏图转入 `#0b0a09`；Visuals 末尾黑 veil → 画廊；MUSIC 末尾深褐 veil；PROJECTS 末尾黑 veil → ENDING。
-- **真实播放器**：`lib/music.ts` 的 `musicTracks[0]` 指向 `public/audio/echoes-in-progress.mp3`；播放时通过 `AudioContext → AnalyserNode` 绘制真实频谱波形，暂停时退化为静态波形；进度条与时间来自 `HTMLAudioElement` 的真实事件，不存在伪造的播放状态。
+- **真实播放器**：`lib/music.ts` 的 `musicTracks[0]` 指向 `public/audio/echoes-unfinished.mp3`（3 分 01 秒完整曲目）；播放时通过 `AudioContext → AnalyserNode` 绘制真实频谱波形，暂停时退化为静态波形；进度条与时间来自 `HTMLAudioElement` 的真实事件，不存在伪造的播放状态。
 
 ### 替换素材
 
@@ -104,11 +104,11 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 ## 八、仍需你补充的个人内容
 
 1. `lib/site.ts`：真实邮箱 `hello@example.com`、`year`、`about.statement` 自述与 `about.paragraphs`（首页当前使用 statement 与四个方向；长段落留给后续扩展）、社交链接（如需）。
-2. `lib/works.ts`：6 个作品条目的标题、年份、媒介、简介、图组均为占位内容；对应图片为 `public/images/work-*.jpg`（原创抽象图，可替换为真实作品）。替换后标题 / 说明 / 详情页自动更新。
-3. `public/audio/echoes-in-progress.mp3`：当前为程序合成的 28 秒原创氛围音频（`isDemo: true`）；请替换为你的真实音乐，或增删 `musicTracks`。
+2. `lib/works.ts`：7 个作品中，`echoes-unfinished`（《未完成的回声》，音乐）为已完成条目；其余 6 个作品的标题、年份、媒介、简介、图组仍为占位内容，对应图片为 `public/images/work-*.jpg`（可替换为真实作品）。替换后标题 / 说明 / 详情页自动更新。
+3. `public/audio/echoes-unfinished.mp3`：《未完成的回声》完整版（3:01，60 BPM，程序作曲并逐音符合成；封面 `work-echoes-1/2/3.jpg` 由真实音频波形与频谱生成）。如需替换为真实录音，覆盖同名文件或在 `lib/works.ts` / `lib/music.ts` 改路径即可。
 4. `lib/notes.ts`：`notes` 为空；追加条目后 `/notes/<slug>` 自动生成。
 5. 序列帧 `public/images/sequence/intro*`：当前为项目原创生成的相机推进画面；若想换成真实拍摄素材，可按同名同尺寸替换（或提供视频由我抽帧）。
-6. 如需把站点从本地推到 GitHub Pages，请确认后再推送（会覆盖线上现有版本）。
+6. 站点已推送到 GitHub Pages：`main` 推送后由 Actions 自动构建发布到 https://10lens.github.io/ 。
 
 ## 九、版本与备份
 

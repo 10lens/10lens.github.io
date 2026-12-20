@@ -8,8 +8,9 @@ import { asset } from "@/lib/asset";
 type SeqSet = { dir: string; total: number; sw: number; sh: number };
 
 const SETS = {
-  desktop: { dir: "intro", total: 60, sw: 1280, sh: 720 } as SeqSet,
-  mobile: { dir: "intro-m", total: 36, sw: 800, sh: 450 } as SeqSet,
+  desktop: { dir: "intro", total: 60, sw: 1920, sh: 1080 } as SeqSet,
+  // portrait frames rendered for < 1024px so the canvas crops less and stays sharp
+  mobile: { dir: "intro-m", total: 36, sw: 720, sh: 1280 } as SeqSet,
 };
 
 const depth = (value: number) => ({ "--depth": value }) as unknown as CSSProperties;
@@ -30,7 +31,7 @@ export default function IntroScene() {
     if (!root || !canvas) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobileMq = window.matchMedia("(max-width: 767px)");
+    const mobileMq = window.matchMedia("(max-width: 1023px)");
     let active = mobileMq.matches ? SETS.mobile : SETS.desktop;
     let images: (HTMLImageElement | undefined)[] = [];
     let token = 0;
@@ -42,6 +43,7 @@ export default function IntroScene() {
     let lastRequested = 0;
 
     const c2d = canvas.getContext("2d", { alpha: false });
+    if (c2d) c2d.imageSmoothingQuality = "high";
 
     const nearestIndex = (i: number, n: number) => {
       if (images[i]) return i;
@@ -95,7 +97,7 @@ export default function IntroScene() {
       if (!c2d) return;
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, mobileMq.matches ? 1.35 : 1.7);
+      const dpr = Math.min(window.devicePixelRatio || 1, mobileMq.matches ? 1.9 : 1.55);
       const w = Math.max(2, Math.round(rect.width * dpr));
       const h = Math.max(2, Math.round(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {

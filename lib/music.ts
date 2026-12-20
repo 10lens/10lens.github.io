@@ -19,12 +19,12 @@ export interface MusicTrack {
  */
 export const musicTracks: MusicTrack[] = [
   {
-    id: "echoes-in-progress",
+    id: "echoes-unfinished",
     title: "未完成的回声",
-    titleEn: "Échos, Unfinished",
+    titleEn: "Echoes, Unfinished",
     year: "2026",
-    src: asset("/audio/echoes-in-progress.mp3"),
-    note: "原创合成试听 · 28 秒 — 可替换为你的真实录音",
-    isDemo: true,
+    src: asset("/audio/echoes-unfinished.mp3"),
+    note: "原创作品 · 3 分 01 秒 · 程序作曲钢琴 — 详情见 M.03",
+    isDemo: false,
   },
 ];
