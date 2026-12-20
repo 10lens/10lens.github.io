@@ -1,0 +1,613 @@
+/* =====================================================================
+   SCENE 03 — VISUALS (deep black)
+   A: small frame → full-bleed expansion → camera push → match cut
+   B: vertical scroll drives a horizontal gallery, images drift inside
+   ===================================================================== */
+
+.vsl {
+  position: relative;
+  z-index: 1;
+  background: #0b0a09;
+  color: var(--cream);
+}
+
+.vsl-stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0a09;
+}
+
+.vsl-head {
+  position: absolute;
+  top: clamp(76px, 10.5vh, 108px);
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 12;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.vsl-head .eyebrow {
+  color: rgba(236, 231, 218, 0.6);
+}
+
+.vsl-ghost {
+  position: absolute;
+  left: 2vw;
+  bottom: 3vh;
+  z-index: 5;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(10rem, 27vw, 28rem);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240, 235, 223, 0.55);
+  opacity: 0.35;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.vsl-full {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: #0b0a09;
+  pointer-events: none;
+}
+
+.vsl-full--b {
+  z-index: 3;
+}
+
+.vsl-full-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.vsl-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 48%;
+  will-change: transform;
+}
+
+.vsl-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0.2;
+  background:
+    linear-gradient(180deg, rgba(6, 6, 5, 0.5) 0%, rgba(6, 6, 5, 0) 20%, rgba(6, 6, 5, 0) 52%, rgba(6, 6, 5, 0.82) 100%),
+    linear-gradient(90deg, rgba(6, 6, 5, 0.42) 0%, rgba(6, 6, 5, 0) 46%);
+}
+
+.vsl-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.vsl-feature {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(86px, 12vh, 128px);
+  width: min(40rem, 52vw);
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+.vsl-feature .eyebrow {
+  color: rgba(236, 231, 218, 0.56);
+}
+
+.vsl-title {
+  margin-top: 14px;
+  font-family: var(--serif-cn);
+  font-weight: 300;
+  font-size: clamp(2.3rem, 4.8vw, 4.7rem);
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+}
+
+.vsl-title a {
+  display: inline-block;
+}
+
+.vsl-title-zh {
+  display: block;
+}
+
+.vsl-title-en {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.7rem);
+  letter-spacing: 0.01em;
+  color: rgba(236, 231, 218, 0.8);
+}
+
+.vsl-desc {
+  margin-top: 16px;
+  max-width: 30rem;
+  font-family: var(--sans);
+  font-size: clamp(0.85rem, 0.95vw, 0.96rem);
+  line-height: 1.9;
+  color: rgba(236, 231, 218, 0.76);
+}
+
+.vsl-meta {
+  display: flex;
+  gap: clamp(22px, 2.6vw, 40px);
+  margin-top: 20px;
+}
+
+.vsl-meta dt {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(236, 231, 218, 0.42);
+}
+
+.vsl-meta dd {
+  margin: 5px 0 0;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(236, 231, 218, 0.86);
+}
+
+.vsl-caption {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(100px, 14vh, 144px);
+  z-index: 9;
+  text-align: right;
+  pointer-events: none;
+}
+
+.vsl-caption .eyebrow {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: rgba(236, 231, 218, 0.58);
+}
+
+.vsl-progress {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(38px, 6vh, 56px);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.vsl-progress .eyebrow {
+  font-size: 9px;
+  color: rgba(236, 231, 218, 0.55);
+}
+
+.vsl-progress-bar {
+  position: relative;
+  display: block;
+  width: 116px;
+  height: 1px;
+  background: rgba(236, 231, 218, 0.24);
+}
+
+.vsl-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(247, 243, 233, 0.9);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.vsl-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #0b0a09;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- horizontal gallery ---------- */
+
+.vsl-gallery-sec {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  background: #0b0a09;
+  color: var(--cream);
+}
+
+.vsl-gallery-stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #0b0a09;
+}
+
+.vsl-gallery-head {
+  position: absolute;
+  top: clamp(76px, 10.5vh, 108px);
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.vsl-gallery-head .eyebrow {
+  color: rgba(236, 231, 218, 0.55);
+}
+
+.vsl-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 68px);
+  width: max-content;
+  height: 100svh;
+  padding-inline: var(--pad);
+  will-change: transform;
+}
+
+.vsl-card {
+  flex: 0 0 auto;
+  display: block;
+  color: inherit;
+}
+
+.vsl-card--work {
+  width: clamp(300px, 38vw, 620px);
+}
+
+.vsl-card--plate {
+  width: clamp(240px, 27vw, 430px);
+  margin: 0;
+}
+
+.vsl-card:nth-child(even) {
+  margin-top: 9vh;
+}
+
+.vsl-card-media {
+  position: relative;
+  overflow: hidden;
+  height: clamp(320px, 56svh, 640px);
+  background: #161412;
+}
+
+.vsl-card--work .vsl-card-media {
+  height: clamp(320px, 52svh, 580px);
+}
+
+.vsl-card--plate .vsl-card-media {
+  height: clamp(260px, 42svh, 480px);
+}
+
+.vsl-card-media img {
+  position: absolute;
+  left: 0;
+  top: -8%;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.vsl-card-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.vsl-card-meta .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(236, 231, 218, 0.45);
+}
+
+.vsl-card-zh {
+  font-family: var(--serif-cn);
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: rgba(247, 243, 233, 0.92);
+}
+
+.vsl-card-en {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: rgba(236, 231, 218, 0.56);
+}
+
+.vsl-card-cap {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(236, 231, 218, 0.7);
+}
+
+.vsl-gallery-bar {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(26px, 4vh, 40px);
+  z-index: 5;
+  height: 1px;
+  background: rgba(236, 231, 218, 0.18);
+}
+
+.vsl-gbar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(247, 243, 233, 0.82);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ---------- initial state for the second feature ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .vsl-feature--b {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- tablet & below: gallery becomes native horizontal scroll ---------- */
+
+@media (max-width: 1023px) {
+  .vsl-gallery-sec {
+    height: auto;
+  }
+
+  .vsl-gallery-stage {
+    height: auto;
+    overflow: visible;
+    padding: 96px 0 72px;
+  }
+
+  .vsl-gallery-head {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 0 var(--pad) 28px;
+  }
+
+  .vsl-track {
+    position: relative;
+    height: auto;
+    width: auto;
+    max-width: 100%;
+    align-items: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 14px;
+    gap: 18px;
+  }
+
+  .vsl-card {
+    scroll-snap-align: center;
+  }
+
+  .vsl-card:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .vsl-card--work {
+    width: min(78vw, 460px);
+  }
+
+  .vsl-card--plate {
+    width: min(60vw, 320px);
+  }
+
+  .vsl-card-media,
+  .vsl-card--work .vsl-card-media,
+  .vsl-card--plate .vsl-card-media {
+    height: 46svh;
+  }
+
+  .vsl-card-media img {
+    top: 0;
+    height: 100%;
+  }
+
+  .vsl-gallery-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .vsl-head {
+    top: 78px;
+  }
+
+  .vsl-ghost {
+    left: -4vw;
+    bottom: 30vh;
+    font-size: 44vw;
+    opacity: 0.3;
+  }
+
+  .vsl-feature {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 86px;
+    width: auto;
+  }
+
+  .vsl-title {
+    font-size: clamp(2rem, 9.2vw, 2.9rem);
+  }
+
+  .vsl-title-en {
+    font-size: 1.05rem;
+  }
+
+  .vsl-desc {
+    margin-top: 12px;
+    font-size: 0.84rem;
+    line-height: 1.78;
+  }
+
+  .vsl-meta {
+    margin-top: 14px;
+    gap: 22px;
+  }
+
+  .vsl-caption {
+    display: none;
+  }
+
+  .vsl-progress {
+    bottom: 30px;
+  }
+}
+
+/* ---------- reduced motion: full static editorial flow ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .vsl-stage {
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 112px var(--pad) 56px;
+  }
+
+  .vsl-head {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 0 0 4px;
+  }
+
+  .vsl-ghost,
+  .vsl-scrim,
+  .vsl-caption,
+  .vsl-progress,
+  .vsl-veil {
+    display: none;
+  }
+
+  .vsl-full {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .vsl-img {
+    transform: none !important;
+  }
+
+  .vsl-copy {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    pointer-events: auto;
+  }
+
+  .vsl-feature {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .vsl-title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+
+  .vsl-gallery-sec {
+    height: auto;
+  }
+
+  .vsl-gallery-stage {
+    height: auto;
+    overflow: visible;
+    padding: 40px 0 72px;
+  }
+
+  .vsl-gallery-head {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 0 var(--pad) 24px;
+  }
+
+  .vsl-track {
+    position: relative;
+    height: auto;
+    align-items: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 18px;
+    padding-bottom: 12px;
+  }
+
+  .vsl-card {
+    margin-top: 0 !important;
+    scroll-snap-align: center;
+  }
+
+  .vsl-card-media,
+  .vsl-card--work .vsl-card-media,
+  .vsl-card--plate .vsl-card-media {
+    height: 42svh;
+  }
+
+  .vsl-card-media img {
+    top: 0;
+    height: 100%;
+    transform: none !important;
+  }
+
+  .vsl-gallery-bar {
+    display: none;
+  }
+}

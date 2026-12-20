@@ -1,0 +1,124 @@
+# 旷淡 · Cinematic Scroll Experience — 技术方案
+
+> 目标：把首页从「多个带视差的章节」重构为一部由滚动进度控制放映的视觉短片。
+> 参考的是 Apple 官网的交互技术（scrub 时间轴、pin 章节、序列帧、镜头运动、无缝转场），不复制其页面、素材与品牌。
+
+## 0. 现状与判断
+
+- 技术底座：Next.js 15 App Router（全站 SSG，可静态导出到 GitHub Pages）+ React 19 + TypeScript + GSAP 3 / ScrollTrigger + Lenis + 原生 CSS 设计令牌 + `@fontsource-variable` 自托管字体。
+- 现有素材：25 张原创抽象影像（摄影、乐谱、城市、网格、雾山等），可在新场景继续使用。
+- 问题：旧版（v2）的动效以「进入视口触发一次」和「各自独立的 scrub」为主，章节之间只有背景换色，没有一条连续的时间轴；没有序列帧 scrubbing，也没有真正的镜头推进。→ 需要重构首页的叙事层，底座与内容资产保留。
+
+## 1. 架构改造范围
+
+**保留**：字体、设计令牌（色彩 / 排版 / 缓动）、`lib/site.ts` / `lib/works.ts` / `lib/notes.ts` 内容、`public/images/*`、作品详情页 `/works/[slug]`、`/notes/[slug]`、404、sitemap / robots、`next.config.ts`（导出模式）、GitHub Pages 工作流、`Frame`、`Header`、`Cursor`。
+
+**重构（首页）**：
+- `app/page.tsx`：由 9 个旧章节改为 5 个 SCENE 组件。
+- `components/scenes/`：`IntroScene` / `AboutScene` / `VisualsScene` / `CraftScene` / `EndingScene` 各一个文件，每个章节自己持有 GSAP 时间轴（`gsap.context` 内创建，卸载时 `revert`）。
+- `components/motion/SequenceCanvas.tsx`：图片序列预加载 + Canvas 渲染（cover、DPR、离屏懒解码、回退最近已加载帧）。
+- `components/SiteMotion.tsx`：保留 Lenis（lerp 0.1，`lenis.on("scroll", ScrollTrigger.update)`）与鼠标深度引擎；全局 reveal 仅服务详情页与次要文本。
+- `app/styles/`：新增 `scenes/*.css`（intro / about / visuals / craft / ending / shared）与 `scenes-mobile.css`、`scenes-a11y.css`；旧首页样式与组件从首页移除，避免两套体系并存。
+- 导航：`Header.tsx` 改为 5 个场景锚点（`#intro #about #visuals #craft #ending`），移动端菜单同步；`mix-blend-mode: difference` 继续适配明暗场景。
+
+**新增素材**：
+- 原创连续帧序列 `public/images/sequence/intro/000–059.webp`（1280×720，相机推进 60 帧，Scene 01 核心）。
+- `public/images/sequence/intro-m/000–035.webp`（800×450，移动端 36 帧）。
+- 一段程序合成的原创钢琴 / 氛围音频（Scene 04 播放器使用，真实可播放；`lib/music.ts` 提供替换真实音频的接口）。
+
+## 2. 技术选型（每类效果用什么实现）
+
+| 需求 | 选型 | 理由 |
+| --- | --- | --- |
+| 滚动主时间轴、pin、反向同步 | GSAP Timeline + ScrollTrigger（`scrub`、`pin: true`、`pinSpacing`、`invalidateOnRefresh`、`anticipatePin`） | 所有属性都由同一个 `self.progress` 映射，向上滚动精确倒放；不用 onEnter 一次性动画。 |
+| Scene 01 连续镜头 | **Canvas 图片序列 scrubbing**（60 帧 WebP） | 无需视频解码、不存在黑屏 / Range 问题、每帧显式可控，可逐帧倒放。序列本身就是连续相机推进，不是随机拼图。 |
+| 全屏图片扩展、遮罩、无缝过渡 | DOM + GSAP（`clip-path`、`scale`、`border-radius`、`backgroundColor`、`opacity`）+ `position: sticky/pin` | 高分辨率静态图是矢量容器内的位图，放大不糊；避免 canvas 与 DOM 的文本可读性问题。 |
+| 多层深度 | 每章 4 层：Background（序列/背景图）/ Midground（几何光晕、雾）/ Foreground（卡片、前景光斑）/ Typography，各自 `data-depth` 与独立 GSAP 时间轴位置 | 层间用不同 `ease` 与速度，制造前后景相对位移。 |
+| 文字时间轴 | 字符 / 行 mask 容器 + yPercent / opacity / scale 的 timeline；不同章节使用不同节拍（rise / line clip / tracking / scale） | 字符与行都在 overflow hidden 容器里做 transform，只动合成层。 |
+| 鼠标交互 | 全局 `--mx/--my`（rAF 平滑、停顿回中）+ 元素 `--depth` 的 `translate3d`；桌面 hover 的位移与图片微缩放 | 只是滚动叙事的辅助；使用独立 wrapper 层，避免与 GSAP transform 冲突。 |
+| 平滑滚动 | Lenis 1.3（`autoRaf`、`lerp 0.1`）+ `ScrollTrigger.update`；锚点滚动 | 只保留这一套滚动库，避免多库打架。 |
+| 移动端 | `ScrollTrigger.matchMedia`：桌面 60 帧 / 移动 36 帧；降低 DPR 上限、减少运动层与模糊；固定章节改为更短的 pin 或静态重排 | 移动端是重新编排（不是缩放桌面）。 |
+| reduced-motion | 不建立任何 ScrollTrigger / 不加载序列（静态 poster）、Lenis 不启用、CSS 直接显示终态 | 可读、无动画但保留全部内容。 |
+| 3D / Three.js | **不引入** | 2.5D 分层 + 序列帧 + GSAP 已能表达镜头推进；WebGL 会增加包体与移动端风险，不为了技术而技术。 |
+
+## 3. 五个场景的动效设计
+
+### SCENE 01 — THE INTRODUCTION（初见）
+- **尺寸**：pin 约 420vh；深石墨黑底；Canvas 序列（60 帧）+ 标题 / 签名 / meta 时间轴在同一个 ScrollTrigger scrub 下。
+- **序列镜头**：帧 0 近乎全黑 → 暖光光门在雾中渐显（远山剪影、层间雾、迎面浮尘）→ 相机推进（近层放大更快，透视消失点 0.5/0.45）→ 穿过光门进入暖白纸色（末帧 = ABOUT 底色），完成第一次全屏转换。
+- **DOM 时间轴（progress）**：
+  - 0–0.05：顶部 meta、底部 cue 淡入；描边幽灵字「旷淡」在暗场中以低透明度可见。
+  - 0.03–0.17：实心「旷淡」逐字从遮罩升起（stagger），`KUANGDAN / A PERSONAL SPACE` 字距展开淡入；描边字退后。
+  - 0.17–0.50：停留，标题随镜头轻微放大（1 → 1.035）；背景序列持续推进。
+  - 0.50–0.76：标题缩小并向左上/上缘退让（scale 0.34），签名「旷而不远，淡而有味。」自遮罩升起。
+  - 0.80–0.94：签名上浮淡出；标题继续退后。
+  - 0.90–1.00：暖白 veil 与序列末帧同步覆盖全屏，接入 SCENE 02。
+- **层**：canvas（背景）+ 光晕/雾（中景，反向位移）+ 浮尘（前景，位移最快）+ 文字（独立速度）。
+- **鼠标**：canvas ±5px、标题 ±3px、光晕 ±9px（CSS `--depth`，独立 wrapper）。
+- **加载失败兜底**：poster（序列关键帧）与纸色 veil 保证永不黑屏。
+
+### SCENE 02 — ABOUT（一个人的不同侧面）
+- **尺寸**：pin 约 360vh；开场暖白纸面；固定视觉元素在视口中，右侧「同一视觉区域」用 `clip-path + scale` 轮播 4 张不同图片（肖像 / 雾 / 乐谱 / 网格）对应四个方向，文字分段进入；最后一张局部放大展开成全屏，纸色 → 深黑过渡到 VISUALS。
+- **文字**：四段方向描述按进度逐段替换（不是全部淡入）；超大描边英文大字「ABOUT」慢速反向位移作为中景。
+
+### SCENE 03 — VISUALS（影像）
+- **尺寸**：深黑；前段是一张摄影从局部 / 带圆角的容器（28vw）随滚动扩展至全屏（`clip-path + width/height + border-radius` 同时插值），镜头继续推入（scale 1 → 1.5），然后局部与下一张图的局部叠化；后段由纵滚驱动的横向作品序列（`containerAnimation` 或 pinned x 位移）。
+- **图片内部有独立视差**（img 比容器多 12%，按方向位移）；标题、拍摄信息、编号按时间轴依次出现；`data-cursor="view"` 点击进详情页。
+
+### SCENE 04 — MUSIC & PROJECTS（创造）
+- **MUSIC**：深褐；抽象声波 / 频谱 Canvas（由真实音频 `AnalyserNode` 或播放进度 + 滚动进度共同驱动），**真实 `<audio>` 播放器**：播放 / 暂停 / 进度 / 时长全部来自真实媒体状态，未放置真实音频前默认播放原创合成 demo，`lib/music.ts` 可替换为个人作品；无音频文件时不会伪造播放状态。
+- **PROJECTS**：回归深黑 / 暖白，两张项目以固定章节展示：大图 + 分层标题，图片 / 文字不同速度；局部细节通过 `clip-path` 展开；章节末尾并入 ENDING。
+
+### SCENE 05 — THE ENDING（余韵）
+- 深色收束，无 pin 或轻量 scrub：背景图（contact.jpg）逐渐变暗、前景图缓慢缩小远离、文字自下升起；最终画面只留 `Everything leaves a trace.` / `旷淡` / 签名 + 邮箱，页脚与版权克制排布；结尾不跳转（可平滑回到顶部）。
+
+## 4. 性能与工程
+
+- 只动 `transform / opacity / clip-path / filter`（少量、短时），不使用 `backdrop-filter`；不逐帧查询 DOM（元素引用在 mount 时缓存）。
+- Canvas：`dpr = min(devicePixelRatio, 1.6)`（移动端 1.25）；帧仅在索引变化时重绘；`ResizeObserver` 重新计算 backing store；滚动通过 ScrollTrigger 更新，用 rAF 合并同帧多次更新。
+- 序列帧：首帧优先解码 → 其余并发 4 预加载；`HTMLImageElement.decode()`；未加载帧回退最近已加载帧；不重复请求。
+- 每个场景 `useEffect` 返回清理：`ctx.revert()`、`ScrollTrigger.getAll()` 由 context 管理、移除监听；Lenis 销毁在 SiteMotion。
+- `document.fonts.ready`、`load`、延迟 700ms 后 `ScrollTrigger.refresh()`；窗口 resize 由 ScrollTrigger 自行刷新并 `invalidateOnRefresh`。
+- `prefers-reduced-motion: reduce`：无 GSAP / 无 Lenis / 无 canvas 序列；poster + 终态文字。
+
+## 5. 验收方法
+
+用 Playwright（headless Chromium）在 `next start` 生产模式逐段采集：p = 0 / 8% / 15% / 30% / 50% / 70% / 85% / 95% / 100% 的截图 + canvas 帧索引 + 标题 transform/opacity + pin 状态；向上滚回 p=30% 核对帧与画面恢复一致；移动端 390×844 全页 0 溢出；reduced-motion 静态可读；控制台 / 网络 0 错误。若首屏仍只像 fade-in / 缩放，继续改，不进入下一阶段。
+
+---
+
+## 实施记录与验收结果（已完成）
+
+执行顺序：检查现状 → 输出方案（本文件）→ **SCENE 01 原型与多轮修复** → 真实浏览器逐段验收 → 扩展其余四场景 → 移动端 / 无障碍 / 性能 → 全页回归。
+
+### 新增设计资产
+
+- 原创相机推进序列：`public/images/sequence/intro/000–059.webp`（1280×720，3.36 MB）、`intro-m/000–035.webp`（800×450，0.50 MB）、`intro-poster.webp`。同一连续场景（远山剪影、层间雾、光门、浮尘、末帧纸色），按 `zc^depth` 透视推进。
+- 原创音频：`public/audio/echoes-in-progress.mp3`（28 秒，128 kbps，438 KB，`lib/music.ts` 中 `isDemo: true`）。
+
+### 实现过程中修复的关键问题
+
+1. **首屏 reveal 残影**：CSS 初始 `translateY(118%)` 被 GSAP 解析为基础位移，动画结束后字仍停在遮罩外 → CSS 只保留 `opacity: 0`，transform 全部交给 GSAP。
+2. **序列帧不随 scrub 补间 / 反向滞后**：最初只在 ScrollTrigger `onUpdate` 重绘，scrub 补间期间不触发 → 改为 `tl.eventCallback("onUpdate")` 读取 `tl.progress()`，rAF 合并重绘；逐点核对帧索引 = `round(progress × (total−1))`，反向回到 35% 时恢复帧 21。
+3. **遮罩裁切 text-shadow 出现矩形色块**：字形大阴影被 `overflow: hidden` 字框裁切 → 移到外层 `.intro-figure` / `.intro-sign` 的 `filter: drop-shadow()`。
+4. **About 移动端图框宽度塌陷**：绝对定位 `left/right + width:auto` 在 flex 祖先下宽度计算为 0 → 显式 `left: 8vw; width: 84vw; right: auto`。
+5. **减弱动效下懒加载导致布局位移**：项目图未加载时高度为 0 → 固定 `height: 56svh; width: 100%` 与 `align-items: stretch`，`docH` 加载前后一致（10809 px）。
+6. **旧首页样式表重名冲突**：旧 `about.css / music.css / responsive-*.css` 与新场景类名冲突 → 移除旧首页样式与组件，详情页所需响应式规则迁移到 `detail.css`，头部规则迁到 `header.css`。
+7. 其他：签名椭圆暗晕改为字形投影；移动端标题退让终点改到左上暗区；画廊移动端 `width:auto; max-width:100%` 恢复原生触摸横滑。
+
+### 验收数据（生产构建，Playwright + Chromium）
+
+- 桌面 1440×900 / 1920×1080：五场景 pin 位置与节拍全部命中（`#about` 4680、`#visuals` 8820、画廊 12420、`#craft` 15660、`.projects` 19620、`#ending` 23220，`docH 25830`），各采样点帧索引 0→59 与进度一致，反向恢复，0 溢出，0 报错。
+- 移动端 390×844：重新编排定点 `intro 0 / about 3545 / visuals 6921 / gallery / craft 10367 / projects 13574 / ending 16443`，`docH 18637`，全采样 0 溢出；画廊 `clientWidth 390 / scrollWidth 1674` 可触摸横滑（`scroll-snap-type: x mandatory`）。
+- 平板 820×1180：`docH 30433`，12 个采样点最大横向溢出 0。
+- 减弱动效：`pinSpacers 0`，序列请求 1（仅 poster），`docH 10809` 稳定；五场景静态版面截图核对可读无重叠。
+- 音频：`paused → false`、`currentTime 1.67s`、`aria-pressed true`、进度文字 `0:01 / 0:28`、Canvas 实际绘制；再次点击暂停；拖动进度到 12s 后 `currentTime = 12`。
+- 导航锚点：点击「影像」→ 8818（目标 8820）；「余韵」→ 23219（目标 23220）。
+- 详情页 `/works/landscape-in-mist/`（桌面 / 移动）与 404：正常、0 溢出、0 报错。
+- 静态导出子路径模式（`/kuangdan`）通过：HTML、`audio()`、序列帧均带前缀。
+
+### 未完成 / 待用户决策
+
+- 新版本尚未推送到 GitHub Pages（线上仍是之前的 v2 深色版），本地已提交并打标签 `v3-cinematic-scroll`；确认后即可推送并由 Actions 自动部署。
+- 真实邮箱、作品、音乐、随笔等待用户提供；占位内容清单见 README 第八节。
+

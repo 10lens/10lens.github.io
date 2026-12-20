@@ -1,0 +1,301 @@
+/* =====================================================================
+   SCENE 05 — THE ENDING (dark return, restrained)
+   Background darkens, foreground photograph recedes, words surface.
+   ===================================================================== */
+
+.ending {
+  position: relative;
+  z-index: 1;
+  background: #070606;
+  color: var(--cream);
+}
+
+.ending-stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070606;
+}
+
+.ending-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ending-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.ending-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.34;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 6, 5, 0.74) 0%, rgba(6, 6, 5, 0.28) 38%, rgba(6, 6, 5, 0.88) 100%),
+    linear-gradient(90deg, rgba(6, 6, 5, 0.55) 0%, rgba(6, 6, 5, 0) 56%);
+}
+
+.ending-fore {
+  position: absolute;
+  z-index: 2;
+  right: 10vw;
+  top: 13vh;
+  width: clamp(170px, 19vw, 290px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.5);
+  will-change: transform, opacity;
+}
+
+.ending-fore-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ending-head {
+  position: absolute;
+  top: clamp(76px, 10.5vh, 108px);
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.ending-head .eyebrow {
+  color: rgba(236, 231, 218, 0.56);
+}
+
+.ending-copy {
+  position: absolute;
+  z-index: 6;
+  left: var(--pad);
+  right: var(--pad);
+  top: clamp(158px, 21vh, 208px);
+  pointer-events: none;
+}
+
+.ending-eyebrow {
+  color: rgba(236, 231, 218, 0.55);
+}
+
+.ending-title {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 8.6vw, 8.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--cream-strong);
+}
+
+.ending-title .line-mask {
+  display: block;
+}
+
+.ending-line {
+  display: inline-block;
+  will-change: transform;
+}
+
+.ending-line-2 {
+  margin-left: clamp(1.2rem, 9vw, 9rem);
+}
+
+.ending-sign {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: clamp(24px, 4.2vh, 44px);
+}
+
+.ending-name {
+  font-family: var(--serif-cn);
+  font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+  letter-spacing: 0.18em;
+  color: var(--cream-strong);
+}
+
+.ending-motto {
+  font-family: var(--serif-cn);
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+  letter-spacing: 0.26em;
+  color: rgba(236, 231, 218, 0.72);
+}
+
+.ending-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(20px, 3.4vh, 34px);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(236, 231, 218, 0.3);
+  font-family: var(--sans);
+  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+  letter-spacing: 0.12em;
+  color: rgba(247, 243, 233, 0.88);
+  pointer-events: auto;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.ending-mail:hover {
+  color: var(--cream-strong);
+  border-color: rgba(247, 243, 233, 0.8);
+}
+
+.ending-mail-arrow {
+  font-size: 0.9em;
+  color: var(--accent-soft);
+}
+
+.ending-foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(22px, 3.6vh, 36px);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.ending-foot .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(236, 231, 218, 0.4);
+}
+
+.ending-top {
+  pointer-events: auto;
+  color: rgba(236, 231, 218, 0.58) !important;
+  transition: color 0.3s var(--ease);
+}
+
+.ending-top:hover {
+  color: var(--cream-strong) !important;
+}
+
+@media (max-width: 767px) {
+  .ending-head {
+    top: 78px;
+  }
+
+  .ending-fore {
+    right: -6vw;
+    top: 11vh;
+    width: 43vw;
+  }
+
+  .ending-copy {
+    top: clamp(138px, 18vh, 172px);
+  }
+
+  .ending-title {
+    margin-top: 14px;
+    font-size: clamp(2.75rem, 12.6vw, 4rem);
+    line-height: 1.06;
+  }
+
+  .ending-line-2 {
+    margin-left: 9vw;
+  }
+
+  .ending-sign {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .ending-name {
+    font-size: 1.16rem;
+  }
+
+  .ending-motto {
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+  }
+
+  .ending-mail {
+    margin-top: 18px;
+    font-size: 0.8rem;
+  }
+
+  .ending-foot {
+    bottom: 20px;
+  }
+
+  .ending-foot-mid {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ending-stage {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    padding: 112px var(--pad) 40px;
+  }
+
+  .ending-bg-img {
+    opacity: 0.8 !important;
+    transform: none !important;
+  }
+
+  .ending-scrim {
+    opacity: 0.88 !important;
+    background: linear-gradient(180deg, rgba(6, 6, 5, 0.86) 0%, rgba(6, 6, 5, 0.52) 40%, rgba(6, 6, 5, 0.93) 100%);
+  }
+
+  .ending-fore {
+    display: none;
+  }
+
+  .ending-head {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 0;
+    margin-bottom: 20vh;
+  }
+
+  .ending-copy {
+    position: relative;
+    inset: auto;
+  }
+
+  .ending-line {
+    transform: none !important;
+  }
+
+  .ending-title {
+    font-size: clamp(2.6rem, 8vw, 5rem);
+  }
+
+  .ending-foot {
+    position: relative;
+    inset: auto;
+    margin-top: auto;
+    padding-top: 18vh;
+  }
+}

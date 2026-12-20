@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
 const navItems = [
-  { no: "01", label: "关于", en: "About", hash: "#about" },
-  { no: "02", label: "作品", en: "Works", hash: "#visuals" },
-  { no: "03", label: "随笔", en: "Notes", hash: "#notes" },
-  { no: "04", label: "联系", en: "Contact", hash: "#contact" },
+  { no: "02", label: "关于", en: "About", hash: "#about" },
+  { no: "03", label: "影像", en: "Visuals", hash: "#visuals" },
+  { no: "04", label: "创作", en: "Craft", hash: "#craft" },
+  { no: "05", label: "余韵", en: "Ending", hash: "#ending" },
 ];
 
 export default function Header() {

@@ -1,0 +1,511 @@
+/* =====================================================================
+   SCENE 01 — THE INTRODUCTION
+   Canvas frame-sequence scrub (camera push-in through mist into light)
+   + one ScrollTrigger timeline for title / signature / meta / veil
+   ===================================================================== */
+
+.intro {
+  --intro-name: clamp(7.6rem, 24vw, 24rem);
+  position: relative;
+  z-index: 1;
+  background: #070606;
+  color: var(--cream);
+}
+
+.intro-stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070606;
+}
+
+/* ---------- background stack ---------- */
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #070606;
+}
+
+.intro-canvas-wrap {
+  position: absolute;
+  inset: -2.5%;
+}
+
+.intro-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease);
+}
+
+.intro-canvas.is-ready {
+  opacity: 1;
+}
+
+.intro-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s var(--ease);
+}
+
+.intro.is-fallback .intro-canvas {
+  opacity: 0;
+}
+
+.intro.is-fallback .intro-poster {
+  opacity: 1;
+}
+
+.intro-glow {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  background: radial-gradient(
+    44% 38% at 50% 47%,
+    rgba(255, 236, 202, 0.5) 0%,
+    rgba(255, 224, 176, 0.16) 42%,
+    rgba(255, 220, 170, 0) 72%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.12;
+  will-change: transform, opacity;
+}
+
+.intro-dust {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  opacity: 0.06;
+  will-change: transform, opacity;
+  background-image:
+    radial-gradient(circle at 21% 71%, rgba(255, 238, 208, 0.55) 0 2.5px, transparent 6px),
+    radial-gradient(circle at 76% 24%, rgba(255, 238, 208, 0.42) 0 2px, transparent 5px),
+    radial-gradient(circle at 63% 78%, rgba(255, 238, 208, 0.36) 0 3px, transparent 7px),
+    radial-gradient(circle at 34% 31%, rgba(255, 238, 208, 0.32) 0 1.5px, transparent 4px),
+    radial-gradient(circle at 86% 60%, rgba(255, 238, 208, 0.3) 0 2px, transparent 6px),
+    radial-gradient(circle at 12% 44%, rgba(255, 238, 208, 0.24) 0 2px, transparent 5px);
+  background-repeat: no-repeat;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4, 4, 4, 0.52) 0%,
+      rgba(4, 4, 4, 0) 19%,
+      rgba(4, 4, 4, 0) 76%,
+      rgba(4, 4, 4, 0.78) 100%
+    ),
+    radial-gradient(88% 82% at 50% 46%, rgba(4, 4, 4, 0) 40%, rgba(4, 4, 4, 0.58) 100%);
+}
+
+.intro-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ---------- mouse depth wrapper ---------- */
+
+.intro [data-mouse-depth] {
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--depth, 0) * 1px),
+    calc(var(--my, 0) * var(--depth, 0) * 1px),
+    0
+  );
+  transition: transform 0.9s var(--ease);
+  will-change: transform;
+}
+
+/* ---------- editorial chrome ---------- */
+
+.intro-meta {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.intro-meta--top {
+  top: clamp(76px, 10.5vh, 108px);
+}
+
+.intro-meta--bottom {
+  bottom: clamp(20px, 3.4vh, 34px);
+}
+
+.intro-meta-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: rgba(236, 231, 218, 0.62);
+}
+
+.intro-meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+
+.intro-meta .eyebrow {
+  color: rgba(236, 231, 218, 0.6);
+}
+
+.intro-cue {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  color: rgba(236, 231, 218, 0.7);
+}
+
+.intro-cue .eyebrow {
+  color: rgba(236, 231, 218, 0.72);
+}
+
+.intro-cue-line {
+  position: relative;
+  display: inline-block;
+  width: 1px;
+  height: 40px;
+  overflow: hidden;
+  background: rgba(236, 231, 218, 0.2);
+}
+
+.intro-cue-line i {
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 1px;
+  height: 40%;
+  background: rgba(247, 243, 233, 0.92);
+  animation: introCue 2.7s var(--ease-io) infinite;
+}
+
+@keyframes introCue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+}
+
+/* ---------- centre title ---------- */
+
+.intro-title-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 3vh;
+  pointer-events: none;
+}
+
+.intro-figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 44%;
+  will-change: transform, opacity;
+  /* soft shadow lives on the figure (not on the masked glyphs) so the
+     character masks never clip it into visible rectangles */
+  filter: drop-shadow(0 12px 34px rgba(0, 0, 0, 0.42));
+}
+
+.intro-title {
+  display: grid;
+  place-items: center;
+}
+
+.intro-ghost,
+.intro-name {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: var(--serif-cn);
+  font-weight: 300;
+  font-size: var(--intro-name);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.intro-ghost {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 231, 218, 0.55);
+  opacity: 0.5;
+  will-change: transform, opacity;
+}
+
+.intro-name {
+  display: flex;
+  align-items: flex-start;
+  color: var(--cream-strong);
+}
+
+.intro-char {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.05em 0.02em 0.13em;
+  margin: -0.05em -0.02em -0.13em;
+}
+
+.intro-char + .intro-char {
+  margin-left: 0.01em;
+}
+
+.intro-char-in {
+  display: block;
+  will-change: transform;
+}
+
+.intro-sub {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 18px);
+  margin-top: clamp(12px, 1.8vw, 24px);
+}
+
+.intro-sub-line {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.18em;
+  margin-block: -0.18em;
+}
+
+.intro-sub-in {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: clamp(9.5px, 0.86vw, 12px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.46em;
+  text-indent: 0.46em;
+  color: rgba(236, 231, 218, 0.84);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.intro-sub-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+
+/* ---------- signature ---------- */
+
+.intro-sign {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 67%;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--pad);
+  pointer-events: none;
+  /* glyph-shaped shadow (no visible oval backdrop) keeps the line legible over light */
+  filter:
+    drop-shadow(0 2px 12px rgba(0, 0, 0, 0.68))
+    drop-shadow(0 0 34px rgba(0, 0, 0, 0.46));
+}
+
+.intro-sign-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.28em;
+  margin-block: -0.28em;
+}
+
+.intro-sign-in {
+  display: inline-block;
+  font-family: var(--serif-cn);
+  font-size: clamp(1.05rem, 1.9vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: rgba(247, 243, 233, 0.96);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* ---------- paper veil (closes the scene) ---------- */
+
+.intro-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- initial states before the timeline assigns them ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Only opacity lives in CSS: GSAP must own the transforms fully,
+     otherwise it reads the CSS offset as a base translation. */
+  .js .intro-char-in,
+  .js .intro-sign-in {
+    opacity: 0;
+  }
+}
+
+/* ---------- tablet / mobile: re-composed, not just shrunk ---------- */
+
+@media (max-width: 767px) {
+  .intro {
+    --intro-name: clamp(5.4rem, 27vw, 11rem);
+  }
+
+  .intro-meta--top {
+    top: 78px;
+  }
+
+  .intro-meta-hide {
+    display: none;
+  }
+
+  .intro-title-wrap {
+    padding-bottom: 2vh;
+  }
+
+  .intro-sub {
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  .intro-sub-dot {
+    display: none;
+  }
+
+  .intro-sub-in {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-indent: 0.4em;
+  }
+
+  .intro-sign {
+    top: 65%;
+  }
+
+  .intro-sign-in {
+    font-size: clamp(0.95rem, 4.2vw, 1.25rem);
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+  }
+
+  .intro-grain {
+    opacity: 0.08;
+  }
+
+  .intro-dust {
+    opacity: 0.3;
+  }
+
+  .intro-meta--bottom {
+    bottom: 18px;
+  }
+
+  .intro-cue-line {
+    height: 30px;
+  }
+}
+
+/* ---------- reduced motion: static poster + full readable content ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-canvas-wrap {
+    display: none;
+  }
+
+  .intro-poster {
+    opacity: 1;
+  }
+
+  .intro-veil {
+    display: none;
+  }
+
+  .intro-vignette {
+    background:
+      linear-gradient(180deg, rgba(5, 5, 4, 0.55) 0%, rgba(5, 5, 4, 0.1) 24%, rgba(5, 5, 4, 0.12) 70%, rgba(5, 5, 4, 0.82) 100%),
+      radial-gradient(84% 78% at 50% 46%, rgba(5, 5, 4, 0.34) 0%, rgba(5, 5, 4, 0.72) 100%);
+  }
+
+  .intro-ghost {
+    opacity: 0.12;
+  }
+
+  .intro-glow {
+    opacity: 0.3;
+  }
+
+  .intro-dust {
+    display: none;
+  }
+
+  .intro-sign {
+    top: 69%;
+  }
+
+  .intro-char-in,
+  .intro-sub-in,
+  .intro-sign-in {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .intro-meta,
+  .intro-cue {
+    opacity: 1 !important;
+  }
+
+  .intro-cue-line i {
+    animation: none;
+    transform: translateY(70%);
+    opacity: 0.6;
+  }
+}

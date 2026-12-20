@@ -1,0 +1,16 @@
+/* Global reduced-motion baseline for the cinematic homepage. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-mouse-depth] {
+    transform: none !important;
+  }
+}

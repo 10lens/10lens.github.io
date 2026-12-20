@@ -1,147 +1,117 @@
-# 旷淡 · Personal Space
+# 旷淡 · Cinematic Scroll Experience
 
 > 旷而不远，淡而有味。
 
-以 **Swiss Minimalism × Dark Cinematic × Editorial Design** 为方向的个人作品主页：瑞士式的网格、字阶与细线负责秩序；电影式的光影、景深、胶片颗粒与滚动叙事负责氛围。深石墨与暖白两种章节语言交替出现，整页被编排成一次连续的空间穿行。
+个人主页，以「由滚动进度控制放映的视觉短片」为设计与工程目标：参考 Apple 官网产品叙事页的交互技术（scrub 时间轴、固定章节、序列帧、镜头推进、无缝转场），结合瑞士国际主义排版与编辑式留白，全部视觉与音频素材为本项目原创生成。
 
-## 技术栈
+## 一、五个场景
 
-| 层 | 选型 |
-| --- | --- |
-| 框架 | Next.js 15（App Router，静态生成 SSG）+ React 19 + TypeScript 5.9（strict） |
-| 样式 | 原生 CSS 设计令牌 + 按章节拆分的样式表（`app/globals.css` + `app/styles/*.css`），无 CSS 框架 |
-| 动效 | GSAP 3 + ScrollTrigger（scrub 时间轴、pin、横向滚动、clip-path 揭示）+ Lenis（平滑滚动） |
-| 图片 | `next/image`（AVIF / WebP、`sizes`、按需加载）+ sharp；25 张原创程序生成影像 |
-| 字体 | `@fontsource-variable` 自托管变量字体：Inter、Cormorant Garamond、Noto Serif SC、Noto Sans SC |
-| SEO | Metadata API、Open Graph / Twitter 卡片、`sitemap.ts`、`robots.ts`、语义化标题层级 |
-
-## 章节结构与色彩叙事
-
-首页按「深 → 浅 → 深 → 深褐 → 浅 → 浅 → 深」编排，每一章都有可辨识的核心动态：
-
-| 序号 | 章节 | 底色 | 核心动态 |
+| 场景 | 主题 / 底色 | 滚动长度（桌面） | 核心动态 |
 | --- | --- | --- | --- |
-| 01 | HERO 首屏 | 深石墨 `#0d0c0b` | 四层视差：背景缓慢缩放位移，卡片、环形几何、巨型标题按不同速度运动并淡出 |
-| 02 | PORTAL 过渡 | 深石墨 → 暖白 | 全屏图片揭示：小幅取景框在滚动中展开铺满视口，随后纸色覆盖进入下一章 |
-| 02 | ABOUT 关于 | 暖白 `#ebe6da` | 编辑式 12 栏非对称排版、描边大字视差、行遮罩升起、竖幅肖像 sticky + 视差 |
-| 03 | VISUALS 摄影与影像 | 深黑 `#0d0c0b` | 固定章节横向浏览：5 幅画框（2 个作品卡片 + 3 张图版）横移，图片内部反向视差，巨型描边字慢速位移 |
-| 04 | MUSIC 音乐与编曲 | 深褐 `#15100c` | 固定章节滚动叙事：纸面乐谱入场扶正、暗色光轨擦除进入、叙述句起伏、两条作品链接依次出现 |
-| 05 | PROJECTS 项目 | 暖白 `#ebe6da` | 错位卡片、图片遮罩揭示、内层视差 |
-| 06 | NOTES 随笔 | 暖灰纸 `#e3ded1` | 独立出版物版式；当前为空状态，添加文章后自动成列 |
-| 07 | CONTACT 联系 | 深黑 `#0d0c0b` | 影像收束（主视觉作背景）+ 巨型斜体背景字视差 + 大标题揭幕 |
+| **01 初见** `#intro` | THE INTRODUCTION · 深石墨黑 `#070606` | 固定 420vh | Canvas 连续序列帧（60 帧）相机推进：暗场 → 雾中光门显现 → 镜头穿过光门 → 暖白纸色；描边幽灵字 → 实心字逐字从遮罩升起 → 名称随镜头轻推后缩向画布左上 → 签名升起 → 纸色 veil 收束 |
+| **02 关于** `#about` | ABOUT · 暖白纸 `#ebe6da` | 固定 360vh | 左文右图编辑式布局；同一视觉区域通过 `clip-path` 自下揭幕依次切换 4 张图（肖像 / 雾 / 乐谱 / 网格），四个创作方向文字同步切换；最后一张图按实测图框起点扩展为全屏并压暗，衔接深色场景 |
+| **03 影像** `#visuals` | VISUALS · 深黑 `#0b0a09` | 固定 300vh + 260vh | A：暗场小画框随滚动用 `clip-path` 扩展至全屏，镜头继续推进，再以擦除方式与第二张图完成衔接（雾 → 城市），标题与拍摄信息按时间轴进出；B：纵向滚动驱动的横向作品画廊（2 个作品卡 + 4 张图版），图片内部反向漂移，底部进度条同步 |
+| **04 创作** `#craft` + `.projects` | MUSIC · 深褐 → PROJECTS · 深黑 | 固定 340vh + 300vh | MUSIC：乐谱卡倾斜扶正，暖色光轨影像自下擦除进入，标题行升起，随后**真实可用的音频播放器**出现（播放 / 暂停 / 进度拖动 / 波形 Canvas）；PROJECTS：两个项目大屏交替，图框揭幕 + 镜头拉回，信息行逐条升起 |
+| **05 余韵** `#ending` | THE ENDING · 回归深色 | 固定 190vh | 背景图逐渐变暗，前景照片缩小上移并淡出；`Everything / leaves a trace.` 两行升起，`旷淡` 与签名、邮箱、页脚依次出现，留白收束，无跳转 |
 
-在 PROJECTS 与 NOTES 之间还有一段 **INTERLUDE 分层影像过渡**：三张全幅影像依次擦除（浅色墙面 → 雾山 → 夜间光斑），叠加「留白不是空无，是让目光有地方停靠。」，最后以纸色覆盖衔接随笔章节。
+节奏：每个场景的 pin 长度与动画节拍各不相同；同一时刻只有 2–3 层在运动，各层速度与方向独立。
 
-- `/works/[slug]` 作品详情页（6 个静态页）：暗色刊头、封面揭示、导语、正文、旁注（音乐条目预留 `<audio>`）、交替画廊、引语、上一件/下一件。
-- `/notes/[slug]` 随笔详情页（有文章时自动生成）。
-- `not-found`、`icon.svg`、`sitemap.xml`、`robots.txt`。
+## 二、技术栈
 
-## 本地运行
+- **Next.js 15（App Router，SSG，可静态导出）** + React 19 + TypeScript 5.9（strict）
+- **GSAP 3 + ScrollTrigger**：所有滚动叙事均为 `scrub` 时间轴（`pin: true`、`pinSpacing`、`anticipatePin: 1`、`invalidateOnRefresh`），无一次性 onEnter 动画
+- **Lenis 1.3**：`autoRaf`、`lerp 0.1`、`anchors: true`，`lenis.on("scroll", ScrollTrigger.update)`；全站唯一平滑滚动库
+- **Canvas 2D** 序列帧与音频波形；**原生 `<input type="range">` + `<audio>`** 播放器
+- **原生 CSS** 设计令牌与场景样式（`app/styles/scenes/*.css`），无 CSS 框架
+- `@fontsource-variable` 自托管字体：Noto Serif SC（中文标题）、Cormorant Garamond（英文衬线 / 斜体）、Inter（无衬线）、Noto Sans SC
+- 图片 / 音频入口统一通过 `lib/asset.ts` 的 `asset()` 拼接 `NEXT_PUBLIC_BASE_PATH`，兼容 GitHub Pages 子路径
 
-要求 Node.js 20+。
+## 三、目录结构
+
+```
+app/
+  page.tsx                  五个场景组合
+  layout.tsx                字体、全局样式、Header / Cursor / SiteMotion
+  globals.css               设计令牌（色彩、排版、缓动）+ 基础重置
+  styles/
+    header.css cursor.css detail.css
+    scenes/
+      base.css              减弱动效全局基线
+      intro.css about.css visuals.css craft.css ending.css
+  works/[slug]/page.tsx     作品详情页（保留）
+  notes/[slug]/page.tsx     随笔详情页（保留，随笔为空时导出占位）
+  not-found.tsx  sitemap.ts  robots.ts  icon.svg
+components/
+  scenes/
+    IntroScene.tsx          Scene 01（Canvas 序列 + 主时间轴）
+    AboutScene.tsx          Scene 02
+    VisualsScene.tsx        Scene 03（A 固定全屏扩展 + B 横向画廊）
+    CraftScene.tsx          Scene 04（MUSIC 播放器与 PROJECTS）
+    EndingScene.tsx         Scene 05
+  Header.tsx Cursor.tsx Frame.tsx SiteMotion.tsx
+lib/
+  site.ts works.ts notes.ts music.ts asset.ts gsap.ts
+public/
+  images/                   25 张原创影像 + sequence/intro（60 帧）+ sequence/intro-m（36 帧）+ intro-poster.webp
+  audio/echoes-in-progress.mp3   原创合成试听音频（28 秒，可替换）
+scripts/build-pages.mjs     静态导出构建脚本
+docs/cinematic-plan.md      技术方案与实现记录
+```
+
+## 四、动画实现要点
+
+- **统一时间轴**：每个场景一个 `gsap.timeline({ scrollTrigger: { scrub: 0.6, pin: true, ... } })`，总长归一化为 1；文字、图层、遮罩、背景 veil、横向位移全部挂在同一进度上，天然支持反向与中途刷新。
+- **序列帧 scrubbing**：`IntroScene` 首帧优先加载，其余以并发 4 预加载并 `decode()`；`tl.eventCallback("onUpdate")` 每帧按 `progress × (total − 1)` 求帧索引，Canvas 以 cover 方式绘制（DPR 上限桌面 1.7 / 移动 1.35）。帧未就绪时回退最近已加载帧；首帧失败显示 poster。桌面 60 帧，移动 36 帧（`matchMedia` 切换，跨断点自动换组）。
+- **镜头运动**：序列帧来自同一连续场景（分层山脊按不同 `zc^depth` 透视推进、雾场平移缩放、光门扩张、迎面浮尘），不是随机图片拼接；DOM 层再以 `scale / yPercent / xPercent` 叠加标题推拉、签名抬起与纸色 veil。
+- **全屏扩展**：About 用 `offsetLeft/offsetTop` 读取图框真实布局矩形（含 1.035 持续推近系数）生成 `clip-path` 起点，保证展开瞬间与静帧重合；Visuals 用 `inset(... round Npx)` 从小画框插值到全屏圆角归零。
+- **多层深度**：画框 / 标题 / 卡片为 Foreground，背景图与幽灵字为 Midground，序列 / 全幅图为 Background，Typography 独立运动；桌面鼠标 `--mx/--my` 写入 `--depth` wrapper（仅辅助，停顿平滑回中）。
+- **章节衔接**：Intro 末尾纸色 veil；About 末尾全屏图转入 `#0b0a09`；Visuals 末尾黑 veil → 画廊；MUSIC 末尾深褐 veil；PROJECTS 末尾黑 veil → ENDING。
+- **真实播放器**：`lib/music.ts` 的 `musicTracks[0]` 指向 `public/audio/echoes-in-progress.mp3`；播放时通过 `AudioContext → AnalyserNode` 绘制真实频谱波形，暂停时退化为静态波形；进度条与时间来自 `HTMLAudioElement` 的真实事件，不存在伪造的播放状态。
+
+### 替换素材
+
+- **替换音乐**：把真实录音放到 `public/audio/`，修改 `lib/music.ts` 中 `musicTracks` 的 `src`、`title`、`titleEn`、`note`、`isDemo: false`。播放器与波形自动生效。
+- **替换作品 / 文案 / 邮箱**：编辑 `lib/site.ts`、`lib/works.ts`、`lib/notes.ts`；首页各场景的标题、说明、图组均从这些数据或组件常量读取。
+- **替换序列帧**：保持 `public/images/sequence/intro/000.webp … 059.webp`（1280×720）与 `intro-m/000.webp … 035.webp`（800×450）的命名；若帧数变化，修改 `components/scenes/IntroScene.tsx` 顶部的 `SETS`。`intro-poster.webp` 用作减弱动效与加载失败兜底。
+
+## 五、本地运行
+
+环境：Node 20+（当前开发环境 Node 22）。
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm run typecheck  # tsc --noEmit
+npm run build && npm run start   # 生产预览
+npm run build:pages              # 静态导出到 out/（GitHub Pages）
 ```
 
-生产构建：
+## 六、部署
 
-```bash
-npm run build
-npm run start      # http://localhost:3000
-npm run typecheck  # TypeScript 严格检查
-```
+- **GitHub Pages（仓库 `10lens/10lens.github.io`，用户站点，无子路径）**：`.github/workflows/deploy.yml` 监听 `main`，自动执行 `npm ci` → `npm run build:pages` → 上传 artifact → 部署 Pages。仓库名为 `<owner>.github.io` 时工作流自动把 `NEXT_PUBLIC_BASE_PATH` 留空、`NEXT_PUBLIC_SITE_URL` 设为 `https://<owner>.github.io`。
+- **其他仓库 / 子路径**：工作流自动以仓库名设置 `NEXT_PUBLIC_BASE_PATH=/<repo>` 与站点 URL；本地验证：`NEXT_PUBLIC_BASE_PATH=/kuangdan NEXT_PUBLIC_SITE_URL=https://demo.github.io/kuangdan npm run build:pages`。
+- **Vercel / Node 服务器**：直接 `npm run build && npm run start`；`next.config.ts` 仅在 `STATIC_EXPORT=1` 时启用 `output: "export"` 与 `images.unoptimized`。
+- **自定义域名**：仓库 Settings → Pages → Custom domain，并在 Actions Variables 设置 `NEXT_PUBLIC_SITE_URL`（`NEXT_PUBLIC_BASE_PATH` 留空）。
+- 变量说明见 `.env.example`；详细故障排查见 `DEPLOY.md`。
 
-可选环境变量（复制 `.env.example` 为 `.env.local`）：
+## 七、性能与可访问性
 
-```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
+- 动画只改 `transform / opacity / clip-path`；场景元素引用在初始化时缓存，滚动回调内不查询 DOM；Canvas 仅在帧索引变化时重绘。
+- `prefers-reduced-motion: reduce`：**不创建任何 ScrollTrigger / 不启用 Lenis / 不加载序列帧**（仅 1 张 poster）；五个场景全部退化为可读的静态流式版面（About 四图纵向堆叠、四段方向全部展示、Visuals 两张全幅图 + 横向可滚动画廊、Music 完整播放器与文字、Projects 两项目、Ending 完整文案）。`docH` 在懒加载图片前后保持一致，无布局跳动（实测 10809 px 稳定）。
+- 移动端（≤767px）：重新编排而非缩放桌面——固定长度更短、标题退让路径不同、音乐播放器移至底部整行、Visuals 画廊变为原生横向 `scroll-snap`（无 pin 横向位移）；触摸设备不激活自定义光标。
+- 桌面 1440 / 1920、平板 820、移动 390 实测均 0 横向溢出、0 破图、0 控制台错误；导航锚点经 Lenis 平滑滚动落点精确（`#visuals` 8818 / 目标 8820，`#ending` 23219 / 目标 23220）。
 
-未设置时 canonical / sitemap / OG 地址回退为 `http://localhost:3000`，上线前务必设置。
+## 八、仍需你补充的个人内容
 
-## 目录结构
+1. `lib/site.ts`：真实邮箱 `hello@example.com`、`year`、`about.statement` 自述与 `about.paragraphs`（首页当前使用 statement 与四个方向；长段落留给后续扩展）、社交链接（如需）。
+2. `lib/works.ts`：6 个作品条目的标题、年份、媒介、简介、图组均为占位内容；对应图片为 `public/images/work-*.jpg`（原创抽象图，可替换为真实作品）。替换后标题 / 说明 / 详情页自动更新。
+3. `public/audio/echoes-in-progress.mp3`：当前为程序合成的 28 秒原创氛围音频（`isDemo: true`）；请替换为你的真实音乐，或增删 `musicTracks`。
+4. `lib/notes.ts`：`notes` 为空；追加条目后 `/notes/<slug>` 自动生成。
+5. 序列帧 `public/images/sequence/intro*`：当前为项目原创生成的相机推进画面；若想换成真实拍摄素材，可按同名同尺寸替换（或提供视频由我抽帧）。
+6. 如需把站点从本地推到 GitHub Pages，请确认后再推送（会覆盖线上现有版本）。
 
-```
-app/
-  layout.tsx            全局 metadata、字体与全局组件
-  page.tsx              首页九段式编排：Hero → Portal → About → Visuals → Music → Projects → Interlude → Notes → Contact
-  globals.css           设计令牌、章节色彩上下文、reset 与共享工具类
-  styles/               按章节与设备拆分的样式表
-  works/[slug]/         作品详情页（generateStaticParams）
-  notes/[slug]/         随笔详情页
-components/             Hero / Portal / About / Visuals / Music / Projects / Interlude /
-                        Notes / Contact / Header / Cursor / SiteMotion / Frame / SectionHead
-lib/
-  site.ts               全站文案与站点信息
-  works.ts              作品数据与查询函数
-  notes.ts              随笔数据（目前为空）
-  gsap.ts               GSAP + ScrollTrigger 注册
-public/images/          25 张原创程序生成影像（约 8.2 MB）
-```
+## 九、版本与备份
 
-## 内容维护
-
-所有可编辑内容集中在 `lib/`，无需改动组件：
-
-- **站点信息**：`lib/site.ts` — 名称、签名、简介、About 文案、四个方向、音乐章节导语、过渡章节引言、Contact 文案、年份与卷号。
-- **作品**：`lib/works.ts` — `works` 数组，每个条目包含 `slug / category / title / titleEn / year / medium / summary / lead / body / note / quote / cover / coverAlt / ratio / images / status`；`category` 取 `"visuals" | "music" | "projects"`。新增条目后自动出现在对应章节、详情页、上下一件导航与 sitemap。首页 VISUALS 横移队列由 `visuals` 分类前两个条目及其图组拼成；MUSIC 叙事区的两条链接取自 `music` 分类；PROJECTS 卡片取自 `projects` 分类。
-  - 音乐条目可加 `audio: "/audio/xxx.mp3"`（文件放入 `public/audio/`），详情页自动渲染 `<audio controls>` 试听控件。
-- **随笔**：`lib/notes.ts` — 往 `notes` 数组添加 `{ slug, title, date, excerpt, body: string[] }`，首页 Notes 区由空状态自动切换为列表，并生成 `/notes/<slug>`。
-- **图片**：替换 `public/images/` 下同名文件，或在数据中修改 `src`。`next.config.ts` 的 `images.qualities` 仅允许 `70 / 78 / 86`，新增 `quality` 时需同步该列表。
-
-## 视差与动效系统
-
-| 效果 | 实现 | 位置 |
-| --- | --- | --- |
-| 全局鼠标深度 | 一个 rAF 引擎在 `:root` 写入 `--mx / --my`，元素按 `data-mouse-depth` 与 `--depth`（正负不同方向）做 `translate3d`；指针停顿后目标值按帧衰减、当前值缓动追随，平滑回归中心 | `SiteMotion.tsx`、`globals.css` |
-| 首屏四层视差 | 背景 `scale 1 → 1.16` 缓慢推近；标题上移淡出至 0.03；主图、小图、环形几何反向位移；顶栏、签名、滚动提示依次淡出 | `Hero.tsx`、`hero.css` |
-| 全屏图片揭示 | 260vh 的 sticky 章节：`clip-path: inset()` 从 17%/25% 展开至 0，图片内层 `scale 1.35 → 1.04`，文案上浮，末尾纸色覆盖完成明暗交接 | `Portal.tsx`、`portal.css` |
-| 固定横向作品展示 | 380vh sticky + 轨迹 `x` 平移；巨型描边 `Visuals` 以不同速度移动形成前后景交错；每张图内部 `xPercent ±speed` 反向视差；底部进度条与滚动进度同步 | `Visuals.tsx`、`visuals.css` |
-| 固定滚动叙事 | 330vh sticky + scrub 时间轴：乐谱卡片 `yPercent / rotate / scale` 变化；光轨图 `clip-path` 自上而下擦除；叙述句升起、变暗；两条作品链接依次上浮 | `Music.tsx`、`music.css` |
-| 分层影像过渡 | 280vh sticky：三层全幅图依次以 `clip-path` 横向/纵向擦除（内层同步反向缩放），两行引言以遮罩升起，结尾 `--paper-2` 覆盖衔接到 Notes | `Interlude.tsx`、`interlude.css` |
-| 通用视差 / 揭幕 | `data-parallax="N"` 驱动封面、肖像、卡片、背景字；`data-reveal="rise / mask / 默认"` 三种进入方式，全部 `once` | `SiteMotion.tsx`、`Frame.tsx` |
-| 自定义光标 | 仅精细指针桌面：小点即时跟随 + 圆环 rAF 插值（0.16），`mix-blend-mode: difference`，悬停作品放大并显示 VIEW | `Cursor.tsx`、`cursor.css` |
-| 平滑滚动 | Lenis（`lerp 0.1`、`autoRaf`），锚点跳转与浏览器前进/后退均使用原生滚动位置 | `SiteMotion.tsx` |
-
-**运动原则**：每个章节同一时刻只让 2–3 层运动，速度与方向各不相同；scrub 时间轴取代线性动画；每个章节都有一个独立的进入、发展与结束（首屏入场、揭示展开、擦除与纸色收束），不使用无限循环的主叙事动画；持续动画只有滚动提示线与光标圆环。
-
-**性能**：只动画 `transform / opacity / clip-path`；ScrollTrigger 全部 `scrub` 由 GSAP tick 统一调度；鼠标深度用单个 rAF 循环并仅在值变化时写入；首屏图 `priority`，其余按需加载；字体自托管，图片自动输出 AVIF/WebP。
-
-**移动端与无障碍**：`< 1024px` 时 Visuals / Music / Interlude 不使用固定与横向位移，改为按节奏排布的纵向版式，Portal 图片直接全幅显示；鼠标深度与自定义光标不启用；字号、留白与图文比例按移动端重新设定。`prefers-reduced-motion: reduce` 下不启动 GSAP 时间轴与 Lenis，所有固定章节高度归零、容器改为静态，所有内容直接可见（`a11y.css`）。另有 skip-link、`:focus-visible`、`aria-*` 移动菜单与键盘 Escape 关闭。
-
-## 部署
-
-> 完整的 GitHub Pages / Vercel / 服务器部署步骤、压缩包目录结构与排错见 [DEPLOY.md](./DEPLOY.md)。
-
-**GitHub Pages（已内置支持）**：项目自带 `.github/workflows/deploy.yml` 与 `npm run build:pages`（静态导出到 `out/`）。推送到 GitHub 仓库，在 Settings → Pages → Source 选择 **GitHub Actions** 即可自动构建发布；项目站点子路径与站点地址由工作流自动推导（也可用仓库变量 `NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_BASE_PATH` 覆盖）。
-
-**Vercel（推荐）**：推送到 GitHub 后 Import，框架自动识别 Next.js；设置环境变量 `NEXT_PUBLIC_SITE_URL=https://your-domain.com`。
-
-**Node 服务器 / 容器**：`npm ci && npm run build && NEXT_PUBLIC_SITE_URL=... npm run start`（默认 3000），前置 Nginx / Caddy 终止 HTTPS；`sharp` 由 `npm ci` 一并安装用于图片优化。
-
-**静态托管**：在 `next.config.ts` 加 `output: "export"` 并设 `images.unoptimized: true`，把 `out/` 作为静态站点发布（此模式不生成 AVIF/WebP，建议自行预压缩图片或接入图片 CDN）。
-
-上线检查：`NEXT_PUBLIC_SITE_URL` 已设置、`/robots.txt` 中 sitemap 域名正确、`/images/og.jpg` 可公开访问。
-
-## 版本备份
-
-深色电影感改版前的暖白编辑式版本完整保留：
-
-- Git 标签：`v1-light-editorial`（对应提交 `bb699b3`，可用 `git checkout v1-light-editorial` 查看或另建分支恢复）。
-- 打包备份：`backups/kuangdan-v1-light-editorial-20261220.tar.gz`（含源码与 24 张原素材，已加入 `.gitignore` 不会被后续提交影响）。
-- 发布压缩包：`releases/kuangdan-v1-light-editorial.zip`（备份版）、`releases/kuangdan-v2-dark-cinematic.zip`（当前版，含 GitHub Pages 配置）；zip 内带顶级目录，不含 `node_modules` 与 `.next`。
-
-## 待补充的个人信息与素材
-
-25 张图片均为程序生成的原创抽象占位图（无版权风险，可长期保留，但建议替换为真实作品）；文字为可编辑占位内容：
-
-1. **联系邮箱**：`lib/site.ts` 的 `hello@example.com` → 真实邮箱。
-2. **署名 / 年份**：`site.name`、`site.nameEn`、`contact.legal`。
-3. **About 自述与四个方向描述**：代笔草稿，未编造经历、奖项或职位，请按真实情况修改。
-4. **6 个作品**（`lib/works.ts`）：标题、年份、文案、图组均为占位；替换 `public/images/work-*.jpg` 为真实作品图。注意 VISUALS 横移队列目前使用 `mist-1/2/3`、`city-1/2`，替换时保持相同文件名最省事。
-5. **音乐音频**：两个 MUSIC 条目尚无音频，在条目中加入 `audio: "/audio/xxx.mp3"` 并放到 `public/audio/`。
-6. **随笔**：`lib/notes.ts` 为空，添加条目即可自动生成列表与详情页。
-7. **社交链接**：按设计未堆砌图标，需要时可在 Contact 补充文字链接。
-8. **部署域名**：环境变量 `NEXT_PUBLIC_SITE_URL`。
+- 当前为 **v3 Cinematic Scroll Experience**（滚动叙事重构）。
+- 之前版本仍保留：标签 `v1-light-editorial`（暖白编辑式）、`v2-dark-cinematic`（深色电影感）；打包文件在 `releases/`（若存在）。旧首页代码由 git 历史保存，当前源码已清理为五场景结构。
+- 实施记录与验收数据见 `docs/cinematic-plan.md`。

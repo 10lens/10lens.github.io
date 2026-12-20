@@ -1,0 +1,436 @@
+/* =====================================================================
+   SCENE 02 — ABOUT ME (paper light)
+   One fixed visual region cycles four surfaces while copy cycles with it;
+   the last surface expands to full-bleed and hands off to the dark scene.
+   ===================================================================== */
+
+.about {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.about-stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper);
+}
+
+.about-head {
+  position: absolute;
+  top: clamp(76px, 10.5vh, 108px);
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.about-head .eyebrow {
+  color: rgba(17, 16, 14, 0.56);
+}
+
+.about-ghost {
+  position: absolute;
+  right: -3vw;
+  bottom: -7vh;
+  z-index: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(15rem, 34vw, 36rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(17, 16, 14, 0.16);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.about-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 0.78fr);
+  align-items: center;
+  gap: clamp(28px, 4.4vw, 76px);
+  padding: clamp(140px, 16vh, 186px) var(--pad) clamp(70px, 9vh, 98px);
+}
+
+.about-copy {
+  position: relative;
+  padding-top: 1vh;
+}
+
+.about-statement {
+  font-family: var(--serif-cn);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.6vw, 3.7rem);
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.about-line {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.about-dirs {
+  position: relative;
+  margin-top: clamp(28px, 5vh, 58px);
+  min-height: clamp(150px, 22vh, 196px);
+  max-width: 33rem;
+}
+
+.js .about-dir {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.about-dir-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.about-dir-head .eyebrow {
+  color: var(--accent);
+  letter-spacing: 0.2em;
+}
+
+.about-dir-head h3 {
+  font-family: var(--serif-cn);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.about-dir-en {
+  color: rgba(17, 16, 14, 0.42) !important;
+}
+
+.about-dir-desc {
+  margin-top: 12px;
+  max-width: 28rem;
+  font-family: var(--sans);
+  font-size: clamp(0.86rem, 0.94vw, 0.98rem);
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.about-visual {
+  justify-self: end;
+  width: min(100%, 26.5rem);
+}
+
+.about-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.7;
+  overflow: hidden;
+  background: #d5cfc0;
+  transform-origin: 50% 46%;
+  will-change: transform, opacity;
+}
+
+.about-fig {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.about-fig-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.about-caps {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 74px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 7, 6, 0), rgba(8, 7, 6, 0.66));
+}
+
+.about-cap {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 15px;
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+  color: rgba(247, 243, 233, 0.88);
+  will-change: opacity;
+}
+
+.about-frame-rule {
+  position: relative;
+  height: 1px;
+  margin-top: 14px;
+  background: rgba(17, 16, 14, 0.22);
+}
+
+.about-frame-rule::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.about-full {
+  display: none;
+}
+
+.js .about-full {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  background: #0b0a09;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.about-full-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.about-full-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.about-end {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #0b0a09;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- mobile: recomposed editorial column ---------- */
+
+@media (max-width: 767px) {
+  .about-head {
+    top: 78px;
+  }
+
+  .about-ghost {
+    right: -16vw;
+    bottom: 4vh;
+    font-size: 46vw;
+    opacity: 0.55;
+  }
+
+  .about-grid {
+    display: block;
+    padding: 0;
+  }
+
+  .about-copy {
+    position: static;
+    padding: 0;
+  }
+
+  .about-statement {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    top: clamp(106px, 13.5vh, 128px);
+    font-size: clamp(1.5rem, 6.7vw, 2.15rem);
+    line-height: 1.36;
+  }
+
+  .about-visual {
+    position: absolute;
+    left: 8vw;
+    top: 29%;
+    width: 84vw;
+    right: auto;
+    max-width: none;
+  }
+
+  .about-frame {
+    height: 37svh;
+    aspect-ratio: auto;
+  }
+
+  .about-frame-rule {
+    display: none;
+  }
+
+  .about-caps {
+    height: 56px;
+  }
+
+  .about-cap {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .about-dirs {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: clamp(64px, 9.5vh, 100px);
+    margin: 0;
+    min-height: 128px;
+    max-width: none;
+  }
+
+  .about-dir-head {
+    gap: 10px;
+  }
+
+  .about-dir-head h3 {
+    font-size: 1.22rem;
+  }
+
+  .about-dir-desc {
+    margin-top: 8px;
+    font-size: 0.84rem;
+    line-height: 1.78;
+  }
+}
+
+/* ---------- reduced motion: static, complete, readable ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-stage {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    padding-bottom: 72px;
+  }
+
+  .about-head {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 112px var(--pad) 0;
+  }
+
+  .about-ghost {
+    display: none;
+  }
+
+  .about-grid {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 36px var(--pad) 0;
+  }
+
+  .about-statement,
+  .about-dirs,
+  .about-visual {
+    position: relative;
+    inset: auto;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .about-statement {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+  }
+
+  .about-line {
+    transform: none !important;
+  }
+
+  .about-visual {
+    width: min(100%, 32rem);
+  }
+
+  .about-frame {
+    height: auto;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: visible;
+    background: transparent;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .about-fig {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 5;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .about-fig-img {
+    transform: none !important;
+  }
+
+  .about-caps,
+  .about-frame-rule {
+    display: none;
+  }
+
+  .about-dirs {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .js .about-dir {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .about-full,
+  .about-end {
+    display: none !important;
+  }
+}
