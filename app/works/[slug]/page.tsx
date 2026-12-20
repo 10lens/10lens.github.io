@@ -97,7 +97,22 @@ export default async function WorkPage({ params }: Props) {
             <aside className="detail-aside" data-reveal>
               <span className="eyebrow">Note</span>
               <p>{work.note}</p>
-              {work.audio ? (
+              {work.versions?.length ? (
+                <div className="detail-versions">
+                  <span className="eyebrow detail-versions-title">版本对照 — COMPARE</span>
+                  {work.versions.map((version) => (
+                    <div className="detail-version" key={version.src}>
+                      <p className="detail-version-label">
+                        {version.label}
+                        <span>{version.note}</span>
+                      </p>
+                      <audio className="detail-audio" controls preload="metadata" src={version.src}>
+                        你的浏览器不支持音频播放。
+                      </audio>
+                    </div>
+                  ))}
+                </div>
+              ) : work.audio ? (
                 <audio className="detail-audio" controls preload="none" src={work.audio}>
                   你的浏览器不支持音频播放。
                 </audio>

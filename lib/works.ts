@@ -45,6 +45,8 @@ export interface Work {
   links?: WorkLink[];
   /** 可选：真实音频地址；没有文件时不放置播放器 */
   audio?: string;
+  /** 可选：同一作品的不同版本对照（例如纯钢琴 / 含铺底） */
+  versions?: { label: string; note: string; src: string }[];
 }
 
 export const categories: WorkCategory[] = [
@@ -283,7 +285,7 @@ export const works: Work[] = [
     lead: "从一段 28 秒的草稿开始，一遍遍往下写，最后长成了三分钟。开头那七个和弦没有被换掉——它们成了回家的路。",
     body: [
       "全曲 60 BPM，以一个七小节的和声循环为骨架：Am9、Fmaj7、Cmaj9、G6/9、Am add9、Fmaj7、Cmaj7。引子先让这七个和弦各自呼吸一次；主题进入后，左手换成流动的八分音符分解和弦；第二遍变奏里旋律开始绕路；中段借 Dm9 与 Em7 把光抬高；主题回归时用八度齐奏和十六分音符推到最满；最后尾声把这些音一个一个放下。",
-      "钢琴音色来自真实采样（VSO2 Piano，Versilian Studios，CC-BY 3.0，经 tonejs-instruments 提供），不是合成器。每个音由自写的离线采样器回放：力度同时控制音量与低通亮度，弱奏更暗、强奏更亮，抬手时有制音释放与自然余振；再叠加时间与音量的人性化抖动、卷积混响，以及一层很轻的铺底。",
+      "钢琴音色来自真实采样（VSO2 Piano，Versilian Studios，CC-BY 3.0，经 tonejs-instruments 提供），不是合成器。每个音由自写的离线采样器回放：力度同时控制音量与低通亮度，弱奏更暗、强奏更亮，抬手时有制音释放与自然余振；再叠加时间与音量的人性化抖动、卷积混响，以及一层经过带通处理的暖色铺底（只负责衬出和声，音量低于钢琴）。",
       "第一版只有 28 秒，用的是程序合成的钢琴；后来重新编曲、加长，并换成真实示例钢琴。现在它是一首三分钟的完整曲子了。",
     ],
     note: "本曲为原创作品：作曲与编曲由代码生成，钢琴使用 VSO2 Piano 真实采样（Versilian Studios，CC-BY 3.0，via tonejs-instruments），由自写离线采样器回放；60 BPM，时长 3 分 01 秒。可在上方播放试听。",
@@ -310,6 +312,18 @@ export const works: Work[] = [
     ],
     status: "已完成 · 原创 · 采样编曲 · 3:01",
     audio: asset("/audio/echoes-unfinished.mp3"),
+    versions: [
+      {
+        label: "纯钢琴",
+        note: "仅钢琴与混响，不加铺底",
+        src: asset("/audio/echoes-unfinished-pure.mp3"),
+      },
+      {
+        label: "钢琴 + 暖色铺底",
+        note: "当前主版本：钢琴 + 柔和的合成铺底，整体更暖、更满",
+        src: asset("/audio/echoes-unfinished.mp3"),
+      },
+    ],
   },
   {
     slug: "essay-tracing-workbench",

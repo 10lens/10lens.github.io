@@ -163,6 +163,44 @@
   margin-top: 18px;
 }
 
+.detail-versions {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-versions-title {
+  display: block;
+  color: var(--accent-soft) !important;
+  letter-spacing: 0.18em;
+}
+
+.detail-aside .detail-version-label {
+  margin: 0 0 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--serif-cn);
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+}
+
+.detail-version-label span {
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+}
+
+.detail-versions .detail-audio {
+  margin-top: 0;
+  height: 34px;
+}
+
 .detail-links {
   list-style: none;
   margin: 22px 0 0;

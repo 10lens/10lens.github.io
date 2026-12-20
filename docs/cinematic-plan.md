@@ -132,3 +132,4 @@
 
 - 联系方式确认（2026-12-20）：数据全部保存在 `lib/site.ts`；展示收敛为——页头 / 结尾只保留主邮箱 `nickzou2011@163.com`，第二邮箱、微信 `DinosourEgg` 与 GitHub / Bilibili / 网易云音乐收进移动端菜单底部。
 - 音乐音色（2026-12-20）：《未完成的回声》由纯加法合成钢琴改为 **VSO2 Piano 真实采样**（Versilian Studios，CC-BY 3.0，via nbrosowsky/tonejs-instruments）离线回放；`gen_music_sampled.py` 实现采样映射、力度→增益 + 低通亮度、制音释放、人性化抖动、卷积混响与轻铺底；响度 I −19.6 LUFS / LRA 7.5 LU / 真峰 −1.3 dBFS；作品封面同步按新音频重新生成。
+- 铺底混音（2026-12-20）：主版本提高合成铺底存在感——带通 75–2100 Hz、新增 4 次泛音与慢速漂移、RMS 提到主钢琴的 34%（约 −9.4 dB）；保留纯钢琴版 `echoes-unfinished-pure.mp3` 并在作品详情页做「版本对照」。
