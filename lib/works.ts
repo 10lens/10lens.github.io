@@ -76,7 +76,7 @@ export const categories: WorkCategory[] = [
 /**
  * 作品数据。
  * - visuals：当前两件为「占位视觉」，图像由程序生成，不代表真实摄影作品；替换真实作品时更新条目与图片即可。
- * - music：夏间小事、雨未落、慢了七分钟为真实创作项目（以提供的资料为准）；未完成的回声为原创程序作曲作品。
+ * - music：夏间小事、雨未落、慢了七分钟为真实创作项目（以提供的资料为准）；余响为原创程序作曲作品。
  * - projects：作文描摹工作台为真实个人项目；留白为预留空位。
  */
 export const works: Work[] = [
@@ -275,10 +275,10 @@ export const works: Work[] = [
     status: "制作中 · 尚未发布",
   },
   {
-    slug: "echoes-unfinished",
+    slug: "lingering",
     category: "music",
-    title: "未完成的回声",
-    titleEn: "Echoes, Unfinished",
+    title: "余响",
+    titleEn: "Lingering",
     year: "2026",
     medium: "钢琴 · 弦乐 · 采样编曲",
     summary: "一首三分钟的钢琴小品。七个和弦缓慢更替，旋律在重复里慢慢长出新的枝节。",
@@ -289,39 +289,39 @@ export const works: Work[] = [
       "空间上做了分层：钢琴靠近听者——附点八分音符的乒乓延迟（0.5 秒左 / 0.625 秒右）与一间较短的开阔厅堂（湿声约 28%，左右声道带少量交叉来打开宽度）；弦乐在远处——更长更暗的空间（湿声约 44%）。母带只做 M/S 音色平衡：125 Hz 以下收成单声道，250 Hz 以上侧声道最多抬 +2.5 dB，再加一点空气感搁架；响度用纯线性增益定在 −19.5 LUFS（动态范围 7.0 LU，真峰 −2.6 dBFS），全程不加压缩、限制、饱和或谐波激励（48 kHz / 24-bit）。第一版只有 28 秒，用的是程序合成的钢琴；后来重新编曲、加长，换成真实钢琴与弦乐采样。现在它是一首三分钟的完整曲子了。",
     ],
     note: "本曲为原创作品：作曲与编曲由代码生成，钢琴与弦乐使用 VSO2 真实采样（Versilian Studios，CC-BY 3.0，via tonejs-instruments）。60 BPM，时长 3 分 01 秒；母带 48 kHz / 24-bit WAV、−19.5 LUFS、动态范围 7.0 LU、真峰 −2.6 dBFS，在线播放为 320 kbps MP3。可在上方试听。",
-    quote: "声音停下来之后，还在继续的那一部分，才是回声。",
-    cover: "/images/work-echoes-1.jpg",
+    quote: "声音停下来之后，还在继续的那一部分，才是余响。",
+    cover: "/images/work-lingering-1.jpg",
     coverAlt: "暖白纸面上的五线谱与一条红褐色的声波剪影",
     ratio: "3 / 2",
     images: [
       {
-        src: "/images/work-echoes-1.jpg",
+        src: "/images/work-lingering-1.jpg",
         alt: "暖白纸面上的五线谱与红褐色声波剪影",
         caption: "01 — 波形，三分钟的呼吸",
       },
       {
-        src: "/images/work-echoes-2.jpg",
+        src: "/images/work-lingering-2.jpg",
         alt: "深色底上铜色的频谱刻画，下方是一条细的声波线",
-        caption: "02 — 频谱，七个和弦的回声",
+        caption: "02 — 频谱，七个和弦的余响",
       },
       {
-        src: "/images/work-echoes-3.jpg",
+        src: "/images/work-lingering-3.jpg",
         alt: "竖幅纸面上放大的红褐色声波细节",
-        caption: "03 — 局部，回声留下的细小褶皱",
+        caption: "03 — 局部，余响留下的细小褶皱",
       },
     ],
     status: "已完成 · 原创 · 采样编曲 · 3:01",
-    audio: asset("/audio/echoes-unfinished.mp3") + "?v=7",
+    audio: asset("/audio/lingering.mp3"),
     versions: [
       {
         label: "纯钢琴",
         note: "仅钢琴、厅堂混响与延迟，不加铺底",
-        src: asset("/audio/echoes-unfinished-pure.mp3") + "?v=7",
+        src: asset("/audio/lingering-pure.mp3"),
       },
       {
         label: "钢琴 + 弦乐铺底",
         note: "当前主版本：钢琴居前、真实弦乐采样铺底在后；−19.5 LUFS，无压缩无饱和",
-        src: asset("/audio/echoes-unfinished.mp3") + "?v=7",
+        src: asset("/audio/lingering.mp3"),
       },
     ],
   },

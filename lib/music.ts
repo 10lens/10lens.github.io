@@ -19,11 +19,11 @@ export interface MusicTrack {
  */
 export const musicTracks: MusicTrack[] = [
   {
-    id: "echoes-unfinished",
-    title: "未完成的回声",
-    titleEn: "Echoes, Unfinished",
+    id: "lingering",
+    title: "余响",
+    titleEn: "Lingering",
     year: "2026",
-    src: asset("/audio/echoes-unfinished.mp3") + "?v=7",
+    src: asset("/audio/lingering.mp3"),
     note: "原创作品 · 3 分 01 秒 · 钢琴 + 弦乐采样 · −19.5 LUFS 动态母带 — 详情见 M.04",
     isDemo: false,
   },

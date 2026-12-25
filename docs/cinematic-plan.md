@@ -94,7 +94,7 @@
 ### 新增设计资产
 
 - 原创相机推进序列：`public/images/sequence/intro/000–059.webp`（1280×720，3.36 MB）、`intro-m/000–035.webp`（800×450，0.50 MB）、`intro-poster.webp`。同一连续场景（远山剪影、层间雾、光门、浮尘、末帧纸色），按 `zc^depth` 透视推进。
-- 原创音频：`public/audio/echoes-unfinished.mp3`（在线 320 kbps；母带 `releases/echoes-unfinished-48k-24bit.wav`，48 kHz/24-bit、−19.5 LUFS、真峰 −2.6 dBFS；纯钢琴版 `echoes-unfinished-pure-piano-48k-24bit.wav`；3 分 01 秒，60 BPM；钢琴 VSO2 采样 + VSO2 大提琴/小提琴弦乐铺底）。
+- 原创音频：`public/audio/lingering.mp3`（在线 320 kbps；母带 `releases/lingering-48k-24bit.wav`，48 kHz/24-bit、−19.5 LUFS、真峰 −2.6 dBFS；纯钢琴版 `lingering-pure-piano-48k-24bit.wav`；3 分 01 秒，60 BPM；钢琴 VSO2 采样 + VSO2 大提琴/小提琴弦乐铺底）。
 
 ### 实现过程中修复的关键问题
 
@@ -126,16 +126,16 @@
 
 ## v4 更新记录（个人资料整合 + 背景清晰度）
 
-- 内容：`lib/site.ts` 按提供的个人资料重写（定位、签名、四个方向、器材、作品说明）；`lib/works.ts` 重组为 8 条：visuals 2 条明确标注为占位视觉；music 4 条（夏间小事 / 雨未落 / 慢了七分钟 / 未完成的回声）；projects 2 条（作文描摹工作台 / 留白预留位）；详情页新增外部链接列表。
+- 内容：`lib/site.ts` 按提供的个人资料重写（定位、签名、四个方向、器材、作品说明）；`lib/works.ts` 重组为 8 条：visuals 2 条明确标注为占位视觉；music 4 条（夏间小事 / 雨未落 / 慢了七分钟 / 余响）；projects 2 条（作文描摹工作台 / 留白预留位）；详情页新增外部链接列表。
 - 背景：序列帧升级 2560×1440 与 1080×1920 竖屏，山脊细节与纹理增强，`finish()` unsharp + 抖动；静态图 `save()` 加入 unsharp、抖动、4:4:4；全局 `.site-grain` 颗粒层消除暗部条带；画布 DPR 上限 1.8 / 2。
 - 隐私：联系方式保持占位，真实邮箱 / 微信 / 社交账号待确认后启用。
 
 - 联系方式确认（2026-12-20）：数据全部保存在 `lib/site.ts`；展示收敛为——页头 / 结尾只保留主邮箱 `nickzou2011@163.com`，第二邮箱、微信 `DinosourEgg` 与 GitHub / Bilibili / 网易云音乐收进移动端菜单底部。
-- 音乐音色（2026-12-20）：《未完成的回声》由纯加法合成钢琴改为 **VSO2 Piano 真实采样**（Versilian Studios，CC-BY 3.0，via nbrosowsky/tonejs-instruments）离线回放；`gen_music_sampled.py` 实现采样映射、力度→增益 + 低通亮度、制音释放、人性化抖动、卷积混响与轻铺底；响度 I −19.6 LUFS / LRA 7.5 LU / 真峰 −1.3 dBFS；作品封面同步按新音频重新生成。
-- 铺底混音（2026-12-20）：主版本提高合成铺底存在感——带通 75–2100 Hz、新增 4 次泛音与慢速漂移、RMS 提到主钢琴的 34%（约 −9.4 dB）；保留纯钢琴版 `echoes-unfinished-pure.mp3` 并在作品详情页做「版本对照」。
+- 音乐音色（2026-12-20）：《余响》由纯加法合成钢琴改为 **VSO2 Piano 真实采样**（Versilian Studios，CC-BY 3.0，via nbrosowsky/tonejs-instruments）离线回放；`gen_music_sampled.py` 实现采样映射、力度→增益 + 低通亮度、制音释放、人性化抖动、卷积混响与轻铺底；响度 I −19.6 LUFS / LRA 7.5 LU / 真峰 −1.3 dBFS；作品封面同步按新音频重新生成。
+- 铺底混音（2026-12-20）：主版本提高合成铺底存在感——带通 75–2100 Hz、新增 4 次泛音与慢速漂移、RMS 提到主钢琴的 34%（约 −9.4 dB）；保留纯钢琴版 `lingering-pure.mp3` 并在作品详情页做「版本对照」。
 - 发行级重制（2026-12-20）：钢琴 VSO2 采样；铺底改为 VSO2 大提琴/小提琴真实采样（每音 3 条微失谐声部、慢速起伏、立体声分布，70–4200 Hz 带通，RMS 为主钢琴的 45%）；修正弱奏过暗（低通改为 640 Hz–16.2 kHz 映射）；卷积混响 + 4.8–11.6 kHz 空气提升 + 轻饱和；EBU R128 loudnorm 两遍处理到 −14 LUFS / TP −1.0 dBTP；输出 48 kHz/24-bit WAV 与 320 kbps MP3；纯钢琴版同标准输出。
 - 空间化混音（2026-12-21）：钢琴总线加入存在感提升（2.6 kHz +3.2 dB）、开放的 3.6 kHz 高架（+5.5 dB）、并行奇次谐波激励（1.5 kHz 以上）、哈斯左右交叉（11/14 ms）与更亮的一阶低通；弦乐铺底降至主钢琴 31% RMS，带通 85–3200 Hz、M/S 侧声道 ×1.9 并带慢速反向漂移；钢琴走短而亮的厅 + 近距离早期反射 + 附点八分乒乓延迟（0.5 s L / 0.625 s R，反馈 0.33），弦乐走 3.4 s 长暗空间（湿声约 0.48）；母带 M/S：125 Hz 以下单声道、250 Hz 以上侧声道逐渐 +3 dB；实测中频段 1–4 kHz 相对提升 +4.1 dB、4–10 kHz +13 dB（相比旧主版本纯钢琴）、10–16 kHz +20 dB，整体 L/R 相关度 0.905→0.801，Side/Mid −12.5→−9.3 dB，单声道折叠损失 −0.5 dB；-13.9 LUFS / LRA 5.1 / 真峰 −1.0 dBTP。
 - 收敛处理（2026-12-22）：上一版偏亮偏响偏硬（−13.9 LUFS、LRA 5.1、总线压缩 1.9:1、母带 tanh 饱和、较重的谐波激励与叠加高架）。本版撤回总线压缩与母带饱和、激励降至 0.045 并软化驱动、二段均衡下调（2.6 kHz +1.4 dB、3.8 kHz 高架 +3.8 dB、母带 2.8 kHz +0.3 dB / 6.5 kHz +1.2 dB / 空气感 +0.9 dB），侧声道提升 0.42→0.36；响度目标降到 −16 LUFS 并放宽 LRA 目标至 12；实测 −15.9 LUFS、LRA 6.7 LU、A1 段 0.25 s RMS 动态跨度 6.1→8.9 dB，L/R 相关度 0.801（空间感保留），4–10 kHz 回到 −40.3 dB、10–16 kHz −60.7 dB（介于原版与过亮版之间）。
 - 降响度留动态（2026-12-26）：响度目标由 −16 再降到 −18 LUFS（LRA 目标 14），峰值归一化留出余量（主版 −2.2 dBFS / 纯钢琴 −1.0 dBFS），EBU R128 过程不再触发任何限幅；实测主版 −18.0 LUFS、LRA 6.7 LU、侧声道/相关度保持 0.801，A1 段 0.25 s RMS 动态跨度 8.9 dB、引子 10.5 dB、尾声 10.9 dB。
 - 干净动态母带（2026-12-26）：移除谐波激励（非线性会产生颗粒与混叠）、哈斯交叉（梳状滤波）与近距离反射室（只会糊），拉低混响比例（钢琴湿声 28%、弦乐 44%）；高频只靠线性 4.2 kHz 搁架 +4.6 dB 与极轻 2.6 kHz +0.9 dB；空间来自厅堂混响的左右去相关（交叉 20%）、乒乓延迟 16% 与弦乐 M/S 1.95；母带取消 loudnorm 动态处理，改为纯线性增益到 −19.5 LUFS（−1.31 dB），实测 −19.5 LUFS / LRA 7.0 LU（原 6.7）/ TP −2.6 dBFS，左右相关度 0.891、S-M −12.2 dB；音频 URL 增加 ?v=7 以绕过浏览器与 CDN 缓存。
-
+- 作品更名（2026-12-26）：《未完成的回声 / Echoes, Unfinished》正式更名为 **《余响 / Lingering》**；slug `echoes-unfinished` → `lingering`，作品图 `work-echoes-*` → `work-lingering-*`，音频 `lingering.mp3` / `lingering-pure.mp3`（320 kbps，ID3 title/album 更新为余响），母带 `lingering-48k-24bit.wav` / `lingering-pure-piano-48k-24bit.wav`；旧地址 `app/works/echoes-unfinished/page.tsx` 保留为 meta refresh 跳转到 `/works/lingering/`，并设 noindex 与 canonical 指向新页。
