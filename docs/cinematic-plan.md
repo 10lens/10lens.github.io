@@ -94,7 +94,7 @@
 ### 新增设计资产
 
 - 原创相机推进序列：`public/images/sequence/intro/000–059.webp`（1280×720，3.36 MB）、`intro-m/000–035.webp`（800×450，0.50 MB）、`intro-poster.webp`。同一连续场景（远山剪影、层间雾、光门、浮尘、末帧纸色），按 `zc^depth` 透视推进。
-- 原创音频：`public/audio/echoes-unfinished.mp3`（在线 320 kbps；母带 `releases/echoes-unfinished-48k-24bit.wav`，48 kHz/24-bit、−16 LUFS、真峰 −1 dBTP；纯钢琴版 `echoes-unfinished-pure-piano-48k-24bit.wav`；3 分 01 秒，60 BPM；钢琴 VSO2 采样 + VSO2 大提琴/小提琴弦乐铺底）。
+- 原创音频：`public/audio/echoes-unfinished.mp3`（在线 320 kbps；母带 `releases/echoes-unfinished-48k-24bit.wav`，48 kHz/24-bit、−18 LUFS、真峰 ≤ −1 dBTP；纯钢琴版 `echoes-unfinished-pure-piano-48k-24bit.wav`；3 分 01 秒，60 BPM；钢琴 VSO2 采样 + VSO2 大提琴/小提琴弦乐铺底）。
 
 ### 实现过程中修复的关键问题
 
@@ -136,4 +136,5 @@
 - 发行级重制（2026-12-20）：钢琴 VSO2 采样；铺底改为 VSO2 大提琴/小提琴真实采样（每音 3 条微失谐声部、慢速起伏、立体声分布，70–4200 Hz 带通，RMS 为主钢琴的 45%）；修正弱奏过暗（低通改为 640 Hz–16.2 kHz 映射）；卷积混响 + 4.8–11.6 kHz 空气提升 + 轻饱和；EBU R128 loudnorm 两遍处理到 −14 LUFS / TP −1.0 dBTP；输出 48 kHz/24-bit WAV 与 320 kbps MP3；纯钢琴版同标准输出。
 - 空间化混音（2026-12-21）：钢琴总线加入存在感提升（2.6 kHz +3.2 dB）、开放的 3.6 kHz 高架（+5.5 dB）、并行奇次谐波激励（1.5 kHz 以上）、哈斯左右交叉（11/14 ms）与更亮的一阶低通；弦乐铺底降至主钢琴 31% RMS，带通 85–3200 Hz、M/S 侧声道 ×1.9 并带慢速反向漂移；钢琴走短而亮的厅 + 近距离早期反射 + 附点八分乒乓延迟（0.5 s L / 0.625 s R，反馈 0.33），弦乐走 3.4 s 长暗空间（湿声约 0.48）；母带 M/S：125 Hz 以下单声道、250 Hz 以上侧声道逐渐 +3 dB；实测中频段 1–4 kHz 相对提升 +4.1 dB、4–10 kHz +13 dB（相比旧主版本纯钢琴）、10–16 kHz +20 dB，整体 L/R 相关度 0.905→0.801，Side/Mid −12.5→−9.3 dB，单声道折叠损失 −0.5 dB；-13.9 LUFS / LRA 5.1 / 真峰 −1.0 dBTP。
 - 收敛处理（2026-12-22）：上一版偏亮偏响偏硬（−13.9 LUFS、LRA 5.1、总线压缩 1.9:1、母带 tanh 饱和、较重的谐波激励与叠加高架）。本版撤回总线压缩与母带饱和、激励降至 0.045 并软化驱动、二段均衡下调（2.6 kHz +1.4 dB、3.8 kHz 高架 +3.8 dB、母带 2.8 kHz +0.3 dB / 6.5 kHz +1.2 dB / 空气感 +0.9 dB），侧声道提升 0.42→0.36；响度目标降到 −16 LUFS 并放宽 LRA 目标至 12；实测 −15.9 LUFS、LRA 6.7 LU、A1 段 0.25 s RMS 动态跨度 6.1→8.9 dB，L/R 相关度 0.801（空间感保留），4–10 kHz 回到 −40.3 dB、10–16 kHz −60.7 dB（介于原版与过亮版之间）。
+- 降响度留动态（2026-12-26）：响度目标由 −16 再降到 −18 LUFS（LRA 目标 14），峰值归一化留出余量（主版 −2.2 dBFS / 纯钢琴 −1.0 dBFS），EBU R128 过程不再触发任何限幅；实测主版 −18.0 LUFS、LRA 6.7 LU、侧声道/相关度保持 0.801，A1 段 0.25 s RMS 动态跨度 8.9 dB、引子 10.5 dB、尾声 10.9 dB。
 

@@ -106,7 +106,7 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 
 1. `lib/site.ts`：联系方式已按确认公开，但展示做了克制处理——页头与结尾只显示主邮箱 `nickzou2011@163.com`；第二个邮箱、微信 `DinosourEgg` 与 GitHub / Bilibili / 网易云音乐收藏在移动端菜单底部，不在主页面堆成链接列表。数据仍全部保存在 `emails / wechat / socials`，想调整展示位置改组件即可。
 2. `lib/works.ts`（已按资料整合，共 8 条）：music 四条为真实项目（夏间小事、雨未落、慢了七分钟、未完成的回声）并附网易云链接；projects 两条为作文描摹工作台（附 GitHub）与预留空位「留白」；visuals 两条**仍是占位视觉**，图片为自制抽象图，待你提供真实摄影 / 动态影像作品后替换（条目内已注明替换方式）。
-3. 音乐母带与在线文件：《未完成的回声》主版本（钢琴层：提亮 + 谐波激励 + 哈斯交叉 + 乒乓延迟 + 近场反射；弦乐采样铺底在后，约 31% RMS）与纯钢琴版均以发行级标准处理——**48 kHz / 24-bit WAV 母带，−16 LUFS，真峰 ≤ −1 dBTP**，位于 `releases/echoes-unfinished-48k-24bit.wav`、`releases/echoes-unfinished-pure-piano-48k-24bit.wav`；网站播放使用同源 320 kbps MP3（`public/audio/echoes-unfinished.mp3` / `echoes-unfinished-pure.mp3`）。钢琴与弦乐采样均来自 VSO2（Versilian Studios，CC-BY 3.0，via nbrosowsky/tonejs-instruments）。夏间小事 / 雨未落暂无音频文件，详情页只给网易云链接；慢了七分钟未发布，不放置播放器。
+3. 音乐母带与在线文件：《未完成的回声》主版本（钢琴层：提亮 + 谐波激励 + 哈斯交叉 + 乒乓延迟 + 近场反射；弦乐采样铺底在后，约 31% RMS）与纯钢琴版均以发行级标准处理——**48 kHz / 24-bit WAV 母带，−18 LUFS，真峰 ≤ −1 dBTP，保留完整动态**，位于 `releases/echoes-unfinished-48k-24bit.wav`、`releases/echoes-unfinished-pure-piano-48k-24bit.wav`；网站播放使用同源 320 kbps MP3（`public/audio/echoes-unfinished.mp3` / `echoes-unfinished-pure.mp3`）。钢琴与弦乐采样均来自 VSO2（Versilian Studios，CC-BY 3.0，via nbrosowsky/tonejs-instruments）。夏间小事 / 雨未落暂无音频文件，详情页只给网易云链接；慢了七分钟未发布，不放置播放器。
 3b. 器材与方向已写入数据与页面（`site.visuals.gear` 与画廊头部）；视觉作品到位后可替换 `work-mist-* / work-city-*` 占位图。
 4. `lib/notes.ts`：`notes` 为空；追加条目后 `/notes/<slug>` 自动生成。
 5. 序列帧 `public/images/sequence/intro*`：当前为项目原创生成的相机推进画面；若想换成真实拍摄素材，可按同名同尺寸替换（或提供视频由我抽帧）。
