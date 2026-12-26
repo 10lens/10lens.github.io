@@ -90,7 +90,7 @@
   opacity: 0.2;
   background:
     linear-gradient(180deg, rgba(6, 6, 5, 0.5) 0%, rgba(6, 6, 5, 0) 20%, rgba(6, 6, 5, 0) 52%, rgba(6, 6, 5, 0.82) 100%),
-    linear-gradient(90deg, rgba(6, 6, 5, 0.42) 0%, rgba(6, 6, 5, 0) 46%);
+    linear-gradient(90deg, rgba(6, 6, 5, 0.70) 0%, rgba(6, 6, 5, 0.36) 32%, rgba(6, 6, 5, 0) 60%);
 }
 
 .vsl-copy {
@@ -115,6 +115,7 @@
 
 .vsl-title {
   margin-top: 14px;
+  text-shadow: 0 2px 34px rgba(0, 0, 0, 0.52);
   font-family: var(--serif-cn);
   font-weight: 300;
   font-size: clamp(2.3rem, 4.8vw, 4.7rem);
@@ -146,7 +147,8 @@
   font-family: var(--sans);
   font-size: clamp(0.85rem, 0.95vw, 0.96rem);
   line-height: 1.9;
-  color: rgba(236, 231, 218, 0.76);
+  color: rgba(236, 231, 218, 0.82);
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6);
 }
 
 .vsl-meta {

@@ -31,8 +31,8 @@ export const site = {
     ],
     portrait: {
       src: "/images/about.jpg",
-      alt: "柔和的光影褶皱，像被风掀起的一角窗帘",
-      caption: "FIG. 02 — 光落在墙上，像一句话说到一半。",
+      alt: "一面挂满旧电视机与显像管屏幕的墙，暖色灯光照亮机身",
+      caption: "FIG. 02 — 一墙旧电视，和一墙过去的未来。",
     },
     directions: [
       {

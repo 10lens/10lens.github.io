@@ -10,10 +10,10 @@ import { works } from "@/lib/works";
 const VISUALS = works.filter((work) => work.category === "visuals");
 
 const PLATES = [
-  { src: "/images/work-mist-2.jpg", alt: "层叠的雾中山影（占位视觉）", cap: "PHOTOGRAPHY — 摄影", ratio: "4 / 5" },
-  { src: "/images/work-city-2.jpg", alt: "夜色里的城市灯光（占位视觉）", cap: "MOTION — 动态影像", ratio: "4 / 3" },
-  { src: "/images/work-trails-2.jpg", alt: "流动的光轨（占位视觉）", cap: "AERIAL — 航拍", ratio: "1 / 1" },
-  { src: "/images/work-grid-2.jpg", alt: "透视网格线（占位视觉）", cap: "POST — 后期", ratio: "4 / 5" },
+  { src: "/images/work-mist-2.jpg", alt: "河水流过礁石，远处层叠的山影隐在雾里", cap: "PHOTOGRAPHY — 摄影", ratio: "3 / 2" },
+  { src: "/images/placeholder-motion.jpg", alt: "夜色里的城市灯光（占位视觉，待替换为动态影像）", cap: "MOTION — 动态影像", ratio: "4 / 3" },
+  { src: "/images/work-trails-2.jpg", alt: "流动的光轨（占位视觉，待替换为航拍）", cap: "AERIAL — 航拍", ratio: "1 / 1" },
+  { src: "/images/work-grid-2.jpg", alt: "透视网格线（占位视觉，待替换为后期作品）", cap: "POST — 后期", ratio: "4 / 5" },
 ];
 
 export default function VisualsScene() {
@@ -167,7 +167,7 @@ export default function VisualsScene() {
 
           <div className="vsl-copy">
             <article className="vsl-feature vsl-feature--a">
-              <p className="eyebrow">01 / 02 — VISUAL PLACEHOLDER</p>
+              <p className="eyebrow">01 / 02 — PHOTOGRAPHS</p>
               <h2 className="vsl-title">
                 <Link href={`/works/${a.slug}`} data-cursor="view">
                   <span className="vsl-title-zh">{a.title}</span>
@@ -188,7 +188,7 @@ export default function VisualsScene() {
             </article>
 
             <article className="vsl-feature vsl-feature--b">
-              <p className="eyebrow">02 / 02 — VISUAL PLACEHOLDER</p>
+              <p className="eyebrow">02 / 02 — PHOTOGRAPHS</p>
               <h2 className="vsl-title">
                 <Link href={`/works/${b.slug}`} data-cursor="view">
                   <span className="vsl-title-zh">{b.title}</span>
@@ -210,7 +210,7 @@ export default function VisualsScene() {
           </div>
 
           <div className="vsl-caption">
-            <p className="eyebrow">PLACEHOLDER STUDY — {b.titleEn} / 待替换为真实作品</p>
+            <p className="eyebrow">SELECTED PHOTOGRAPHS — {a.titleEn} / {b.titleEn}</p>
           </div>
 
           <div className="vsl-progress" aria-hidden="true">
@@ -229,7 +229,7 @@ export default function VisualsScene() {
         <div className="vsl-gallery-stage">
           <div className="vsl-gallery-head">
             <div className="vsl-gallery-head-main">
-              <p className="eyebrow">SELECTED FRAMES — 影像序列 / 占位视觉</p>
+              <p className="eyebrow">SELECTED FRAMES — 影像序列</p>
               <p className="eyebrow vsl-gear">{site.visuals.gear}</p>
             </div>
             <p className="eyebrow">{site.visuals.strap}</p>

@@ -13,13 +13,13 @@ const FIGURES = [
   },
   {
     src: "/images/work-mist-1.jpg",
-    alt: "层叠的雾中山影，灰褐色调，远处渐渐变淡",
-    caption: "FIG. 03 — 山雾，影像手记 / VISUALS",
+    alt: "云压着雪线，山谷草甸与针叶林，远处雪峰隐在雾里",
+    caption: "FIG. 03 — 雪线以上，云还没散 / VISUALS",
   },
   {
-    src: "/images/work-score-1.jpg",
-    alt: "暖白纸面上的五线谱与一条红褐色墨线",
-    caption: "FIG. 04 — 总谱，未写完的旋律 / SCORE",
+    src: "/images/about-tea.jpg",
+    alt: "木桌上的一只青花盖碗与一只盛着茶汤的茶杯",
+    caption: "FIG. 04 — 茶还温着，旋律写到一半 / STILL",
   },
   {
     src: "/images/work-grid-1.jpg",
