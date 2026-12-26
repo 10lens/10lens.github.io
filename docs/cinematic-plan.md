@@ -139,3 +139,5 @@
 - 降响度留动态（2026-12-26）：响度目标由 −16 再降到 −18 LUFS（LRA 目标 14），峰值归一化留出余量（主版 −2.2 dBFS / 纯钢琴 −1.0 dBFS），EBU R128 过程不再触发任何限幅；实测主版 −18.0 LUFS、LRA 6.7 LU、侧声道/相关度保持 0.801，A1 段 0.25 s RMS 动态跨度 8.9 dB、引子 10.5 dB、尾声 10.9 dB。
 - 干净动态母带（2026-12-26）：移除谐波激励（非线性会产生颗粒与混叠）、哈斯交叉（梳状滤波）与近距离反射室（只会糊），拉低混响比例（钢琴湿声 28%、弦乐 44%）；高频只靠线性 4.2 kHz 搁架 +4.6 dB 与极轻 2.6 kHz +0.9 dB；空间来自厅堂混响的左右去相关（交叉 20%）、乒乓延迟 16% 与弦乐 M/S 1.95；母带取消 loudnorm 动态处理，改为纯线性增益到 −19.5 LUFS（−1.31 dB），实测 −19.5 LUFS / LRA 7.0 LU（原 6.7）/ TP −2.6 dBFS，左右相关度 0.891、S-M −12.2 dB；音频 URL 增加 ?v=7 以绕过浏览器与 CDN 缓存。
 - 作品更名（2026-12-26）：《未完成的回声 / Echoes, Unfinished》正式更名为 **《余响 / Lingering》**；slug `echoes-unfinished` → `lingering`，作品图 `work-echoes-*` → `work-lingering-*`，音频 `lingering.mp3` / `lingering-pure.mp3`（320 kbps，ID3 title/album 更新为余响），母带 `lingering-48k-24bit.wav` / `lingering-pure-piano-48k-24bit.wav`；旧地址 `app/works/echoes-unfinished/page.tsx` 保留为 meta refresh 跳转到 `/works/lingering/`，并设 noindex 与 canonical 指向新页。
+- 署名更正（2026-12-26）：按 tonejs-instruments 的 sample-source-info.txt 核对，钢琴、小提琴为 VSO2（Versilian Studios），大提琴为 Freesound #12408（flcellogrl），均为 CC-BY 3.0；站点文案与脚本注释已同步更正。
+
