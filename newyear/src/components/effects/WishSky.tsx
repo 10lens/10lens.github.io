@@ -249,12 +249,21 @@ export function WishSky({ wish, reduceMotion }: WishSkyProps) {
     const ro = new ResizeObserver(() => resize());
     ro.observe(canvas);
 
+    let onScreen = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        onScreen = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: "120px 0px" },
+    );
+    io.observe(canvas);
+
     let raf = 0;
     let last = performance.now();
     let carry = 0;
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      if (document.hidden) {
+      if (document.hidden || !onScreen) {
         last = now;
         return;
       }
@@ -272,6 +281,7 @@ export function WishSky({ wish, reduceMotion }: WishSkyProps) {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       apiRef.current = null;
     };
   }, [reduceMotion]);

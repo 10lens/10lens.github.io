@@ -152,13 +152,23 @@ export function CelebrationCanvas({ burstToken, ambient, reduceMotion }: Celebra
     });
     ro.observe(canvas);
 
+    // Skip all painting while the chapter is off-screen or the tab is hidden.
+    let onScreen = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        onScreen = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: "120px 0px" },
+    );
+    io.observe(canvas);
+
     let raf = 0;
     let last = performance.now();
     let frameCarry = 0;
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
-      if (document.hidden) {
+      if (document.hidden || !onScreen) {
         last = now;
         return;
       }
@@ -271,6 +281,7 @@ export function CelebrationCanvas({ burstToken, ambient, reduceMotion }: Celebra
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       apiRef.current = null;
       particles.length = 0;
       dust.length = 0;
