@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xn--fhv19o.xyz/sitemap.xml

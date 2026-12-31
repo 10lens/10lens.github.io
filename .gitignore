@@ -12,3 +12,8 @@ tsconfig.tsbuildinfo
 
 backups/
 releases/
+
+# A NEW CHAPTER. (Vite sub-site)
+newyear/node_modules/
+newyear/dist/
+newyear/.vite/

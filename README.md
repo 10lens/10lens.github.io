@@ -117,3 +117,15 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 - 当前为 **v3 Cinematic Scroll Experience**（滚动叙事重构）。
 - 之前版本仍保留：标签 `v1-light-editorial`（暖白编辑式）、`v2-dark-cinematic`（深色电影感）；打包文件在 `releases/`（若存在）。旧首页代码由 git 历史保存，当前源码已清理为五场景结构。
 - 实施记录与验收数据见 `docs/cinematic-plan.md`。
+
+## 十、/newyear/ — A NEW CHAPTER. (2027)
+
+仓库同时包含一个独立的纯静态新年互动站点，部署在 **旷淡.xyz/newyear/**（`https://xn--fhv19o.xyz/newyear/`）。
+
+- 目录：`newyear/`（Vite 8 + React 19 + TypeScript + Tailwind CSS 4 + GSAP ScrollTrigger + Framer Motion + Lucide + Howler + Canvas 2D）
+- 内容：七个章节的滚动电影体验（Entrance → Last Moments → Countdown → New Beginning → Message → Wish → Ending），本地时区倒计时、一次性跨年粒子高潮、本地许愿星空、单实例音乐播放器与原创配乐《A New Chapter》（3:48）
+- 部署：根工作流 `.github/workflows/deploy.yml` 在同一次 Pages 构建里先导出主站到 `out/`，再执行 `newyear` 的类型检查与 `VITE_BASE_PATH=/newyear/ vite build`，将 `newyear/dist/` 合并到 `out/newyear/` 后统一上传发布；不需要额外的仓库或密钥
+- 本地开发：`cd newyear && npm ci && npm run dev` → `http://localhost:5177/newyear/`
+- 详细说明（素材来源与替换、配乐信息、无障碍、验证清单、更新步骤）见 [`newyear/README.md`](./newyear/README.md)
+
+主站原有 `/` 路由与静态页面不受影响。

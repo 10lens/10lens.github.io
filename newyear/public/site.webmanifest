@@ -1,0 +1,14 @@
+{
+  "name": "A NEW CHAPTER. — 2027 New Year Experience",
+  "short_name": "A NEW CHAPTER.",
+  "description": "An immersive journey from the final moments of 2026 into the beginning of 2027.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08090B",
+  "theme_color": "#08090B",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
