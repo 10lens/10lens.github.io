@@ -39,7 +39,7 @@ export const site = {
         no: "01",
         zh: "影像",
         en: "Visuals",
-        desc: "摄影、动态影像、航拍与后期。用照片和镜头，留下日常里容易被错过的片刻。",
+        desc: "摄影、动态影像与航拍。用照片和镜头，留下日常里容易被错过的片刻。",
       },
       {
         no: "02",
@@ -66,8 +66,8 @@ export const site = {
     lead: "影像、声音与代码，三个方向。有的已经完成，有的还在路上，也留了空位给下一件。",
   },
   visuals: {
-    strap: "PHOTOGRAPHY · MOTION · AERIAL · POST-PRODUCTION",
-    gear: "TOOLS — Canon EOS R5 · RF 24-70mm F2.8 · DJI Mini 3 Pro · DJI Pocket 2 · GoPro HERO10 · DaVinci Resolve · Lightroom / Photoshop",
+    strap: "PHOTOGRAPHY · MOTION · AERIAL",
+    gear: "TOOLS — Canon EOS R5 · RF 24-70mm F2.8 · DJI Mini 3 Pro · DJI Pocket 2 · GoPro HERO10",
   },
   music: {
     kicker: "LISTEN — 声音的方向",

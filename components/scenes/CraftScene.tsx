@@ -341,7 +341,7 @@ export default function CraftScene() {
           <div className="music-wash" aria-hidden="true">
             <img
               className="music-wash-img"
-              src={asset("/images/work-trails-2.jpg")}
+              src={asset("/images/work-aerial-3.jpg")}
               alt=""
               loading="lazy"
               decoding="async"

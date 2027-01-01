@@ -12,8 +12,8 @@ const VISUALS = works.filter((work) => work.category === "visuals");
 const PLATES = [
   { src: "/images/work-mist-2.jpg", alt: "河水流过礁石，远处层叠的山影隐在雾里", cap: "PHOTOGRAPHY — 摄影", ratio: "3 / 2" },
   { src: "/images/placeholder-motion.jpg", alt: "夜色里的城市灯光（占位视觉，待替换为动态影像）", cap: "MOTION — 动态影像", ratio: "4 / 3" },
-  { src: "/images/work-trails-2.jpg", alt: "流动的光轨（占位视觉，待替换为航拍）", cap: "AERIAL — 航拍", ratio: "1 / 1" },
-  { src: "/images/work-grid-2.jpg", alt: "透视网格线（占位视觉，待替换为后期作品）", cap: "POST — 后期", ratio: "4 / 5" },
+  { src: "/images/work-aerial-1.jpg", alt: "俯瞰盐湖：灰白盐滩之间，一汪翡翠色的湖水", cap: "AERIAL — 航拍 · 盐湖之心", ratio: "1 / 1" },
+  { src: "/images/work-aerial-2.jpg", alt: "俯瞰高原花田：一条笔直的公路穿过大片金黄色花海", cap: "AERIAL — 航拍 · 花田公路", ratio: "4 / 5" },
 ];
 
 export default function VisualsScene() {

@@ -54,8 +54,8 @@ export const categories: WorkCategory[] = [
     id: "visuals",
     no: "01",
     name: "Visuals",
-    zh: "摄影 · 动态影像 · 航拍 · 后期",
-    lead: "把看见的留下来。照片、视频、航拍，以及从素材到成片的后期过程。",
+    zh: "摄影 · 动态影像 · 航拍",
+    lead: "把看见的留下来。照片、视频与航拍，用镜头留住日常里容易错过的片刻。",
   },
   {
     id: "music",
@@ -76,9 +76,10 @@ export const categories: WorkCategory[] = [
 /**
  * 作品数据。
  * - visuals：雾中风景、城市的呼吸为真实摄影作品（各 3 幅，2026-12 补入，原占位条目已替换）；
- *   画廊「航拍 / 后期」两张方向卡仍为占位视觉（placeholder-motion / work-trails-2 / work-grid-2）。
+ *   画廊航拍方向卡已换为本人航拍（work-aerial-1/2.jpg，2027-01-01 补入），音乐章节背景为 work-aerial-3.jpg；
+ *   「后期」方向已移除；仅「动态影像」方向卡仍为占位视觉（placeholder-motion.jpg），待替换为真实影像静帧。
  * - music：夏间小事、雨未落、慢了七分钟为真实创作项目（以提供的资料为准）；余响为原创程序作曲作品。
- * - projects：作文描摹工作台为真实个人项目；留白为预留空位。
+ * - projects：作文描摹工作台为真实个人项目（2027-01-01 补入工作台截图与导出的 A3 答题卡）；留白为预留空位。
  */
 export const works: Work[] = [
   {
@@ -342,26 +343,26 @@ export const works: Work[] = [
       "技术上涉及 Python、PyMuPDF、PyInstaller、HTML / CSS / JavaScript、WinUI 3 与 .NET，也在探索更完整的桌面端应用形态。",
       "这是一个从真实使用需求出发的个人工具项目，仍在持续迭代。更多截图、演示与更新记录会陆续补充到 GitHub 仓库。",
     ],
-    note: "个人项目，持续迭代中。源代码与更新记录见 GitHub 仓库；产品截图、演示与技术说明待补充。",
+    note: "个人项目，持续迭代中。以上为工作台界面与示例文章导出的 A3 答题卡（三栏方格、2 格段首、字迹灰度、范文点评）。源代码与更新记录见 GitHub 仓库。",
     quote: "工具从一张真正要用到的纸开始。",
     cover: "/images/work-essay-1.jpg",
-    coverAlt: "暖白纸面上的作文方格与红褐色批注线（原创视觉）",
+    coverAlt: "作文描摹工作台界面：左侧为作文内容与描摹设置，右侧为实时 A3 答题卡预览",
     ratio: "4 / 3",
     images: [
       {
         src: "/images/work-essay-1.jpg",
-        alt: "暖白纸面上的作文方格与批注，原创视觉",
-        caption: "01 — 稿纸、方格与一行批注",
+        alt: "作文描摹工作台界面：左侧为作文内容与描摹设置，右侧为实时 A3 答题卡预览",
+        caption: "01 — 工作台界面：写作、描摹设置与实时预览",
       },
       {
         src: "/images/work-essay-2.jpg",
-        alt: "横幅的答题卡格线与红笔标记，原创视觉",
-        caption: "02 — 答题卡与版面刻度",
+        alt: "导出的 A3 横向作文答题卡：三栏方格、描摹范文与范文点评",
+        caption: "02 — 导出的 A3 答题卡：三栏方格与范文点评",
       },
       {
         src: "/images/work-essay-3.jpg",
-        alt: "竖幅的作文格局部，原创视觉",
-        caption: "03 — 一格一字，排版即秩序",
+        alt: "答题卡局部：标题、正文方格、描摹字迹与范文点评",
+        caption: "03 — 描摹细节：字迹灰度、段首缩进与点评区",
       },
     ],
     status: "个人项目 · 持续迭代",
