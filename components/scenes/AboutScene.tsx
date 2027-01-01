@@ -22,8 +22,8 @@ const FIGURES = [
     caption: "FIG. 04 — 茶还温着，旋律写到一半 / STILL",
   },
   {
-    src: "/images/work-grid-1.jpg",
-    alt: "深色背景上的透视网格线，汇向远处的暖色光点",
+    src: "/images/fig-grid.jpg",
+    alt: "夜色里的清水混凝土立面与玻璃幕墙，一格一格的窗洞排成网格",
     caption: "FIG. 05 — 网格，代码与秩序 / GRID",
   },
 ];
@@ -235,7 +235,7 @@ export default function AboutScene() {
           <div className="about-full-inner">
             <img
               className="about-full-img"
-              src={asset("/images/work-grid-1.jpg")}
+              src={asset("/images/fig-grid.jpg")}
               alt=""
               loading="lazy"
               decoding="async"
