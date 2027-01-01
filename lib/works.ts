@@ -78,7 +78,7 @@ export const categories: WorkCategory[] = [
  * - visuals：雾中风景、城市的呼吸为真实摄影作品（各 3 幅，2026-12 补入，原占位条目已替换）；
  *   画廊航拍方向卡已换为本人航拍（work-aerial-1/2.jpg，2027-01-01 补入），音乐章节背景为 work-aerial-3.jpg；
  *   「后期」方向已移除；仅「动态影像」方向卡仍为占位视觉（placeholder-motion.jpg），待替换为真实影像静帧。
- * - music：夏间小事、雨未落、慢了七分钟为真实创作项目（以提供的资料为准）；余响为原创程序作曲作品。
+ * - music：夏间小事、雨未落、余响为已发行单曲，对应网易云音乐专辑《夏间小事》《片刻》《In Its Own Time》（2027-01-01 按网易云专辑页核对并补充曲目与链接）；慢了七分钟为制作中项目；全部 9 张专辑见 lib/discography.ts 与 /music/。
  * - projects：作文描摹工作台为真实个人项目（2027-01-01 补入工作台截图与导出的 A3 答题卡）；留白为预留空位。
  */
 export const works: Work[] = [
@@ -163,16 +163,16 @@ export const works: Work[] = [
     category: "music",
     title: "夏间小事",
     titleEn: "Little Things of Summer",
-    year: "—",
-    medium: "音乐企划 · 钢琴 · 编曲",
-    summary: "一个围绕日常片刻展开的个人音乐企划：夏日、片刻、日常、克制、细腻。",
+    year: "2026",
+    medium: "Single《夏间小事》· 钢琴 · 编曲",
+    summary: "数字单曲《夏间小事》：收录《夏拍》与它的 Instrumental 版本，记录一个很小的夏天。",
     lead: "《夏间小事》从一个很小的夏天开始。它不急着讲完什么，只把日常里那些容易被忽略的片刻留下来。",
     body: [
+      "《夏间小事》于 2026 年 8 月 9 日在网易云音乐发行，是一张收录两首歌的 Single：主打《夏拍》，以及它的 Instrumental 版本；两首时长均为 3 分 20 秒。",
       "企划围绕夏日与日常片刻展开，关键词是：夏日、片刻、日常、克制、细腻。",
-      "相关作品包括《夏拍》，以及《夏拍》的纯音乐版本。可以在网易云音乐收听，链接见本页。",
-      "这一条目会随着后续作品继续补充。",
+      "从 2023 年的《Piano playing》到这张单曲，再到后来的《片刻》《In Its Own Time》，作品会在这个条目与「所有专辑」里继续补充。",
     ],
-    note: "音乐企划条目。相关作品可在网易云音乐收听，链接见本页。",
+    note: "已发行 Single，2026.08.09 上线网易云音乐。官方封面、发行信息与完整曲目见「所有专辑」；可在网易云音乐收听整张专辑或单曲。",
     quote: "夏天，是由许多小事组成的。",
     cover: "/images/work-summer-1.jpg",
     coverAlt: "暖金色纸面上的浅色日轮与一条细线（原创视觉）",
@@ -194,11 +194,11 @@ export const works: Work[] = [
         caption: "03 — 慢下来的一瞬",
       },
     ],
-    status: "音乐企划 · 网易云音乐可听",
+    status: "已发行 · 2026.08.09 · 网易云音乐",
     links: [
-      { label: "网易云音乐 — 夏间小事", href: "https://163cn.tv/bnF2T6ut" },
-      { label: "《夏拍》", href: "https://163cn.tv/bnF2Kkha" },
-      { label: "《夏拍》纯音乐版本", href: "https://163cn.tv/bnF2W6HU" },
+      { label: "网易云音乐 — 专辑《夏间小事》", href: "https://music.163.com/#/album?id=391703624" },
+      { label: "《夏拍》", href: "https://music.163.com/#/song?id=3419171801" },
+      { label: "《夏拍》Instrumental", href: "https://music.163.com/#/song?id=3419212292" },
     ],
   },
   {
@@ -206,16 +206,16 @@ export const works: Work[] = [
     category: "music",
     title: "雨未落",
     titleEn: "Before the Rain",
-    year: "—",
-    medium: "钢琴 · 木吉他 · 弦乐 · 编曲",
-    summary: "一个偏向柔和氛围的音乐创作项目：钢琴、木吉他、弦乐、低沉男声与柔和编曲。",
+    year: "2026",
+    medium: "Single《片刻》· 钢琴 · 木吉他 · 弦乐",
+    summary: "收录于数字单曲《片刻》的《雨未落》：钢琴、木吉他、弦乐与低沉男声，柔和的雨前空气。",
     lead: "雨还没有落下来的时候，空气先安静了。《雨未落》沿着这个方向，用柔和的编曲把那段空气留住。",
     body: [
+      "《雨未落》收录于 2026 年 10 月 6 日发行的 Single《片刻》。全碟一首，时长 4 分 37 秒。",
       "方向：钢琴、木吉他、弦乐、低沉男声、柔和编曲。",
-      "可以在网易云音乐收听这首作品，链接见本页。",
-      "条目信息会继续补充。",
+      "可在网易云音乐收听这首作品；官方封面、发行信息与完整曲目见「所有专辑」。",
     ],
-    note: "音乐项目条目。可在网易云音乐收听，链接见本页。",
+    note: "已发行 Single，2026.10.06 上线网易云音乐；可在网易云音乐收听。",
     quote: "雨落下来之前，空气先有了回声。",
     cover: "/images/work-rain-1.jpg",
     coverAlt: "灰蓝色雾气与细雨线，远处一点暖色微光（原创视觉）",
@@ -237,8 +237,11 @@ export const works: Work[] = [
         caption: "03 — 还没落下的雨",
       },
     ],
-    status: "音乐项目 · 网易云音乐可听",
-    links: [{ label: "网易云音乐 — 雨未落", href: "https://163cn.tv/bnF2NoUk" }],
+    status: "已发行 · 2026.10.06 · 网易云音乐",
+    links: [
+      { label: "网易云音乐 — 专辑《片刻》", href: "https://music.163.com/#/album?id=402393813" },
+      { label: "网易云音乐 — 单曲《雨未落》", href: "https://music.163.com/#/song?id=3444916011" },
+    ],
   },
   {
     slug: "seven-minutes-late",
@@ -251,10 +254,10 @@ export const works: Work[] = [
     lead: "《慢了七分钟》还在制作中。旋律、歌词、人声与编曲都还在调整，没有发布，也还没有试听。",
     body: [
       "这个项目围绕一首歌的完整制作展开：旋律、歌词、人声和编曲都还在打磨。",
-      "尚未发布。没有音频文件之前，这里暂不放置播放器。",
+      "尚未发布，网易云音乐也还没有收录；没有音频文件之前，这里暂不放置播放器。",
       "完成之后会补上试听与更多说明。",
     ],
-    note: "制作中，尚未发布，暂无试听。",
+    note: "制作中，尚未发布，网易云音乐暂无收录，暂无试听。",
     quote: "慢一点，也许只是刚好。",
     cover: "/images/work-seven-1.jpg",
     coverAlt: "深色背景上的同心刻度与指针（原创视觉）",
@@ -284,7 +287,7 @@ export const works: Work[] = [
     title: "余响",
     titleEn: "Lingering",
     year: "2026",
-    medium: "钢琴 · 弦乐 · 采样编曲",
+    medium: "Single《In Its Own Time》· 钢琴 · 弦乐 · 采样编曲",
     summary: "一首三分钟的钢琴小品。七个和弦缓慢更替，旋律在重复里慢慢长出新的枝节。",
     lead: "从一段 28 秒的草稿开始，一遍遍往下写，最后长成了三分钟。开头那七个和弦没有被换掉——它们成了回家的路。",
     body: [
@@ -292,7 +295,7 @@ export const works: Work[] = [
       "钢琴与小提琴来自 VSO2（Versilian Studios，CC-BY 3.0），大提琴来自 Freesound #12408 “real cello notes”（flcellogrl，CC-BY 3.0），均经 tonejs-instruments 提供（Samples CC-BY 3.0 / Code MIT）：钢琴由自写离线采样器回放——力度控制音量与琴盖开合，抬手有制音释放与自然余振，并叠上时间与音量的人性化抖动；因为采样本身偏暖偏暗，只在钢琴总线上做了克制的存在感提升（2.6 kHz +0.9 dB）与线性的高频搁架（4.2 kHz 起 +4.6 dB），把琴盖打开；不使用谐波激励、失真或总线压缩，所以没有颗粒感，触键的强弱原样保留。铺底用大提琴与小提琴采样，每个和弦音三条微失谐声部、慢速起伏，音量约为主钢琴的 28%，以中间声道为主、两侧展开，只负责托住和声。",
       "空间上做了分层：钢琴靠近听者——附点八分音符的乒乓延迟（0.5 秒左 / 0.625 秒右）与一间较短的开阔厅堂（湿声约 28%，左右声道带少量交叉来打开宽度）；弦乐在远处——更长更暗的空间（湿声约 44%）。母带只做 M/S 音色平衡：125 Hz 以下收成单声道，250 Hz 以上侧声道最多抬 +2.5 dB，再加一点空气感搁架；响度用纯线性增益定在 −19.5 LUFS（动态范围 7.0 LU，真峰 −2.6 dBFS），全程不加压缩、限制、饱和或谐波激励（48 kHz / 24-bit）。第一版只有 28 秒，用的是程序合成的钢琴；后来重新编曲、加长，换成真实钢琴与弦乐采样。现在它是一首三分钟的完整曲子了。",
     ],
-    note: "本曲为原创作品：作曲与编曲由代码生成；钢琴与小提琴采样来自 VSO2（Versilian Studios，CC-BY 3.0），大提琴采样来自 Freesound #12408（flcellogrl，CC-BY 3.0），经 tonejs-instruments 提供。60 BPM，时长 3 分 01 秒；母带 48 kHz / 24-bit WAV、−19.5 LUFS、动态范围 7.0 LU、真峰 −2.6 dBFS，在线播放为 320 kbps MP3。可在上方试听。",
+    note: "收录于 2026 年 12 月 20 日发行的 Single《In Its Own Time》，全碟一首。本曲为原创作品：作曲与编曲由代码生成；钢琴与小提琴采样来自 VSO2（Versilian Studios，CC-BY 3.0），大提琴采样来自 Freesound #12408（flcellogrl，CC-BY 3.0），经 tonejs-instruments 提供。60 BPM，时长 3 分 01 秒；母带 48 kHz / 24-bit WAV、−19.5 LUFS、动态范围 7.0 LU、真峰 −2.6 dBFS，在线播放为 320 kbps MP3。可在上方试听。",
     quote: "声音停下来之后，还在继续的那一部分，才是余响。",
     cover: "/images/work-lingering-1.jpg",
     coverAlt: "暖白纸面上的五线谱与一条红褐色的声波剪影",
@@ -314,7 +317,7 @@ export const works: Work[] = [
         caption: "03 — 局部，余响留下的细小褶皱",
       },
     ],
-    status: "已完成 · 原创 · 采样编曲 · 3:01",
+    status: "已发行 · 2026.12.20 · 原创 · 3:01 · 网易云音乐",
     audio: asset("/audio/lingering.mp3"),
     versions: [
       {
@@ -327,6 +330,10 @@ export const works: Work[] = [
         note: "当前主版本：钢琴居前、真实弦乐采样铺底在后；−19.5 LUFS，无压缩无饱和",
         src: asset("/audio/lingering.mp3"),
       },
+    ],
+    links: [
+      { label: "网易云音乐 — 专辑《In Its Own Time》", href: "https://music.163.com/#/album?id=617825252" },
+      { label: "网易云音乐 — 单曲《余响 / Lingering》", href: "https://music.163.com/#/song?id=3678366331" },
     ],
   },
   {

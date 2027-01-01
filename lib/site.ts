@@ -71,7 +71,7 @@ export const site = {
   },
   music: {
     kicker: "LISTEN — 声音的方向",
-    line: "钢琴、木吉他、弦乐，和几首还在打磨的歌。",
+    line: "钢琴、木吉他、弦乐；九张专辑，和一首还在打磨的歌。",
   },
   interlude: {
     eyebrow: "INTERLUDE — 06 / 07",

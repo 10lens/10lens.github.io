@@ -1,6 +1,7 @@
 @import "./styles/header.css";
 @import "./styles/cursor.css";
 @import "./styles/detail.css";
+@import "./styles/music.css";
 @import "./styles/scenes/base.css";
 @import "./styles/scenes/intro.css";
 @import "./styles/scenes/about.css";

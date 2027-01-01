@@ -34,11 +34,12 @@ app/
   layout.tsx                字体、全局样式、Header / Cursor / SiteMotion
   globals.css               设计令牌（色彩、排版、缓动）+ 基础重置
   styles/
-    header.css cursor.css detail.css
+    header.css cursor.css detail.css music.css
     scenes/
       base.css              减弱动效全局基线
       intro.css about.css visuals.css craft.css ending.css
   works/[slug]/page.tsx     作品详情页（保留）
+  music/page.tsx            Discography 所有专辑页（9 张网易云专辑 · 封面 / 曲目 / 链接）
   notes/[slug]/page.tsx     随笔详情页（保留，随笔为空时导出占位）
   not-found.tsx  sitemap.ts  robots.ts  icon.svg
 components/
@@ -50,9 +51,9 @@ components/
     EndingScene.tsx         Scene 05
   Header.tsx Cursor.tsx Frame.tsx SiteMotion.tsx
 lib/
-  site.ts works.ts notes.ts music.ts asset.ts gsap.ts
+  site.ts works.ts notes.ts music.ts discography.ts asset.ts gsap.ts
 public/
-  images/                   原创影像与作品图（含 work-lingering/summer/rain/seven/essay 系列）+ sequence/intro（60 帧 2560×1440）+ sequence/intro-m（36 帧 1080×1920 竖屏）+ intro-poster.webp
+  images/                   原创影像与作品图（含 work-lingering/summer/rain/seven/essay 系列、work-aerial-1/2/3）+ albums/（9 张网易云专辑封面 800×800）+ sequence/intro（60 帧 2560×1440）+ sequence/intro-m（36 帧 1080×1920 竖屏）+ intro-poster.webp
   audio/lingering.mp3    原创完整曲目《余响》在线版（3 分 01 秒，320 kbps MP3，48 kHz；钢琴 + 大提琴/小提琴弦乐铺底）；纯钢琴版为 `lingering-pure.mp3`；48 kHz / 24-bit WAV 母带在 `releases/`
 scripts/build-pages.mjs     静态导出构建脚本
 docs/cinematic-plan.md      技术方案与实现记录
@@ -105,9 +106,10 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 ## 八、仍需你补充的个人内容
 
 1. `lib/site.ts`：联系方式已按确认公开，但展示做了克制处理——页头与结尾只显示主邮箱 `nickzou2011@163.com`；第二个邮箱、微信 `DinosourEgg` 与 GitHub / Bilibili / 网易云音乐收藏在移动端菜单底部，不在主页面堆成链接列表。数据仍全部保存在 `emails / wechat / socials`，想调整展示位置改组件即可。
-2. `lib/works.ts`（共 8 条）：music 四条为真实项目（夏间小事、雨未落、慢了七分钟、余响）并附网易云链接；projects 两条为作文描摹工作台（附 GitHub；2027-01-01 补入真实工作台界面截图与导出的 A3 答题卡 `work-essay-1/2/3.jpg`）与预留空位「留白」；visuals 两条已补入本人真实摄影——《雾中风景》《城市的呼吸》，各 3 幅（`work-mist-1/2/3.jpg`、`work-city-1/2/3.jpg`，2026-12-27 替换）。画廊已移除 POST / 后期 方向，AERIAL 方向卡换为本人航拍 `work-aerial-1.jpg`（盐湖之心）与 `work-aerial-2.jpg`（花田公路），音乐章节背景换为 `work-aerial-3.jpg`；仅 MOTION 方向卡（`placeholder-motion.jpg`）仍待真实动态影像静帧。全站文案已同步去掉「后期」表述（About 方向、VISUALS strap 与器材清单）。
+2. `lib/works.ts`（共 8 条）：music 四条为创作条目（夏间小事、雨未落、慢了七分钟、余响）并已按网易云音乐专辑页核对——夏间小事（Single《夏间小事》2026.08.09）、雨未落（收录于 Single《片刻》2026.10.06）、余响（收录于 Single《In Its Own Time》2026.12.20）均补上发行日期、专辑/单曲链接与说明；慢了七分钟仍在制作中、网易云暂无收录；projects 两条为作文描摹工作台（附 GitHub；2027-01-01 补入真实工作台界面截图与导出的 A3 答题卡 `work-essay-1/2/3.jpg`）与预留空位「留白」；visuals 两条已补入本人真实摄影——《雾中风景》《城市的呼吸》，各 3 幅（`work-mist-1/2/3.jpg`、`work-city-1/2/3.jpg`，2026-12-27 替换）。画廊已移除 POST / 后期 方向，AERIAL 方向卡换为本人航拍 `work-aerial-1.jpg`（盐湖之心）与 `work-aerial-2.jpg`（花田公路），音乐章节背景换为 `work-aerial-3.jpg`；仅 MOTION 方向卡（`placeholder-motion.jpg`）仍待真实动态影像静帧。全站文案已同步去掉「后期」表述（About 方向、VISUALS strap 与器材清单）。
+2b. `lib/discography.ts` 与 `/music/`：网易云音乐人「霖」（id 95802140）的 9 张专辑、22 首收录曲（2027-01-01 通过公开接口 `/api/v1/artist/95802140` 与 `/api/artist/albums/95802140` 获取核对），按发行日期由新到旧排列；每张封面下载为 800×800 JPG 存于 `public/images/albums/<albumId>.jpg`，页面展示发行类型、日期、曲目与时长、专辑/单曲链接，并为《夏间小事》《雨未落》《余响》链到对应创作手记。MUSIC 场景右上角改用最新专辑《A DAY IN UNISON》封面，链接列表新增「全部专辑 · Discography 09 → /music/」；平板与手机端各有对应入口。热门歌曲中另有合作曲《Reverse (纯音乐氛围版)》，不计入 9 张专辑。
 3. 音乐母带与在线文件：《余响》主版本（线性提亮：2.6 kHz +0.9 dB、4.2 kHz 高架 +4.6 dB，无谐波激励 / 无压缩 / 无饱和；钢琴厅堂混响 28%、乒乓延迟 16%；VSO2 钢琴与小提琴、Freesound #12408 大提琴铺底约 28% RMS）与纯钢琴版均以发行级标准处理——**48 kHz / 24-bit WAV 母带，−19.5 LUFS，LRA 7.0 LU，真峰 −2.6 dBFS**，位于 `releases/lingering-48k-24bit.wav`、`releases/lingering-pure-piano-48k-24bit.wav`（96 kHz 版为 `lingering-96k-24bit.wav` / `lingering-pure-piano-96k-24bit.wav`）；网站播放使用同源 320 kbps MP3（`public/audio/lingering.mp3` / `lingering-pure.mp3`）。夏间小事 / 雨未落暂无站内音频文件，详情页只给网易云链接；慢了七分钟未发布，不放置播放器。
-3b. 器材与方向已写入数据与页面（`site.visuals.gear` 与画廊头部）。About 现使用 `about.jpg`（旧电视墙摄影）与 `about-tea.jpg`（茶具静物摄影），`work-score-1.jpg` 仅留在 MUSIC 场景；若后续补拍人像或换图，更新 `lib/site.ts` 的 `about.portrait` 与 `AboutScene.tsx` 的 `FIGURES` 图注即可。
+3b. 器材与方向已写入数据与页面（`site.visuals.gear` 与画廊头部）。About 现使用 `about.jpg`（旧电视墙摄影）与 `about-tea.jpg`（茶具静物摄影）；MUSIC 场景的纸面乐谱卡已换成最新专辑《A DAY IN UNISON》封面（`work-score-1.jpg` 与 `work-trails-2.jpg` 目前不再被页面引用，保留在 public/images）。若后续补拍人像或换图，更新 `lib/site.ts` 的 `about.portrait` 与 `AboutScene.tsx` 的 `FIGURES` 图注即可。
 4. `lib/notes.ts`：`notes` 为空；追加条目后 `/notes/<slug>` 自动生成。
 5. 序列帧 `public/images/sequence/intro*`：当前为项目原创生成的相机推进画面；若想换成真实拍摄素材，可按同名同尺寸替换（或提供视频由我抽帧）。
 6. 站点已推送到 GitHub Pages：`main` 推送后由 Actions 自动构建发布到 https://10lens.github.io/ 。

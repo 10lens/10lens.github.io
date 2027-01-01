@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { asset } from "@/lib/asset";
 import { musicTracks } from "@/lib/music";
+import { latestAlbum } from "@/lib/discography";
 import { works } from "@/lib/works";
 
 const MUSIC_WORKS = works.filter((work) => work.category === "music");
@@ -358,17 +359,25 @@ export default function CraftScene() {
                 <span className="music-line">雨落之前的空气。</span>
               </span>
             </h2>
-            <p className="music-sub">钢琴、木吉他、弦乐与柔和编曲。一些关于夏日、雨前与片刻的歌。</p>
+            <p className="music-sub">
+              钢琴、木吉他、弦乐与柔和编曲。九张专辑陆续发布，关于夏日、雨前、片刻，以及一些还在打磨的歌。
+            </p>
+            <Link href="/music/" className="music-all-inline" data-cursor="view">
+              <span>全部专辑 · Discography 09</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
           <figure className="music-score">
             <img
-              src={asset("/images/work-score-1.jpg")}
-              alt="暖白色纸面上的五线谱与一条红褐色墨线"
+              src={asset(latestAlbum.cover)}
+              alt={`《${latestAlbum.title}》专辑封面`}
               loading="lazy"
               decoding="async"
             />
-            <figcaption className="eyebrow">SCORE — 总谱与未写完的旋律 / 2026</figcaption>
+            <figcaption className="eyebrow">
+              LATEST — {latestAlbum.title} / {latestAlbum.date.slice(0, 4)}
+            </figcaption>
           </figure>
 
           <div className="music-deck">
@@ -438,6 +447,13 @@ export default function CraftScene() {
                 </Link>
               </li>
             ))}
+            <li className="music-links-all">
+              <Link href="/music/" className="music-link music-link--all" data-cursor="view">
+                <span className="eyebrow">ALL</span>
+                <span className="music-link-zh">全部专辑</span>
+                <span className="music-link-en">Discography · 09</span>
+              </Link>
+            </li>
           </ul>
 
           <div className="music-veil" aria-hidden="true" />

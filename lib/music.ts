@@ -24,7 +24,7 @@ export const musicTracks: MusicTrack[] = [
     titleEn: "Lingering",
     year: "2026",
     src: asset("/audio/lingering.mp3"),
-    note: "原创作品 · 3 分 01 秒 · 钢琴 + 弦乐采样 · −19.5 LUFS 动态母带 — 详情见 M.04",
+    note: "原创作品 · Single《In Its Own Time》· 2026.12.20 · 3:01 · −19.5 LUFS 动态母带",
     isDemo: false,
   },
 ];

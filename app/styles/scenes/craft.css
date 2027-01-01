@@ -758,3 +758,86 @@
     transform: none !important;
   }
 }
+
+/* ================= music · discography link ================= */
+
+.music-link--all {
+  color: var(--cream-strong);
+  border-color: rgba(236, 231, 218, 0.36);
+}
+
+.music-link--all .music-link-zh {
+  font-family: var(--serif);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.music-link--all .music-link-en {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.music-link--all:hover .music-link-en {
+  color: var(--accent-soft);
+}
+
+.music-all-inline {
+  display: none;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .music-all-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 10px 18px;
+    border: 1px solid rgba(236, 231, 218, 0.26);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 550;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--cream);
+    pointer-events: auto;
+    transition:
+      background 0.4s var(--ease),
+      color 0.4s var(--ease),
+      border-color 0.4s var(--ease);
+  }
+
+  .music-all-inline:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: #11100e;
+  }
+}
+
+@media (max-width: 767px) {
+  .music-links li:not(.music-links-all) {
+    display: none;
+  }
+
+  .music-link--all {
+    padding: 5px 0;
+  }
+
+  .music-link--all .music-link-en {
+    display: inline;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .music-sub {
+    max-width: 51vw;
+    font-size: 0.82rem;
+    line-height: 1.85;
+  }
+}
