@@ -14,6 +14,8 @@ export interface WorkImage {
   src: string;
   alt: string;
   caption: string;
+  /** 可选：详情页图框的比例，缺省按 4 / 3、4 / 5 交替 */
+  ratio?: string;
 }
 
 export interface WorkLink {
@@ -41,6 +43,8 @@ export interface Work {
   images: WorkImage[];
   /** 详情页 STATUS 一栏。 */
   status: string;
+  /** 可选：封面在宽幅图框中裁切时的焦点，例如 "50% 27%" */
+  coverPos?: string;
   /** 可选：外部链接（作品发布页、仓库地址等） */
   links?: WorkLink[];
   /** 可选：真实音频地址；没有文件时不放置播放器 */
@@ -78,8 +82,8 @@ export const categories: WorkCategory[] = [
  * - visuals：雾中风景、城市的呼吸为真实摄影作品（各 3 幅，2026-12 补入，原占位条目已替换）；
  *   画廊航拍方向卡已换为本人航拍（work-aerial-1/2.jpg，2027-01-01 补入），音乐章节背景为 work-aerial-3.jpg；
  *   「后期」方向已移除；仅「动态影像」方向卡仍为占位视觉（placeholder-motion.jpg），待替换为真实影像静帧。
- * - music：夏间小事、雨未落、余响为已发行单曲，对应网易云音乐专辑《夏间小事》《片刻》《In Its Own Time》（2027-01-01 按网易云专辑页核对并补充曲目与链接）；慢了七分钟为制作中项目；全部 9 张专辑见 lib/discography.ts 与 /music/。
- * - projects：作文描摹工作台为真实个人项目（2027-01-01 补入工作台截图与导出的 A3 答题卡）；留白为预留空位。
+ * - music：慢了七分钟 2027-01-02 换用 AI 概念封面与两张概念配图；夏间小事、雨未落、余响为已发行单曲，对应网易云音乐专辑《夏间小事》《片刻》《In Its Own Time》（2027-01-01 按网易云专辑页核对并补充曲目与链接）；慢了七分钟为制作中项目；全部 9 张专辑见 lib/discography.ts 与 /music/。
+ * - projects：作文描摹工作台为真实个人项目（2027-01-01 补入工作台截图与导出的 A3 答题卡；2027-01-02 加入 AI 概念宣传视觉作封面与配图）；留白为预留空位。
  */
 export const works: Work[] = [
   {
@@ -257,26 +261,30 @@ export const works: Work[] = [
       "尚未发布，网易云音乐也还没有收录；没有音频文件之前，这里暂不放置播放器。",
       "完成之后会补上试听与更多说明。",
     ],
-    note: "制作中，尚未发布，网易云音乐暂无收录，暂无试听。",
+    note: "制作中，尚未发布，网易云音乐暂无收录，暂无试听。封面与配图为 AI 生成的概念视觉，正式封面待发行时确定。",
     quote: "慢一点，也许只是刚好。",
-    cover: "/images/work-seven-1.jpg",
-    coverAlt: "深色背景上的同心刻度与指针（原创视觉）",
+    cover: "/images/work-seven-clock-1.jpg",
+    coverAlt: "暗处的一只黄铜闹钟，指针停在七分的位置（概念封面）",
+    coverPos: "50% 13%",
     ratio: "4 / 5",
     images: [
       {
-        src: "/images/work-seven-1.jpg",
-        alt: "深色背景上的环形刻度，原创视觉",
-        caption: "01 — 七分钟，或者更久",
+        src: "/images/work-seven-clock-1.jpg",
+        alt: "暗处的一只黄铜闹钟，指针停在七分的位置（概念封面）",
+        caption: "01 — 停在七分的黄铜闹钟（概念封面）",
+        ratio: "4 / 5",
       },
       {
-        src: "/images/work-seven-2.jpg",
-        alt: "横幅的环形刻度与指针，原创视觉",
-        caption: "02 — 还在调整的拍子",
+        src: "/images/work-seven-clock-2.jpg",
+        alt: "一盏暖光台灯照着黄铜闹钟，桌面只有一小片光",
+        caption: "02 — 台灯还亮着，时间慢了一拍",
+        ratio: "4 / 5",
       },
       {
-        src: "/images/work-seven-3.jpg",
-        alt: "竖幅的刻度细节，原创视觉",
-        caption: "03 — 等它刚好",
+        src: "/images/work-seven-clock-3.jpg",
+        alt: "黄铜闹钟表盘特写，分针停在七分处",
+        caption: "03 — 分针停在原地",
+        ratio: "1 / 1",
       },
     ],
     status: "制作中 · 尚未发布",
@@ -350,26 +358,41 @@ export const works: Work[] = [
       "技术上涉及 Python、PyMuPDF、PyInstaller、HTML / CSS / JavaScript、WinUI 3 与 .NET，也在探索更完整的桌面端应用形态。",
       "这是一个从真实使用需求出发的个人工具项目，仍在持续迭代。更多截图、演示与更新记录会陆续补充到 GitHub 仓库。",
     ],
-    note: "个人项目，持续迭代中。以上为工作台界面与示例文章导出的 A3 答题卡（三栏方格、2 格段首、字迹灰度、范文点评）。源代码与更新记录见 GitHub 仓库。",
+    note: "个人项目，持续迭代中。图 02 与 04 为工作台界面与示例文章导出的 A3 答题卡（三栏方格、2 格段首、字迹灰度、范文点评）；封面与图 03、05 为 AI 生成的概念宣传视觉，不是软件截图。源代码与更新记录见 GitHub 仓库。",
     quote: "工具从一张真正要用到的纸开始。",
-    cover: "/images/work-essay-1.jpg",
-    coverAlt: "作文描摹工作台界面：左侧为作文内容与描摹设置，右侧为实时 A3 答题卡预览",
-    ratio: "4 / 3",
+    cover: "/images/work-essay-promo-1.jpg",
+    coverAlt: "晨光里的书桌：一张印着三栏方格与赭色笔痕的米白答题卡，旁边放着钢笔、黄铜直尺与一杯茶（概念宣传视觉）",
+    ratio: "3 / 2",
     images: [
+      {
+        src: "/images/work-essay-promo-1.jpg",
+        alt: "晨光里的书桌：一张印着三栏方格与赭色笔痕的米白答题卡，旁边放着钢笔、黄铜直尺与一杯茶（概念宣传视觉）",
+        caption: "01 — 晨光下的纸上网格（概念视觉）",
+        ratio: "3 / 2",
+      },
       {
         src: "/images/work-essay-1.jpg",
         alt: "作文描摹工作台界面：左侧为作文内容与描摹设置，右侧为实时 A3 答题卡预览",
-        caption: "01 — 工作台界面：写作、描摹设置与实时预览",
+        caption: "02 — 工作台界面：写作、描摹设置与实时预览",
+        ratio: "4 / 3",
+      },
+      {
+        src: "/images/work-essay-promo-2.jpg",
+        alt: "象牙色方格纸上的赭色笔痕微距特写（概念宣传视觉）",
+        caption: "03 — 纸张与赭色笔痕（概念视觉）",
+        ratio: "3 / 2",
       },
       {
         src: "/images/work-essay-2.jpg",
         alt: "导出的 A3 横向作文答题卡：三栏方格、描摹范文与范文点评",
-        caption: "02 — 导出的 A3 答题卡：三栏方格与范文点评",
+        caption: "04 — 导出的 A3 答题卡：三栏方格与范文点评",
+        ratio: "4 / 3",
       },
       {
         src: "/images/work-essay-3.jpg",
         alt: "答题卡局部：标题、正文方格、描摹字迹与范文点评",
-        caption: "03 — 描摹细节：字迹灰度、段首缩进与点评区",
+        caption: "05 — 描摹细节：字迹灰度、段首缩进与点评区",
+        ratio: "4 / 5",
       },
     ],
     status: "个人项目 · 持续迭代",

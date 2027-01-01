@@ -12,6 +12,8 @@ type FrameProps = {
   className?: string;
   innerClassName?: string;
   quality?: number;
+  /** 可选：object-fit: cover 时的焦点位置，例如 "50% 27%" */
+  objectPosition?: string;
 };
 
 export default function Frame({
@@ -25,6 +27,7 @@ export default function Frame({
   className,
   innerClassName,
   quality = 86,
+  objectPosition,
 }: FrameProps) {
   return (
     <div
@@ -43,6 +46,7 @@ export default function Frame({
           sizes={sizes}
           priority={priority}
           quality={quality}
+          style={objectPosition ? { objectPosition } : undefined}
         />
       </div>
     </div>

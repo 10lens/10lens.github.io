@@ -81,6 +81,7 @@ export default async function WorkPage({ params }: Props) {
           priority
           sizes="100vw"
           className="detail-cover"
+          objectPosition={work.coverPos}
         />
 
         <section className="detail-body container" aria-label="作品介绍">
@@ -141,7 +142,7 @@ export default async function WorkPage({ params }: Props) {
                 <Frame
                   src={image.src}
                   alt={image.alt}
-                  ratio={index % 2 === 0 ? "4 / 3" : "4 / 5"}
+                  ratio={image.ratio ?? (index % 2 === 0 ? "4 / 3" : "4 / 5")}
                   parallax={index % 2 === 0 ? 8 : 12}
                   reveal
                   sizes="(max-width: 767px) 92vw, 60vw"
