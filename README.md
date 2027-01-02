@@ -74,7 +74,7 @@ docs/cinematic-plan.md      技术方案与实现记录
 
 - **替换音乐**：把真实录音放到 `public/audio/`，修改 `lib/music.ts` 中 `musicTracks` 的 `src`、`title`、`titleEn`、`note`、`isDemo: false`。播放器与波形自动生效。
 - **替换作品 / 文案 / 邮箱**：编辑 `lib/site.ts`、`lib/works.ts`、`lib/notes.ts`；首页各场景的标题、说明、图组均从这些数据或组件常量读取。
-- **替换序列帧**：保持 `public/images/sequence/intro/000.webp … 059.webp`（2560×1440）与 `intro-m/000.webp … 035.webp`（1080×1920 竖屏）的命名；若帧数变化，修改 `components/scenes/IntroScene.tsx` 顶部的 `SETS`。`intro-poster.webp` 用作减弱动效与加载失败兜底（取序列中段画面，不是近黑的第 0 帧）。2027-01-02 起，序列由两张 AI 关键帧（远景 A → 推近 B）经 `tools/gen_intro_sequence_v2.py` 生成：A→B 渐融 + 缓推镜头 + 起始曝光提升 + 末段约 20% 泛白到纸色，再接页面白幕。
+- **替换序列帧**：保持 `public/images/sequence/intro/000.webp … 059.webp`（2560×1440）与 `intro-m/000.webp … 035.webp`（1080×1920 竖屏）的命名；若帧数变化，修改 `components/scenes/IntroScene.tsx` 顶部的 `SETS`。`intro-poster.webp` 用作减弱动效与加载失败兜底（取序列中段画面，不是近黑的第 0 帧）。2027-01-02 起，序列由一组 60 步 GPT 生成的推镜图（`intro-src/mtn60/16x9/step-01..60.png` 1536×1024 与 `9x16/` 1024×1536）经 `tools/gen_intro_sequence_v3.py` 处理：裁成 16:9 / 9:16、放大、统一曝光曲线（13→98 均值，保色）+ 末段约 20% 泛白到纸色，再接页面白幕。
 
 ## 五、本地运行
 
@@ -111,7 +111,7 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 3. 音乐母带与在线文件：《余响》主版本（线性提亮：2.6 kHz +0.9 dB、4.2 kHz 高架 +4.6 dB，无谐波激励 / 无压缩 / 无饱和；钢琴厅堂混响 28%、乒乓延迟 16%；VSO2 钢琴与小提琴、Freesound #12408 大提琴铺底约 28% RMS）与纯钢琴版均以发行级标准处理——**48 kHz / 24-bit WAV 母带，−19.5 LUFS，LRA 7.0 LU，真峰 −2.6 dBFS**，位于 `releases/lingering-48k-24bit.wav`、`releases/lingering-pure-piano-48k-24bit.wav`（96 kHz 版为 `lingering-96k-24bit.wav` / `lingering-pure-piano-96k-24bit.wav`）；网站播放使用同源 320 kbps MP3（`public/audio/lingering.mp3` / `lingering-pure.mp3`）。夏间小事 / 雨未落暂无站内音频文件，详情页只给网易云链接；慢了七分钟未发布，不放置播放器。
 3b. 器材与方向已写入数据与页面（`site.visuals.gear` 与画廊头部）。About 现使用 `about.jpg`（旧电视墙摄影）与 `about-tea.jpg`（茶具静物摄影）；MUSIC 场景的纸面乐谱卡已换成最新专辑《A DAY IN UNISON》封面（`work-score-1.jpg` 与 `work-trails-2.jpg` 目前不再被页面引用，保留在 public/images）。若后续补拍人像或换图，更新 `lib/site.ts` 的 `about.portrait` 与 `AboutScene.tsx` 的 `FIGURES` 图注即可。
 4. `lib/notes.ts`：`notes` 为空；追加条目后 `/notes/<slug>` 自动生成。
-5. 序列帧 `public/images/sequence/intro*`：当前由两张 AI 关键帧（`intro-src/A_16x9.png`、`B_16x9.png` 与竖屏 `A_9x16.png`、`B_9x16.png`）程序合成为相机推进序列（`tools/gen_intro_sequence_v2.py`）；想再换图就替换 A/B 关键帧后重新运行脚本；也可换成真实拍摄素材（同名同尺寸替换，或提供视频由我抽帧）。
+5. 序列帧 `public/images/sequence/intro*`：当前由 60 步 GPT 推镜图组（`intro-src/mtn60/{16x9,9x16}/step-01..60.png`）经 `tools/gen_intro_sequence_v3.py` 裁切、放大、调色并输出（桌面取全部 60 步，手机取 36 步 + 中段海报）；想再换图就把新的 step 序列放进同一目录后重新运行脚本；也可换成真实拍摄素材（同名同尺寸替换，或提供视频由我抽帧）。
 6. 站点已推送到 GitHub Pages：`main` 推送后由 Actions 自动构建发布到 https://10lens.github.io/ 。
 
 ## 九、版本与备份
