@@ -51,7 +51,7 @@ export const site = {
         no: "03",
         zh: "项目",
         en: "Projects",
-        desc: "从真实的使用需求出发写工具。作文描摹工作台，为中文作文练习与答题卡排版而做。",
+        desc: "从真实的需求出发写工具，也做能直接访问的小作品：作文描摹工作台，以及新年互动站 A NEW CHAPTER.。",
       },
       {
         no: "04",
@@ -63,7 +63,7 @@ export const site = {
   },
   works: {
     title: "Works",
-    lead: "影像、声音与代码，三个方向。有的已经完成，有的还在路上，也留了空位给下一件。",
+    lead: "影像、声音与代码，三个方向。有的已经完成，有的还在路上，也有刚上线的新东西。",
   },
   visuals: {
     strap: "PHOTOGRAPHY · MOTION · AERIAL",

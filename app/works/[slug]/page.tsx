@@ -37,7 +37,7 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <main id="main" className="detail chapter chapter--dark">
-      <article>
+      <article data-work={work.slug}>
         <header className="detail-head container">
           <div className="detail-top">
             <Link href="/#visuals" className="detail-back">

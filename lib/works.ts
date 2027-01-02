@@ -73,7 +73,7 @@ export const categories: WorkCategory[] = [
     no: "03",
     name: "Projects",
     zh: "个人软件项目、创意工具、技术实践",
-    lead: "把想到的做出来。从实际使用需求出发的小工具与桌面应用。",
+    lead: "把想到的做出来。从实际使用需求出发的小工具，也有一件可以直接访问的互动网站。",
   },
 ];
 
@@ -83,7 +83,7 @@ export const categories: WorkCategory[] = [
  *   画廊航拍方向卡已换为本人航拍（work-aerial-1/2.jpg，2027-01-01 补入），音乐章节背景为 work-aerial-3.jpg；
  *   「后期」方向已移除；仅「动态影像」方向卡仍为占位视觉（placeholder-motion.jpg），待替换为真实影像静帧。
  * - music：夏间小事、雨未落、余响 2027-01-02 换用 AI 概念视觉图组（主视觉 3:2 + 配图 4:3 / 4:5，存于 work-{summer,rain,lingering}-1/2/3.jpg）；慢了七分钟同批换用 AI 概念封面与两张概念配图；三首已发行单曲对应网易云音乐专辑《夏间小事》《片刻》《In Its Own Time》（2027-01-01 按网易云专辑页核对并补充曲目与链接）；慢了七分钟为制作中项目；全部 9 张专辑见 lib/discography.ts 与 /music/。
- * - projects：作文描摹工作台为真实个人项目（2027-01-01 补入工作台截图与导出的 A3 答题卡；2027-01-02 加入 AI 概念宣传视觉作封面与配图）；留白为预留空位。
+ * - projects：作文描摹工作台为真实个人项目（2027-01-01 补入工作台截图与导出的 A3 答题卡；2027-01-02 加入 AI 概念宣传视觉作封面与配图）；第二个项目 2027-01-02 暂由 A NEW CHAPTER.（/newyear/ 新年站，真实截图）占据，原「留白 / open-slot」预留位数据已移除（图片 work-grid-1/2/3.jpg 保留在 public/images 备用）。
  */
 export const works: Work[] = [
   {
@@ -404,41 +404,62 @@ export const works: Work[] = [
     ],
   },
   {
-    slug: "open-slot",
+    slug: "a-new-chapter-2027",
     category: "projects",
-    title: "留白",
-    titleEn: "Open Slot",
-    year: "—",
-    medium: "预留位置 · 下一件作品",
-    summary: "留给下一件正在成形的作品。",
-    lead: "这个位置暂时空着。",
+    title: "A NEW CHAPTER.",
+    titleEn: "2027 Interactive New Year Experience",
+    year: "2027",
+    medium: "互动新年站 · Vite · React · GSAP · Canvas",
+    summary: "一个从 2026 的最后时刻走到 2027 第一束光的沉浸式新年互动网站：七章滚动叙事、本地时区倒计时与原创配乐。",
+    lead: "把跨年做成一段可以走进去的体验：不是一张祝福海报，而是七个章节、一段音乐，和一次真实的倒数。",
     body: [
-      "这里保留一处空白，等待下一件作品完成后再放进来。",
-      "它可能是一个工具、一段影像，或者另一首歌。不为了填满页面而提前编造。",
+      "网站按七个章节展开：入口 2026、最后时刻、倒计时、新年开始、写给每个人的话、许愿，以及「结束是另一个开始」。滚动驱动整段剪辑；倒计时按访问者设备的本地时区计算；零点时触发一次性的银白光效与粒子高潮，之后不再重放。",
+      "声音是一首约四分钟的原创钢琴与弦乐配乐《A New Chapter》，点击 ENTER EXPERIENCE 之后才播放；许愿完全在浏览器本地处理，不联网、不收集，只把愿望变成左上角星空里的一颗星。",
+      "技术上使用 Vite、React、TypeScript、GSAP ScrollTrigger、Framer Motion 与 Canvas 2D，纯静态前端、无后端；与主站同仓，由 GitHub Actions 一并部署到 GitHub Pages 的 /newyear/ 子路径。",
     ],
-    note: "预留空位，等待下一件真实作品。",
-    quote: "空着的位置，也是版面的一部分。",
-    cover: "/images/work-grid-1.jpg",
-    coverAlt: "深色背景上的透视网格线，汇向远处的暖色光点（原创视觉）",
-    ratio: "4 / 5",
+    note: "已上线，2027.01.01 零点上线。入口在旷淡.xyz/newyear/；与主站同仓（newyear/ 目录）构建与发布，无登录、无后端，所有交互在浏览器本地完成。配图为网站真实截图（倒计时画面以模拟时间截取）。",
+    quote: "The end is another beginning.",
+    cover: "/images/work-newyear-1.jpg",
+    coverAlt: "A NEW CHAPTER. 入口页：深色星空里的一轮满月，中央是白色巨幅 2026，下方是 ENTER EXPERIENCE 按钮",
+    coverPos: "50% 48%",
+    ratio: "16 / 9",
     images: [
       {
-        src: "/images/work-grid-1.jpg",
-        alt: "深色背景上的透视网格线，原创视觉",
-        caption: "01 — 留给下一件作品",
+        src: "/images/work-newyear-1.jpg",
+        alt: "A NEW CHAPTER. 入口页：深色星空里的一轮满月，中央是白色巨幅 2026，下方是 ENTER EXPERIENCE 按钮",
+        caption: "01 — 入口：2026 与月亮",
+        ratio: "16 / 10",
       },
       {
-        src: "/images/work-grid-2.jpg",
-        alt: "横幅的透视网格，原创视觉",
-        caption: "02 — 空位",
+        src: "/images/work-newyear-2.jpg",
+        alt: "倒计时章节：A MOMENT BEFORE EVERYTHING CHANGES. 与 00 : 00 : 01 : 24 的倒计时，背景是暗去的城市夜景",
+        caption: "02 — 倒计时：A MOMENT BEFORE EVERYTHING CHANGES.",
+        ratio: "16 / 10",
       },
       {
-        src: "/images/work-grid-3.jpg",
-        alt: "竖幅的透视网格局部，原创视觉",
-        caption: "03 — 待续",
+        src: "/images/work-newyear-3.jpg",
+        alt: "跨年后的新年章节：巨大的 2027 与 HAPPY NEW YEAR，上方写着 A whole new world of possibilities.",
+        caption: "03 — 零点之后：HAPPY NEW YEAR 2027",
+        ratio: "16 / 10",
+      },
+      {
+        src: "/images/work-newyear-4.jpg",
+        alt: "许愿章节：星空里一颗亮起的星，标题 What do you wish for in 2027? 下方写着 May it find its way to you.",
+        caption: "04 — 许愿：May it find its way to you.",
+        ratio: "16 / 10",
+      },
+      {
+        src: "/images/work-newyear-5.jpg",
+        alt: "结尾章节：A NEW CHAPTER. The story continues. 与 REPLAY / SHARE / BACK TO THE BEGINNING 按钮",
+        caption: "05 — 结尾：The story continues.",
+        ratio: "16 / 10",
       },
     ],
-    status: "预留空位 · 待下一件作品",
+    status: "已上线 · 2027.01.01 · 旷淡.xyz/newyear/",
+    links: [
+      { label: "访问 A NEW CHAPTER. — 旷淡.xyz/newyear/", href: "https://xn--fhv19o.xyz/newyear/" },
+      { label: "GitHub — 10lens/10lens.github.io（newyear/）", href: "https://github.com/10lens/10lens.github.io/tree/main/newyear" },
+    ],
   },
 ];
 

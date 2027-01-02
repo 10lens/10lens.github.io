@@ -514,3 +514,14 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* a-new-chapter-2027: keep the 16:9 site screenshot uncropped on phones */
+@media (max-width: 767px) {
+  /* a-new-chapter-2027: show the 16:9 site screenshot uncropped — let the cover
+     frame take the image's own ratio instead of a tall 56svh window */
+  [data-work="a-new-chapter-2027"] .detail-cover {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #060608;
+  }
+}
