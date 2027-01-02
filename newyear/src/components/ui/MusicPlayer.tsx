@@ -52,7 +52,7 @@ export function MusicPlayer({ enabled }: MusicPlayerProps) {
 
   const error = audio.status === "error";
   const loading = enabled && audio.status === "loading";
-  const duration = audio.duration || 228;
+  const duration = audio.duration || 196;
   const progress = duration > 0 ? Math.min(100, (audio.position / duration) * 100) : 0;
 
   const subLabel = !enabled

@@ -125,7 +125,7 @@ npm run build:pages              # 静态导出到 out/（GitHub Pages）
 仓库同时包含一个独立的纯静态新年互动站点，部署在 **旷淡.xyz/newyear/**（`https://xn--fhv19o.xyz/newyear/`）。
 
 - 目录：`newyear/`（Vite 8 + React 19 + TypeScript + Tailwind CSS 4 + GSAP ScrollTrigger + Framer Motion + Lucide + Howler + Canvas 2D）
-- 内容：七个章节的滚动电影体验（Entrance → Last Moments → Countdown → New Beginning → Message → Wish → Ending），本地时区倒计时、一次性跨年粒子高潮、本地许愿星空、单实例音乐播放器与原创配乐《A New Chapter》（3:48）
+- 内容：七个章节的滚动电影体验（Entrance → Last Moments → Countdown → New Beginning → Message → Wish → Ending），本地时区倒计时、一次性跨年粒子高潮、本地许愿星空、单实例音乐播放器与原创配乐《A New Chapter》（3:16，2027-01-02 重编为《余响》的同系列姊妹曲：G 大调 72 BPM，副歌转 A 大调，与《余响》同属专辑《In Its Own Time》，母带 `releases/a-new-chapter-48k-24bit.wav` / `96k-24bit.wav`，发行信息见 `releases/a-new-chapter-release-info.md`）
 - 部署：根工作流 `.github/workflows/deploy.yml` 在同一次 Pages 构建里先导出主站到 `out/`，再执行 `newyear` 的类型检查与 `VITE_BASE_PATH=/newyear/ vite build`，将 `newyear/dist/` 合并到 `out/newyear/` 后统一上传发布；不需要额外的仓库或密钥
 - 本地开发：`cd newyear && npm ci && npm run dev` → `http://localhost:5177/newyear/`
 - 详细说明（素材来源与替换、配乐信息、无障碍、验证清单、更新步骤）见 [`newyear/README.md`](./newyear/README.md)

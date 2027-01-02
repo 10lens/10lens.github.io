@@ -64,7 +64,7 @@
 newyear/
 ├── public/
 │   ├── images/        hero / reflection / midnight / message / ending / wish-sky (.webp)
-│   ├── audio/         a-new-chapter.mp3（3:48，320 kbps，原创配乐）
+│   ├── audio/         a-new-chapter.mp3（3:16，320 kbps，原创配乐；2027-01-02 重编 v2）
 │   ├── fonts/         inter-var.woff2 / inter-italic.woff2
 │   ├── icons/         icon-192.png / icon-512.png
 │   ├── og-image.webp  1200 × 630 分享封面
@@ -140,13 +140,13 @@ VITE_BASE_PATH=/ npm run build
 
 ### 原创配乐《A New Chapter》
 
-- 文件：`public/audio/a-new-chapter.mp3`（3:48，48 kHz，320 kbps，−19.5 LUFS，峰值 −1.6 dBFS，纯线性增益母带；无压缩器 / 限幅器 / 饱和）。
-- 编制：钢琴 + 大提琴 / 小提琴弦乐铺底，原创旋律与编曲，结构对应 0:00 氛围 → 0:32 主题 → 1:04 变奏 → 1:36 桥段 → 2:08 高潮 → 2:40 回落 → 3:08 尾奏。
+- 文件：`public/audio/a-new-chapter.mp3`（3:16，48 kHz，320 kbps，−19.5 LUFS，动态范围 7.7 LU，峰值 −3.4 dBFS，纯线性增益母带；无压缩器 / 限幅器 / 饱和）。
+- 编制：钢琴 + 大提琴 / 小提琴弦乐铺底，原创旋律与编曲。**v2（2027-01-02）**是《余响 / Lingering》的同系列姊妹曲（同一张专辑）：G 大调、72 BPM、56 小节，和声走到副歌时整调上行至 A 大调；结构 0:00 引子（钢琴独奏）→ 0:27 A1 主题 → 0:53 A2 变奏 → 1:20 B 段（弦乐对位长音）→ 1:47 A3 高潮（A 大调，八度齐奏 + 十六分分解）→ 2:13 A4 回落 → 2:40 尾声 → 3:07 尾音至 3:16。
 - 采样来源（CC-BY 3.0，经 `nbrosowsky/tonejs-instruments`）：
   - 钢琴、小提琴：Versilian Studios Chamber Orchestra 2 (VSO2) — CC-BY 3.0
   - 大提琴：Freesound #12408（作者 flcellogrl）— CC-BY 3.0
 - 48 kHz / 24-bit WAV 母带保存在仓库外的 `releases/a-new-chapter-48k-24bit.wav`（不随 Pages 部署）。
-- 替换音乐：直接覆盖 `public/audio/a-new-chapter.mp3`。播放器初始时长回退值为 228 秒，实际时长以 Howler `onload` 读取为准；如时长变化较大可同步修改 `MusicPlayer.tsx` 中的 `228`。
+- 替换音乐：直接覆盖 `public/audio/a-new-chapter.mp3`。播放器初始时长回退值为 196 秒，实际时长以 Howler `onload` 读取为准；如时长变化较大可同步修改 `MusicPlayer.tsx` 中的 `196`。
 
 ### 字体
 
